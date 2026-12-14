@@ -11,34 +11,8 @@ heroButtons:
     url: "/tools/tle_data_analyzer.html"
     style: "outline"
 
-# Homepage carousel: one entry per slide. Replace these placeholders with real
-# articles as they are published; each entry needs date, title, url and
-# optionally summary and label.
-carouselTitle: "Latest"
-carousel:
-  - date: 2026-12-01
-    title: "Placeholder article one"
-    summary: "Placeholder summary. Replace this entry with a real article: the slide shows its date, title and link."
-    url: "/news/"
-    label: "News"
-  - date: 2026-11-20
-    title: "Placeholder article two"
-    summary: "Placeholder summary. Replace this entry with a real article: the slide shows its date, title and link."
-    url: "/space-systems/"
-    label: "Space Systems"
-  - date: 2026-11-08
-    title: "Placeholder article three"
-    summary: "Placeholder summary. Replace this entry with a real article: the slide shows its date, title and link."
-    url: "/news/"
-    label: "News"
-  - date: 2026-10-27
-    title: "Placeholder article four"
-    summary: "Placeholder summary. Replace this entry with a real article: the slide shows its date, title and link."
-    url: "/space-systems/"
-    label: "Space Systems"
-  - date: 2026-10-14
-    title: "Placeholder article five"
-    summary: "Placeholder summary. Replace this entry with a real article: the slide shows its date, title and link."
-    url: "/news/"
-    label: "News"
+# The homepage carousel reads its slides from a `carousel` list here, one entry
+# per slide (date, title, url, optional summary, label, image). With no list it
+# falls back to the newest articles in mainSections, which is what the site does
+# now. Add the list back only when a specific set of slides has to be pinned.
 ---
