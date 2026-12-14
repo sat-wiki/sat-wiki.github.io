@@ -21,11 +21,13 @@
   </article>
 
   <style>
-    /* The wordmark face the rest of the site ships, served from /fonts/. */
+    /* The wordmark face: Titillium Web, SIL Open Font License, so the site can
+       redistribute it. Served locally from /fonts/, licence file alongside. */
     @font-face {
-      font-family: "Formula1";
-      src: url("{{ `fonts/Formula1-Bold.woff2` | relURL }}") format("woff2");
-      font-weight: 700;
+      font-family: "Titillium";
+      src: url("{{ `fonts/TitilliumWeb-Black.woff2` | relURL }}") format("woff2");
+      font-weight: 900;
+      font-style: normal;
       font-display: swap;
     }
 
@@ -60,9 +62,9 @@
       margin-bottom: 0;
       padding: 0;
       text-align: center;
-      font-family: "Formula1", "Arial Black", "Segoe UI", Impact, sans-serif;
-      font-weight: 700;
-      font-size: clamp(1.6rem, 10.5vw, 9rem);
+      font-family: "Titillium", "Arial Narrow", "Segoe UI", Impact, sans-serif;
+      font-weight: 900;
+      font-size: clamp(1.7rem, 11.5vw, 10rem);
       line-height: 0.92;
       letter-spacing: -0.015em;
       white-space: nowrap;
@@ -70,6 +72,7 @@
       color: #ffffff;
       mix-blend-mode: difference;
       user-select: none;
+      will-change: transform;
     }
 
     .mission__copy {
@@ -107,7 +110,45 @@
       .mission__masthead {
         color: #000;
         mix-blend-mode: normal;
+        transform: none;
       }
     }
   </style>
+
+  <script>
+    /* The wordmark rises faster than the page as the reader scrolls, then eases
+       to a stop so it never outruns the copy. Offsets are computed from the
+       scroll position rather than accumulated, so a jump to an anchor or a
+       restored scroll position lands in the right place. */
+    (function () {
+      var mark = document.querySelector('.mission__masthead');
+      if (!mark) return;
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var lift = 0;
+      var limit = 380; // furthest the wordmark is allowed to travel, px
+      var reach = 520; // scroll distance over which that lift is used up
+      var queued = false;
+
+      function paint() {
+        queued = false;
+        var y = window.scrollY || window.pageYOffset || 0;
+        // 1 - e^(-y/reach) approaches 1 smoothly and never overshoots.
+        var eased = 1 - Math.exp(-y / reach);
+        lift = -limit * eased;
+        mark.style.transform = 'translate3d(0,' + lift.toFixed(2) + 'px,0)';
+      }
+
+      function onScroll() {
+        if (queued) return;
+        queued = true;
+        window.requestAnimationFrame(paint);
+      }
+
+      if (calm.matches) return;
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      paint();
+    })();
+  </script>
 {{ end }}
+

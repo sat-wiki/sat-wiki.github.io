@@ -31,9 +31,10 @@ chunqiu/styles.css
 chunqiu/text/LICENSE
 chunqiu/text/text.txt
 css/main.bundle.min.7c3dda3150f9e39508def89c1f13a77a9b7eea0bdcca8254bca15039e2c6f6975c855798a1ae13c1c44318d9272e44f828cfd823ee946ca65b57b3c18b0b4e90.css
-fonts/Formula1-Bold.woff2
 fonts/leaderboard.ttf
 fonts/SmileySans-Oblique-HTQY.ttf
+fonts/TitilliumWeb-Black.woff2
+fonts/TitilliumWeb-LICENSE.txt
 img/logo-satwiki.png
 img/mission-hero.jpg
 js/appearance.min.764f412f07ea715415e9123a5eb5f355429502d0b760146b9bcab854bc50829dee14488594acd935dfcdc6a0fe7e6d14d7bee914ebb9272b251aa238cb52c4dd.js
