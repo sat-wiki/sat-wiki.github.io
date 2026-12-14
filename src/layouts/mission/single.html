@@ -31,6 +31,14 @@
       font-display: swap;
     }
 
+    /* Photograph and wordmark ride the same offset, so the white edge they
+       share rises with the letters instead of staying pinned to the page. */
+    .mission__hero,
+    .mission__masthead {
+      transform: translate3d(0, var(--mission-lift, 0px), 0);
+      will-change: transform;
+    }
+
     .mission__hero {
       position: relative;
       margin: 0;
@@ -72,7 +80,6 @@
       color: #ffffff;
       mix-blend-mode: difference;
       user-select: none;
-      will-change: transform;
     }
 
     .mission__copy {
@@ -107,25 +114,27 @@
     }
 
     @media print {
+      .mission__hero,
+      .mission__masthead {
+        transform: none;
+      }
       .mission__masthead {
         color: #000;
         mix-blend-mode: normal;
-        transform: none;
       }
     }
   </style>
 
   <script>
-    /* The wordmark rises faster than the page as the reader scrolls, then eases
-       to a stop so it never outruns the copy. Offsets are computed from the
-       scroll position rather than accumulated, so a jump to an anchor or a
-       restored scroll position lands in the right place. */
+    /* Photograph and wordmark rise faster than the page as the reader scrolls,
+       then ease to a stop so they never outrun the copy. The offset is computed
+       from the scroll position rather than accumulated, so a jump to an anchor
+       or a restored scroll position lands in the right place. */
     (function () {
-      var mark = document.querySelector('.mission__masthead');
-      if (!mark) return;
+      var stage = document.querySelector('.mission');
+      if (!stage) return;
       var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-      var lift = 0;
-      var limit = 380; // furthest the wordmark is allowed to travel, px
+      var limit = 380; // furthest the pair is allowed to travel, px
       var reach = 520; // scroll distance over which that lift is used up
       var queued = false;
 
@@ -134,8 +143,7 @@
         var y = window.scrollY || window.pageYOffset || 0;
         // 1 - e^(-y/reach) approaches 1 smoothly and never overshoots.
         var eased = 1 - Math.exp(-y / reach);
-        lift = -limit * eased;
-        mark.style.transform = 'translate3d(0,' + lift.toFixed(2) + 'px,0)';
+        stage.style.setProperty('--mission-lift', (-limit * eased).toFixed(2) + 'px');
       }
 
       function onScroll() {
