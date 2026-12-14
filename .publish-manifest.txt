@@ -8,8 +8,8 @@ biological-sciences/index.xml
 biological-sciences/page/1/index.html
 categories/index.html
 categories/index.xml
-chunqiu/LICENSE
 chunqiu/index.html
+chunqiu/LICENSE
 chunqiu/script.js
 chunqiu/styles.css
 chunqiu/text/LICENSE
@@ -18,10 +18,10 @@ css/main.bundle.min.7c3dda3150f9e39508def89c1f13a77a9b7eea0bdcca8254bca15039e2c6
 favicon-16x16.png
 favicon-32x32.png
 favicon.ico
+fonts/leaderboard.ttf
 fonts/SmileySans-Oblique-HTQY.ttf
 fonts/TitilliumWeb-Black.woff2
 fonts/TitilliumWeb-LICENSE.txt
-fonts/leaderboard.ttf
 img/logo-satwiki.png
 img/mission-hero.jpg
 index.html
@@ -41,8 +41,8 @@ news/page/1/index.html
 robots.txt
 series/index.html
 series/index.xml
-site.webmanifest
 sitemap.xml
+site.webmanifest
 space-systems/index.html
 space-systems/index.xml
 space-systems/page/1/index.html

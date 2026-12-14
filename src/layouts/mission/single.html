@@ -1,19 +1,26 @@
 {{ define "main" }}
   <article class="mission">
     <figure class="mission__hero">
-      <img
-        src="{{ `img/mission-hero.jpg` | relURL }}"
-        alt="A wide band of the Milky Way crossing a dense field of stars."
-        width="1920"
-        height="1080"
-        fetchpriority="high"
-        decoding="async" />
+      <div class="mission__frame">
+        <img
+          src="{{ `img/mission-hero.jpg` | relURL }}"
+          alt="A wide band of the Milky Way crossing a dense field of stars."
+          width="1920"
+          height="1080"
+          fetchpriority="high"
+          decoding="async" />
+      </div>
+      <div class="mission__veil"></div>
     </figure>
 
     {{/* The wordmark straddles the lower edge of the photograph, as in the
-      sketch. `difference` turns the white glyphs black once they cross onto
-      the page below, so one rule works on both sides of the edge. */}}
-    <h1 class="mission__masthead">{{ .Title }}</h1>
+      sketch. Two copies of the same line are clipped to either side of that
+      edge: white over the sky, page ink over the paper. Em units keep the cut
+      exactly where the negative margin puts the edge, at any font size. */}}
+    <h1 class="mission__masthead">
+      <span class="mission__ink">{{ .Title }}</span>
+      <span class="mission__over" aria-hidden="true">{{ .Title }}</span>
+    </h1>
 
     <div class="mission__copy prose dark:prose-invert">
       {{ .Content }}
@@ -31,6 +38,11 @@
       font-display: swap;
     }
 
+    .mission {
+      /* Distance the wordmark reaches up over the photograph. */
+      --overlap: 0.52em;
+    }
+
     /* Photograph and wordmark ride the same offset, so the white edge they
        share rises with the letters instead of staying pinned to the page. */
     .mission__hero,
@@ -46,17 +58,37 @@
          the same way the home page banner does. */
       width: 100vw;
       margin-left: calc(50% - 50vw);
-      height: clamp(260px, 46vh, 520px);
+      height: clamp(340px, 68vh, 780px);
       overflow: hidden;
-      background: #0b1b2b;
+      background: #05080e;
     }
 
-    .mission__hero img {
+    /* The photograph is taller than its frame so it can drift against the
+       scroll without ever showing a seam. */
+    .mission__frame {
+      position: absolute;
+      inset: -16% 0;
+      transform: translate3d(0, var(--mission-drift, 0px), 0);
+      will-change: transform;
+    }
+
+    .mission__frame img {
       display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center;
+    }
+
+    /* Deepens the sky towards the edge so the white half of the wordmark has
+       something to sit on, and keeps the cut from looking like a seam. */
+    .mission__veil {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(4, 7, 14, 0.35) 0%, rgba(4, 7, 14, 0) 34%),
+        linear-gradient(to bottom, rgba(4, 7, 14, 0) 52%, rgba(4, 7, 14, 0.72) 100%);
+      pointer-events: none;
     }
 
     .mission__masthead {
@@ -66,25 +98,46 @@
          stays symmetrical against a full-bleed photograph. */
       width: 100vw;
       margin-left: calc(50% - 50vw);
-      margin-top: -0.36em;
+      margin-top: calc(-1 * var(--overlap));
       margin-bottom: 0;
       padding: 0;
       text-align: center;
       font-family: "Titillium", "Arial Narrow", "Segoe UI", Impact, sans-serif;
       font-weight: 900;
-      font-size: clamp(1.7rem, 11.5vw, 10rem);
-      line-height: 0.92;
+      font-size: min(14.6vw, 15rem);
+      line-height: 0.9;
+      overflow-x: clip;
       letter-spacing: -0.015em;
       white-space: nowrap;
       text-transform: uppercase;
-      color: #ffffff;
-      mix-blend-mode: difference;
       user-select: none;
+    }
+
+    .mission__masthead span {
+      display: block;
+    }
+
+    /* Above the edge: white, with just enough shadow to hold shape over the
+       bright parts of the Milky Way. */
+    .mission__over {
+      position: absolute;
+      inset: 0;
+      color: #fff;
+      text-shadow:
+        0 0.012em 0.01em rgba(0, 0, 0, 0.45),
+        0 0.04em 0.16em rgba(0, 0, 0, 0.4);
+      clip-path: inset(0 0 calc(100% - var(--overlap)) 0);
+    }
+
+    .mission__ink {
+      /* Whatever the theme sets as body text: near-black on paper, near-white
+         in dark mode. */
+      color: inherit;
     }
 
     .mission__copy {
       max-width: 40rem;
-      margin: clamp(2.5rem, 7vh, 4rem) auto clamp(3rem, 8vh, 5rem);
+      margin: clamp(3.5rem, 8vh, 5.5rem) auto clamp(3rem, 8vh, 5rem);
     }
 
     /* The opening paragraph sets the question the rest of the page answers. */
@@ -103,47 +156,87 @@
     }
 
     @media (max-width: 640px) {
-      .mission__hero {
-        height: clamp(200px, 34vh, 320px);
+      .mission {
+        --overlap: 0.50em;
       }
-      /* One line, so the letters keep straddling the edge instead of breaking
-         in two across it. */
+      .mission__hero {
+        height: clamp(250px, 54vh, 460px);
+      }
       .mission__masthead {
-        margin-top: -0.34em;
+        font-size: 14.4vw;
+      }
+    }
+
+    /* Entrance: the sky settles out of a slight zoom while the wordmark opens
+       from wide tracking into its final setting. Both copies animate together,
+       so the cut stays on the edge through the whole move. */
+    @media (prefers-reduced-motion: no-preference) {
+      .mission__frame img {
+        animation: mission-zoom 1.8s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+      }
+      .mission__masthead {
+        animation: mission-settle 1.15s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+      }
+      @keyframes mission-zoom {
+        from {
+          transform: scale(1.14);
+        }
+        to {
+          transform: scale(1);
+        }
+      }
+      @keyframes mission-settle {
+        from {
+          opacity: 0;
+          letter-spacing: 0.05em;
+        }
+        to {
+          opacity: 1;
+          letter-spacing: -0.015em;
+        }
       }
     }
 
     @media print {
       .mission__hero,
-      .mission__masthead {
+      .mission__masthead,
+      .mission__frame {
         transform: none;
+        animation: none;
       }
-      .mission__masthead {
+      .mission__over {
+        display: none;
+      }
+      .mission__ink {
         color: #000;
-        mix-blend-mode: normal;
       }
     }
   </style>
 
   <script>
-    /* Photograph and wordmark rise faster than the page as the reader scrolls,
-       then ease to a stop so they never outrun the copy. The offset is computed
+    /* The photograph drifts and the wordmark rises, both faster than the page,
+       then ease to a stop so neither outruns the copy. Offsets are computed
        from the scroll position rather than accumulated, so a jump to an anchor
        or a restored scroll position lands in the right place. */
     (function () {
       var stage = document.querySelector('.mission');
-      if (!stage) return;
+      var frame = document.querySelector('.mission__frame');
+      if (!stage || !frame) return;
       var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-      var limit = 380; // furthest the pair is allowed to travel, px
-      var reach = 520; // scroll distance over which that lift is used up
       var queued = false;
 
       function paint() {
         queued = false;
         var y = window.scrollY || window.pageYOffset || 0;
-        // 1 - e^(-y/reach) approaches 1 smoothly and never overshoots.
-        var eased = 1 - Math.exp(-y / reach);
-        stage.style.setProperty('--mission-lift', (-limit * eased).toFixed(2) + 'px');
+
+        // Wordmark: approaches a 380px lift with a decaying rate.
+        var eased = 1 - Math.exp(-y / 620);
+        stage.style.setProperty('--mission-lift', (-380 * eased).toFixed(2) + 'px');
+
+        // Photograph: linear, capped by the slack the frame gives it, so the
+        // drift can never run off the top of the picture.
+        var slack = frame.offsetHeight * 0.13;
+        stage.style.setProperty('--mission-drift', Math.min(y * 0.16, slack).toFixed(2) + 'px');
       }
 
       function onScroll() {
@@ -159,4 +252,3 @@
     })();
   </script>
 {{ end }}
-
