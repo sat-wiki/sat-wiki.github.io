@@ -1,0 +1,12 @@
+{{- /* Registered here so an ordinary reload, rather than F5, picks up a freshly
+       published build: /sw.js answers navigations straight from the network. */ -}}
+<script>
+  (function () {
+    if (!('serviceWorker' in navigator) || location.protocol !== 'https:') {
+      return;
+    }
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).catch(function () {});
+    });
+  })();
+</script>
