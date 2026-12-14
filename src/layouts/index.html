@@ -1,6 +1,26 @@
 {{ define "main" }}
   {{- /* Full-bleed carousel replaces the hero; two mirrored banners and the
-       recent-article cards follow. */ -}}
+       recent-article cards follow.
+       The theme's landing hero used to supply the page's h1. With it gone the
+       page had no first-level heading at all, so the site title is kept here
+       as the h1 and hidden visually: the carousel already carries the title a
+       reader sees. */ -}}
+  <style>
+    .bfm-page-title {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+  <h1 class="bfm-page-title">{{ site.Title }}</h1>
+
   {{ partial "home/carousel.html" . }}
 
   {{ partial "home/banner.html" (dict
