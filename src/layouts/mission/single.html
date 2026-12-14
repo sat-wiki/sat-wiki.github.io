@@ -1,0 +1,113 @@
+{{ define "main" }}
+  <article class="mission">
+    <figure class="mission__hero">
+      <img
+        src="{{ `img/mission-hero.jpg` | relURL }}"
+        alt="A wide band of the Milky Way crossing a dense field of stars."
+        width="1920"
+        height="1080"
+        fetchpriority="high"
+        decoding="async" />
+    </figure>
+
+    {{/* The wordmark straddles the lower edge of the photograph, as in the
+      sketch. `difference` turns the white glyphs black once they cross onto
+      the page below, so one rule works on both sides of the edge. */}}
+    <h1 class="mission__masthead">{{ .Title }}</h1>
+
+    <div class="mission__copy prose dark:prose-invert">
+      {{ .Content }}
+    </div>
+  </article>
+
+  <style>
+    /* The wordmark face the rest of the site ships, served from /fonts/. */
+    @font-face {
+      font-family: "Formula1";
+      src: url("{{ `fonts/Formula1-Bold.woff2` | relURL }}") format("woff2");
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    .mission__hero {
+      position: relative;
+      margin: 0;
+      /* Break out of the body's column so the photograph runs edge to edge,
+         the same way the home page banner does. */
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      height: clamp(260px, 46vh, 520px);
+      overflow: hidden;
+      background: #0b1b2b;
+    }
+
+    .mission__hero img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .mission__masthead {
+      position: relative;
+      z-index: 2;
+      /* Center on the viewport rather than on the padded column, so the line
+         stays symmetrical against a full-bleed photograph. */
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      margin-top: -0.36em;
+      margin-bottom: 0;
+      padding: 0;
+      text-align: center;
+      font-family: "Formula1", "Arial Black", "Segoe UI", Impact, sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.6rem, 10.5vw, 9rem);
+      line-height: 0.92;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+      text-transform: uppercase;
+      color: #ffffff;
+      mix-blend-mode: difference;
+      user-select: none;
+    }
+
+    .mission__copy {
+      max-width: 40rem;
+      margin: clamp(2.5rem, 7vh, 4rem) auto clamp(3rem, 8vh, 5rem);
+    }
+
+    /* The opening paragraph sets the question the rest of the page answers. */
+    .mission__copy > p:first-child {
+      font-size: 1.2em;
+      line-height: 1.6;
+    }
+
+    /* Provenance note, set off from the argument the way the article pages
+       set off their footnotes. */
+    .mission__copy > p:last-child {
+      margin-top: 2.4rem;
+      padding-top: 1.3rem;
+      border-top: 1px solid color-mix(in oklab, currentColor 20%, transparent);
+      font-size: 0.92em;
+    }
+
+    @media (max-width: 640px) {
+      .mission__hero {
+        height: clamp(200px, 34vh, 320px);
+      }
+      /* One line, so the letters keep straddling the edge instead of breaking
+         in two across it. */
+      .mission__masthead {
+        margin-top: -0.34em;
+      }
+    }
+
+    @media print {
+      .mission__masthead {
+        color: #000;
+        mix-blend-mode: normal;
+      }
+    }
+  </style>
+{{ end }}

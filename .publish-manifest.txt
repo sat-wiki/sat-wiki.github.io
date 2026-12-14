@@ -1,4 +1,4 @@
-404.html
+﻿404.html
 android-chrome-192x192.png
 android-chrome-512x512.png
 apple-touch-icon.png
@@ -35,6 +35,7 @@ fonts/Formula1-Bold.woff2
 fonts/leaderboard.ttf
 fonts/SmileySans-Oblique-HTQY.ttf
 img/logo-satwiki.png
+img/mission-hero.jpg
 js/appearance.min.764f412f07ea715415e9123a5eb5f355429502d0b760146b9bcab854bc50829dee14488594acd935dfcdc6a0fe7e6d14d7bee914ebb9272b251aa238cb52c4dd.js
 js/background-blur.min.2b8477cfbdb6843f33fd6f7c9a9a1343c895e878a7b55c32979586e6c6ba1018372c0c66a011abdbd7bc1a912f98ea249043c82bfae8fb04a0f37f854ee1e920.js
 js/main.bundle.min.17b3d3bbe00602f12ed247330588c186dd330147642a44a8aca5159f5905a7a6e0a70abb06315b581aef2c4f6d0e4d4bac82dbc1b0916818b057f9ad42c4aae6.js
@@ -42,7 +43,6 @@ js/medium-zoom.67b71ecf7eecce38673a92244d1ffd93edb5f1aeedd12e725d0f67fe901828fa3
 js/reading-progress.min.5d84577898a2dc0e1ed36baf2acb508e94e0c0f59a7fdeef67c1aa264029d9a17ccaff47182411b19d9de2eec2d6ac67f610f61bd938aa18af177ed66030cff1.js
 js/zen-mode.min.9814dee9614d32aeb56239d118edfe20acd6231424f9b19c2dd48835038414130a5e946c0d1c9087d60e60e31840c9babfd217e3d4b95643dc8d651a71ccdf4a.js
 lib/zoom/zoom.min.umd.a329835371a52b0bf6a58a0e657b1fe894b61fabada3736fb7780a7eaf202368322355c3d7968a6be777479547ec312f74e360a18754a20033bec26c7b5d940b.js
-mission/hero.jpg
 mission/index.html
 news/index.html
 news/index.xml
