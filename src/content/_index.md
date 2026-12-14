@@ -1,18 +1,29 @@
 ---
 title: "SatWiki Research"
-heroCaption: "SPACE SYSTEMS NOTES"
-heroLead: "How satellites are built, flown and tracked: launch records and subsystem explainers, written to be checked and re-read."
+heroCaption: "SATWIKI RESEARCH"
+heroLead: "The official website of SatWiki Research: self-directed work by members of the SatWiki community, in the biological sciences and in space systems."
 heroButtons:
+  - label: "About"
+    url: "/about/"
+  - label: "Branches"
+    url: "/biological-sciences/"
   - label: "News"
     url: "/news/"
-  - label: "Space Systems"
-    url: "/space-systems/"
-  - label: "TLE analyzer"
-    url: "/tools/tle_data_analyzer.html"
     style: "outline"
 
 # The homepage carousel reads its slides from a `carousel` list here, one entry
 # per slide (date, title, url, optional summary, label, image). With no list it
-# falls back to the newest articles in mainSections, which is what the site does
-# now. Add the list back only when a specific set of slides has to be pinned.
+# falls back to the newest articles in mainSections. The two entries below pin
+# the branches to the front page; delete the list to go back to the fallback.
+carousel:
+  - label: "Branch"
+    title: "The Bio team"
+    summary: "Biological questions chosen by the people working on them, with method and result published together."
+    url: "/biological-sciences/"
+    link: "Open the branch"
+  - label: "Branch"
+    title: "The Space team"
+    summary: "Small satellites and the systems that keep them flying: power, attitude control, radios, tracking and orbits."
+    url: "/space-systems/"
+    link: "Open the branch"
 ---

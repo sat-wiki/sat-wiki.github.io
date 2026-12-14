@@ -6,19 +6,19 @@
 
 [[main]]
   name = "Branches"
-  pageRef = "space-systems"
+  pageRef = "biological-sciences"
   identifier = "branches"
   weight = 20
 
 [[main]]
-  name = "Space Systems"
-  pageRef = "space-systems"
+  name = "Bio"
+  pageRef = "biological-sciences"
   parent = "branches"
   weight = 1
 
 [[main]]
-  name = "Biological Sciences Collaboration"
-  pageRef = "biological-sciences"
+  name = "Space"
+  pageRef = "space-systems"
   parent = "branches"
   weight = 2
 

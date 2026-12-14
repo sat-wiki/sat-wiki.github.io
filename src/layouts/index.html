@@ -36,16 +36,19 @@
 
   {{ partial "home/banner.html" (dict
       "page" .
-      "id" "work"
+      "id" "branches"
       "side" "right"
       "tone" "orbit"
-      "eyebrow" "Output"
-      "title" "Our Work"
-      "href" "/news/"
-      "link" "Browse every post"
+      "eyebrow" "Two teams"
+      "title" "Bio and Space"
+      "href" "/biological-sciences/"
+      "link" "Meet the branches"
       "image" "img/work-hero.jpg") }}
 
-  <div class="mt-4">
-    {{ partial "recent-articles/main.html" . }}
-  </div>
+  {{ $posted := where site.RegularPages "Type" "in" site.Params.mainSections }}
+  {{ if $posted }}
+    <div class="mt-4">
+      {{ partial "recent-articles/main.html" . }}
+    </div>
+  {{ end }}
 {{ end }}

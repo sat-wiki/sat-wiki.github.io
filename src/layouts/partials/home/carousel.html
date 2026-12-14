@@ -11,6 +11,7 @@
         url: "/news/some-post/"
         label: "News"
         image: "/images/hero.jpg"     # optional; a gradient is used otherwise
+        link: "Read the post"         # optional; defaults to "Read article"
   With no entries it falls back to the newest articles in mainSections.
 
   Styles are written out in full rather than as Tailwind utilities: the
@@ -19,7 +20,7 @@
 {{ $items := slice }}
 {{ with .Params.carousel }}
   {{ range . }}
-    {{ $items = $items | append (dict "date" .date "title" .title "summary" .summary "url" .url "label" .label "image" .image) }}
+    {{ $items = $items | append (dict "date" .date "title" .title "summary" .summary "url" .url "label" .label "image" .image "link" .link) }}
   {{ end }}
 {{ end }}
 {{ if not $items }}
@@ -316,7 +317,7 @@
                 {{ end }}
                 {{ with $item.url }}
                   <a class="bfc-link" href="{{ . | relLangURL }}">
-                    Read article
+                    {{ $item.link | default "Read article" }}
                     <span aria-hidden="true">&rarr;</span>
                   </a>
                 {{ end }}

@@ -9,7 +9,7 @@ enableCodeCopy = true
 enableStructuredBreadcrumbs = true
 enableA11y = false
 
-mainSections = ["news", "space-systems"]
+mainSections = ["news", "biological-sciences", "space-systems"]
 
 [header]
   layout = "fixed-fill-blur"

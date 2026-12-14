@@ -1,6 +1,6 @@
 ---
 title: "News"
-description: "Launch, constellation, policy and failure records from SatWiki Research."
+description: "Releases and announcements from SatWiki Research: mission milestones, datasets, papers and corrections."
 ---
 
-News posts are archived here in reverse chronological order. Each one aims to answer three questions: what happened, when it happened, and what the claim rests on.
+News carries dated announcements from the two teams, newest first. Each entry states what was released, when, and where it can be found; the technical detail stays in the branch pages.
