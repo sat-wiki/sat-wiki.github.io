@@ -273,6 +273,7 @@
        seven-second wait, then hands over to the next slide. Short by design,
        so the movement stays tied to the pill rather than the whole frame. */
     .bfc-dot {
+      position: relative;
       width: 1.5rem;
       height: 0.25rem;
       padding: 0;
@@ -280,22 +281,24 @@
       border-radius: 9999px;
       background: rgba(255, 255, 255, 0.35);
       cursor: pointer;
+      overflow: hidden;
       transition: background 0.2s ease, width 0.2s ease;
     }
     .bfc-dot.is-active {
       width: 2.5rem;
       background: rgba(255, 255, 255, 0.28);
-      overflow: hidden;
     }
-    .bfc-dot.is-active::before {
-      content: "";
+    /* The fill is scaled on the compositor rather than resized: no layout, no
+       repaint of the bar per frame, and it keeps time even when the main
+       thread is busy. */
+    .bfc-dot__fill {
       display: block;
-      width: calc(100% * var(--bfc-p, 0));
+      width: 100%;
       height: 100%;
       background: #fff;
-    }
-    .bfc-dot.is-active[data-dot] {
-      will-change: background-color;
+      transform: scaleX(0);
+      transform-origin: left center;
+      will-change: transform;
     }
     .bfc-dot:focus-visible {
       outline: 2px solid #fff;
@@ -396,7 +399,7 @@
                 data-dot="{{ $i }}"
                 role="tab"
                 aria-label="Slide {{ add $i 1 }} of {{ $count }}"
-                aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}"></button>
+                aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}"><span class="bfc-dot__fill" data-fill aria-hidden="true"></span></button>
             {{ end }}
           </div>
           <div class="bfc-arrows">
@@ -438,25 +441,51 @@
       window.addEventListener("resize", sizeViewport);
       window.addEventListener("orientationchange", sizeViewport);
 
+      /* Geometry is read on layout changes only. Reading scrollLeft and
+         clientWidth inside the animation loop forced a style/layout flush
+         every frame, which is what made the dwell bar stutter. */
+      var slideW = 0;
+      var target = 0;
+      var settling = 0;
+      function measure() {
+        slideW = track.clientWidth || 1;
+        if (!settling) track.scrollLeft = target * slideW;
+      }
+      measure();
+
       function current() {
-        var w = track.clientWidth || 1;
-        var i = Math.round(track.scrollLeft / w);
+        if (!slideW) measure();
+        var i = Math.round(track.scrollLeft / slideW);
         return Math.min(Math.max(i, 0), dots.length - 1);
       }
+      function fillOf(d) { return d ? d.querySelector("[data-fill]") : null; }
+
+      var painted = -1;
       function paint(i) {
+        if (i === painted) return;
+        painted = i;
         dots.forEach(function (d, n) {
           var on = n === i;
           d.classList.toggle("is-active", on);
           d.setAttribute("aria-selected", on ? "true" : "false");
-          if (!on) d.style.setProperty("--bfc-p", 0);
+          if (!on) {
+            var f = fillOf(d);
+            if (f) {
+              f.getAnimations().forEach(function (a) { a.cancel(); });
+              f.style.transform = "";
+            }
+          }
         });
         if (prev) prev.disabled = i === 0;
         if (next) next.disabled = i === dots.length - 1;
       }
       function goTo(i, instant) {
         i = Math.min(Math.max(i, 0), dots.length - 1);
-        track.scrollTo({ left: i * track.clientWidth, behavior: instant ? "auto" : "smooth" });
+        target = i;
+        settling = instant ? 0 : 1;
+        track.scrollTo({ left: i * slideW, behavior: instant ? "auto" : "smooth" });
         paint(i);
+        if (settling) setTimeout(function () { settling = 0; }, 900);
       }
 
       dots.forEach(function (d) {
@@ -473,80 +502,59 @@
         if (e.key === "ArrowRight") { e.preventDefault(); goTo(current() + 1); restart(); }
       });
 
-      /* Autoplay: advance on a fixed dwell time and let the active pill thicken
-         as that time runs out, so the wait is legible. Progress is driven by the
-         same clock as the timer: hovering or focusing freezes both, and the bar
-         resumes from where it stopped rather than starting over. */
+      /* Autoplay. The dwell bar is a WAAPI transform animation: it runs on the
+         compositor, so it stays smooth while the main thread works, and pausing
+         is anim.pause() with the resume picking up exactly where it stopped. */
       var DELAY = 7000;
       var timer = 0;
-      var rafId = 0;
-      var startAt = 0;
-      var elapsed = 0;
+      var anim = null;
       var paused = false;
       var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      function setBar(i, p) {
-        if (dots[i]) dots[i].style.setProperty("--bfc-p", p);
+      function clearBar() {
+        if (timer) { clearTimeout(timer); timer = 0; }
+        if (anim) { anim.onfinish = null; anim.cancel(); anim = null; }
       }
 
-      function stopProgress() {
-        if (rafId) cancelAnimationFrame(rafId);
-        rafId = 0;
-        if (startAt) {
-          elapsed += performance.now() - startAt;
-          startAt = 0;
+      function runBar(remaining) {
+        clearBar();
+        if (dots.length < 2) return;
+        var f = fillOf(dots[painted < 0 ? current() : painted]);
+        if (!f) return;
+        var dur = typeof remaining === "number" && remaining > 0 ? remaining : DELAY;
+        if (reduceMotion) {
+          timer = setTimeout(advance, dur);
+          return;
         }
+        anim = f.animate(
+          [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
+          { duration: DELAY, easing: "linear", fill: "both" }
+        );
+        if (dur < DELAY) anim.currentTime = DELAY - dur;
+        anim.onfinish = advance;
       }
 
-      function startProgress() {
-        if (reduceMotion) return;
-        if (!startAt) startAt = performance.now();
-        if (rafId) return;
-        var step = function (now) {
-          rafId = 0;
-          var p = Math.min((elapsed + (now - startAt)) / DELAY, 1);
-          setBar(current(), p);
-          if (p < 1) rafId = requestAnimationFrame(step);
-        };
-        rafId = requestAnimationFrame(step);
+      function advance() {
+        var i = current();
+        clearBar();
+        var last = i >= dots.length - 1;
+        goTo(last ? 0 : i + 1, last);
+        runBar();
       }
 
-      function schedule(remaining) {
-        clearTimeout(timer);
-        timer = 0;
-        if (paused || reduceMotion || document.hidden || dots.length < 2) return;
-        var wait = typeof remaining === "number" ? remaining : DELAY - elapsed;
-        if (wait <= 0) { elapsed = 0; wait = DELAY; }
-        startProgress();
-        timer = setTimeout(function () {
-          timer = 0;
-          stopProgress();
-          elapsed = 0;
-          var i = current();
-          if (i >= dots.length - 1) {
-            goTo(0, true);
-          } else {
-            goTo(i + 1);
-          }
-          setBar(current(), 0);
-          schedule();
-        }, wait);
-      }
       function restart() {
-        stopProgress();
-        elapsed = 0;
-        setBar(current(), 0);
-        schedule();
+        clearBar();
+        runBar();
       }
       function freeze() {
+        if (reduceMotion) return;
         paused = true;
-        clearTimeout(timer);
-        timer = 0;
-        stopProgress();
+        if (anim) anim.pause();
       }
       function thaw() {
+        if (reduceMotion) return;
         paused = false;
-        schedule(DELAY - elapsed);
+        if (anim) anim.play();
       }
 
       root.addEventListener("pointerenter", freeze);
@@ -555,24 +563,36 @@
       root.addEventListener("focusout", thaw);
       track.addEventListener("pointerdown", function () { restart(); });
       document.addEventListener("visibilitychange", function () {
-        if (document.hidden) {
-          clearTimeout(timer);
-          timer = 0;
-          stopProgress();
-        } else if (!paused) {
-          schedule(DELAY - elapsed);
-        }
+        if (reduceMotion) return;
+        if (document.hidden) { if (anim) anim.pause(); }
+        else if (!paused && anim) anim.play();
       });
 
+      /* Repaint the dots once per frame at most, and only when the slide
+         actually changed. */
       var raf = 0;
       track.addEventListener("scroll", function () {
         if (raf) return;
-        raf = requestAnimationFrame(function () { raf = 0; paint(current()); });
+        raf = requestAnimationFrame(function () {
+          raf = 0;
+          if (settling) return;
+          var i = current();
+          if (i !== painted) {
+            paint(i);
+            if (!paused) runBar();
+          }
+        });
       });
+      track.addEventListener("scrollend", function () { settling = 0; });
+
+      if (window.ResizeObserver) {
+        new ResizeObserver(measure).observe(track);
+      }
+      window.addEventListener("resize", measure);
+      window.addEventListener("orientationchange", measure);
 
       paint(0);
-      setBar(0, 0);
-      schedule();
+      runBar();
     })();
   </script>
 {{ end }}
