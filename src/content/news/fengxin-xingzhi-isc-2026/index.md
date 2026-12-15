@@ -11,8 +11,6 @@ categories: ["Space Systems"]
   <figcaption>The joint delegation on the closing-ceremony stage: the HAMSAT banner, the Overall Championship pennant and teammates from the Intellink Society.</figcaption>
 </figure>
 
-**HARBIN, China — 24 July 2026**
-
 The Fengxin-Xingzhi joint delegation, consisting of SatWiki, Hyacinth Amateur Satellite Team (HAMSAT), Intellink Society of Astronautics of Dalian University of Technology, and the Hong Kong Amateur Radio Transmitting Society (VR2HK), has secured the Overall Championship of the 2026 International Space Communication Challenge, which ran 20 to 24 July 2026 at Harbin Institute of Technology.
 
 Hosted by Harbin Institute of Technology and Beijing University of Posts and Telecommunications, with advisory support from the Asia-Pacific Space Cooperation Organization (APSCO) and the Amateur Radio Branch of the Chinese Radio Association, this international contest covers satellite communication, deep-space exploration, space-based networks, space TT&C and amateur satellite applications across six official tracks: SpaceCom Maker, Amateur Satellite Concept, Radio Wave Duel, Weather Satellite Reception, Deep-Space Tracking, and Satellite Enigma Race.
