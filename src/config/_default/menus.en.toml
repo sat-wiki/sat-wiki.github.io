@@ -23,14 +23,9 @@
   weight = 2
 
 [[main]]
-  name = "Tools"
-  url = "/tools/tle_data_analyzer.html"
-  weight = 30
-
-[[main]]
   name = "About"
   pageRef = "about"
-  weight = 40
+  weight = 30
 
 # -- Footer Menu --
 [[footer]]
