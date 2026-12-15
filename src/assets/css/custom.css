@@ -99,3 +99,28 @@ body:not(:has(.toc)) section > .max-w-fit {
   font-size: inherit;
   line-height: inherit;
 }
+
+/* ---------------------------------------------------------------------------
+   Article figures
+   Plain <figure> blocks inside the prose column: full column width, quiet
+   caption, no border so the photograph carries the frame.
+   ------------------------------------------------------------------------- */
+
+.article-content figure.post-fig {
+  margin: 2rem 0;
+}
+
+.article-content figure.post-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.4rem;
+}
+
+.article-content figure.post-fig figcaption {
+  margin-top: 0.65rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: rgb(var(--color-neutral-500));
+  text-align: left;
+}
