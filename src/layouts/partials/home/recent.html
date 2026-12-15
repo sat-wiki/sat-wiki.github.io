@@ -63,12 +63,8 @@
     .home-latest__all:hover .news-arrow {
       transform: translateX(0.28rem);
     }
-    /* The lead entry takes display type; the rest stay at the newsroom size. */
-    .home-latest__lead .news-row__title {
-      font-size: clamp(1.4rem, 2.3vw, 1.9rem);
-      line-height: 1.16;
-      letter-spacing: -0.02em;
-    }
+    /* Every entry on the front page keeps the newsroom headline size; the lead
+       is set apart by its summary running whole, not by a bigger face. */
     .home-latest__lead .news-row__more {
       color: var(--news-mute);
     }
