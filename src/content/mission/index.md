@@ -1,6 +1,6 @@
 ---
 title: "Our Mission"
-description: "Why SatWiki Research exists: work chosen by the people doing it, published with its evidence, and kept readable a year later."
+description: "How SatWiki Research puts self-directed work on the record: what the two teams publish, and what every note has to carry."
 showHero: false
 showBreadcrumbs: false
 showAuthor: false
@@ -10,32 +10,32 @@ showRelated: false
 sharingLinks: []
 ---
 
-SatWiki Research exists so that work done out of interest can be read, checked and built on by someone who was never in the room.
+SatWiki Research publishes work that people here chose to do, with the method attached, so a reader who was never in the room can check it and carry it on.
 
 ## Most of it stays in a drawer.
 
-Most research done outside an institution never leaves the room where it was made. A spreadsheet, a lab notebook, a folder of spectra, a working CubeSat schematic: the work is often good, and the only thing missing is the habit of writing it down where the next person can find it.
+A spreadsheet whose columns only its author can follow. A lab notebook holding six weeks of counts with no summary. In a folder, spectra named by the day each one was run. On one laptop, a CubeSat schematic. The work behind each of these is usually sound. What it lacks is the last step, writing it down where the next person can find it.
 
-SatWiki Research is the part of SatWiki where that habit is kept. Members bring the questions they have set themselves, and the answer is published with enough of the working attached that a reader can disagree with it on the evidence. Work here is voluntary, so it is published when there is something worth recording rather than on a schedule.
+SatWiki Research is where SatWiki members take that step. Two teams pick their own questions, run them as far as their own time allows, and file the result here with the method beside it. Nobody is paid for it, so a note appears when there is something to record.
 
 ## Two teams, one record.
 
-- **[Biological Sciences Collaboration](/biological-sciences/)** An experiment or a dataset, with the method filed beside it.
-- **[Space Systems](/space-systems/)** A subsystem — power, attitude control, radios, flight software, orbital mechanics — that has to survive a test campaign and then a launch.
+- **[Biological Sciences Collaboration](/biological-sciences/)** Bench work and datasets, each filed with the method that produced it.
+- **[Space Systems](/space-systems/)** Power boards, radios, flight software and orbits: parts that have to pass a test campaign before they fly.
 
-Both teams publish the same way: what was asked, how it was done, what came out, and where the uncertainty sits.
+Both teams write down the same four things: what was asked, how it was done, what came out, and where the uncertainty sits.
 
-## Four rules the record keeps.
+## What every note has to carry.
 
-1. **The evidence travels with the claim.** A number arrives with its source, a method with its parameters, a failure with the conditions that produced it. Nothing is stated at a precision the working cannot support.
-2. **Partial work is published as partial.** A method that did not work, a dataset with three gaps in it, a campaign cut short: the state of the work is reported along with the work, since a reader who knows where a result stops can still use it.
-3. **A correction stays visible.** When a note turns out wrong it is amended in the open, the earlier reading kept in the page, rather than quietly replaced by a tidier version that leaves no trace of the error.
-4. **Commentary is labelled.** A note that argues says so. The finding stays distinguishable from the opinion about it, and the record itself is kept plain.
+1. **The evidence comes with the claim.** Every table of numbers sits above its source: the run, the file, the date it was taken. Where the working stops at two decimal places, the note gives two.
+2. **A result can be partial and still be published.** The power board that would not hold its rail, the dataset still missing half its samples, the campaign that stopped when term began: the note says where it stopped, and a reader who needs only the part that did work can still use it.
+3. **A correction stays on the page.** When a note turns out wrong, a dated correction goes at the foot and the sentence that was wrong stays where it is, so a reader can see what changed and when.
+4. **An argument is marked as an argument.** A note can make a case. Where it does, the sentence says so, and the measurements it argues from are still there to be checked.
 
-> The reader a year from now is the one the record is written for.
+> A note is finished when a reader can repeat the run without asking us anything.
 
 ## The notebook beside the wiki.
 
-The encyclopedic record of satellites belongs to the community wiki at [sat.huijiwiki.com](https://sat.huijiwiki.com/). This site is the notebook beside it: the reference lives there, the working notes and the release log live here.
+Satellite facts, from launch dates to orbits to transponders, live on the community wiki at [sat.huijiwiki.com](https://sat.huijiwiki.com/), which is where they belong. This site keeps the working around them: the test that failed, the budget that would not close, the release log.
 
-Built with Hugo and the Blowfish theme. Source and corrections on [GitHub](https://github.com/sat-wiki/sat-wiki.github.io). If something here is wrong, an issue is the fastest way to fix it.
+The site runs on Hugo and the Blowfish theme, and the source and issue tracker are on [GitHub](https://github.com/sat-wiki/sat-wiki.github.io). If a number here is wrong, an issue is the quickest way to fix it.
