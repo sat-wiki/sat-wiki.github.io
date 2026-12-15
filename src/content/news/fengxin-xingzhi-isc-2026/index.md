@@ -1,6 +1,6 @@
 ---
 title: "Fengxin-Xingzhi delegation wins the overall championship at the 2026 International Space Communication Challenge"
-description: "SatWiki's joint delegation took first place in three tracks and the highest aggregate score among delegations at the Harbin contest, with scale launch-vehicle models, SatSDR hardware and multi-site ground-station support."
+description: "Space Systems' joint delegation took first place in three tracks and the highest aggregate score among delegations at the Harbin contest, with scale launch-vehicle models, SatSDR hardware and multi-site ground-station support."
 date: 2026-07-24
 summary: "First place in three of the six official tracks and the highest aggregate delegation score at the Harbin contest."
 categories: ["Space Systems"]
@@ -11,7 +11,7 @@ categories: ["Space Systems"]
   <figcaption>The joint delegation on the closing-ceremony stage: the HAMSAT banner, the Overall Championship pennant and teammates from the Intellink Society.</figcaption>
 </figure>
 
-The Fengxin-Xingzhi joint delegation, consisting of SatWiki, Hyacinth Amateur Satellite Team (HAMSAT), Intellink Society of Astronautics of Dalian University of Technology, and the Hong Kong Amateur Radio Transmitting Society (VR2HK), has secured the Overall Championship of the 2026 International Space Communication Challenge, which ran 20 to 24 July 2026 at Harbin Institute of Technology.
+The Fengxin-Xingzhi joint delegation, consisting of SatWiki Space Systems (SSS), Hyacinth Amateur Satellite Team (HAMSAT), Intellink Society of Astronautics of Dalian University of Technology, and the Hong Kong Amateur Radio Transmitting Society (VR2HK), has secured the Overall Championship of the 2026 International Space Communication Challenge, which ran 20 to 24 July 2026 at Harbin Institute of Technology.
 
 Hosted by Harbin Institute of Technology and Beijing University of Posts and Telecommunications, with advisory support from the Asia-Pacific Space Cooperation Organization (APSCO) and the Amateur Radio Branch of the Chinese Radio Association, this international contest covers satellite communication, deep-space exploration, space-based networks, space TT&C and amateur satellite applications across six official tracks: SpaceCom Maker, Amateur Satellite Concept, Radio Wave Duel, Weather Satellite Reception, Deep-Space Tracking, and Satellite Enigma Race.
 
@@ -22,14 +22,14 @@ Hosted by Harbin Institute of Technology and Beijing University of Posts and Tel
 
 Under the delegation scoring mechanism defined by the competition committee, Fengxin-Xingzhi attained outstanding results across multiple tracks: first place in Amateur Satellite Concept, Weather Satellite Reception and Deep-Space Tracking, second place in Satellite Enigma Race, third place in SpaceCom Maker, and fourth place in Radio Wave Duel. By aggregating its top-four track scores (including mandatory hardware-oriented track credits), the delegation claimed the highest overall title among participating delegations.
 
-SatWiki functioned as one of the core technical contributors within the joint delegation. Together with Dalian University of Technology's Intellink Society, Sat-Wiki delivered physical exhibits, technical documentation and presentation materials for SpaceCom Maker and Amateur Satellite Concept, including scale models of the Long March 2E and fairing-equipped Long March 5 launch vehicles. The two groups also supplied custom SatSDR SDR hardware for on-site communication experiments.
+SSS functioned as one of the core technical contributors within the joint delegation. Together with Dalian University of Technology's Intellink Society, SSS delivered physical exhibits, technical documentation and presentation materials for SpaceCom Maker and Amateur Satellite Concept, including scale models of the Long March 2E and fairing-equipped Long March 5 launch vehicles. The two groups also supplied custom SatSDR SDR hardware for on-site communication experiments.
 
 <figure class="post-fig">
   <img src="/news/fengxin-xingzhi-isc-2026/station-work.jpg" alt="Two members adjusting the feed of a ground-station dish while a laptop records the pass" loading="lazy">
   <figcaption>Aligning the feed before a pass, with the receiver logged on a laptop.</figcaption>
 </figure>
 
-Members from SatWiki took part in system tuning, signal demodulation and orbit-calculation workflows for Radio Wave Duel, Weather Satellite Reception and Deep-Space Tracking. For the globally-open Satellite Enigma Race, SatWiki coordinated multi-site ground-station resources, incorporating receiving stations located in Japan and the VR2HK station operated by the Hong Kong Amateur Radio Transmitting Society to strengthen the delegation's signal-receiving capability.
+Members from SSS took part in system tuning, signal demodulation and orbit-calculation workflows for Radio Wave Duel, Weather Satellite Reception and Deep-Space Tracking. For the globally-open Satellite Enigma Race, SatWiki coordinated multi-site ground-station resources, incorporating receiving stations located in Japan and the VR2HK station operated by the Hong Kong Amateur Radio Transmitting Society to strengthen the delegation's signal-receiving capability.
 
 <figure class="post-fig">
   <img src="/news/fengxin-xingzhi-isc-2026/field-station.jpg" alt="Two ground-station dishes set up beside a sports ground, with operators working on laptops" loading="lazy">
