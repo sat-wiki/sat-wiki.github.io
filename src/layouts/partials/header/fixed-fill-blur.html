@@ -17,10 +17,25 @@
     max-height: 2rem;
     max-width: 3.25rem;
   }
+  /* The name is wrapped by the script below, so it is no longer a direct child
+     of the menu; style it through its own class or it falls back to the theme's
+     body size. */
+  .bfm-brand__text {
+    font-size: 1.3125rem;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+  }
   .main-menu > a {
-    font-size: 1.125rem;
-    font-weight: 600;
-    line-height: 1.6;
+    font-size: 1.3125rem;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  @media (max-width: 640px) {
+    .bfm-brand__text,
+    .main-menu > a {
+      font-size: 1.1875rem;
+    }
   }
   /* Wordmark behaviour: at the top of the page the mark and the name read as
      one lockup; once the page moves, the name withdraws to the left and only
