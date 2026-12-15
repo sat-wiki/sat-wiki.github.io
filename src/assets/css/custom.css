@@ -63,8 +63,8 @@
    Reading column
    Article pages without a table of contents leave the right half of the body
    empty, because the prose column is flush left inside the 1280px shell. Centre
-   the column whenever there is no TOC to sit beside it, and give it a shade more
-   measure than the theme's 65ch so it reads as a page rather than a strip.
+   the column whenever there is no TOC to sit beside it, and widen the measure
+   well past the theme's 65ch so the shell is actually used on large screens.
    ------------------------------------------------------------------------- */
 
 body:not(:has(.toc)) #single_header {
@@ -77,5 +77,5 @@ body:not(:has(.toc)) section > .max-w-fit {
 
 #single_header,
 .article-content {
-  max-width: 40rem;
+  max-width: min(100%, 64rem);
 }
