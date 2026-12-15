@@ -153,13 +153,6 @@ body:not(:has(.toc)) .article-content {
   margin-bottom: 0;
 }
 
-/* The standfirst: the paragraph that carries the news, set a step above the
-   body so the page opens with a statement instead of a wall. */
-.article-content > p:first-of-type {
-  font-size: 1.12em;
-  line-height: 1.55;
-}
-
 .article-content h2 {
   margin-top: 2.6em;
   margin-bottom: 0.7em;
