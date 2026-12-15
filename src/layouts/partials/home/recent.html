@@ -4,8 +4,8 @@
 
   Markup and styles come from the newsroom index (`layouts/news/list.html` and
   the `.news-*` block in custom.css); this partial only adds a plain head —
-  heading, one line of prose, "All releases" — and a display size for the lead
-  entry. No kicker, no badge: the rows below already carry the newsroom voice.
+  a heading and a lowercase link to the archive — and a display size for the
+  lead entry. No kicker, no badge, no standfirst: the rows carry the voice.
   Entries are the newest pages in `mainSections`, capped by
   `homepage.showRecentItems`. With nothing published the block disappears.
 
@@ -28,11 +28,9 @@
     .home-latest__bar {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
-      grid-template-areas:
-        "title all"
-        "lede lede";
+      grid-template-areas: "title all";
       align-items: baseline;
-      gap: 0.35rem 2rem;
+      gap: 2rem;
     }
     .home-latest__title {
       grid-area: title;
@@ -42,14 +40,6 @@
       font-weight: 800;
       letter-spacing: -0.022em;
       text-wrap: balance;
-    }
-    .home-latest__lede {
-      grid-area: lede;
-      max-width: 40rem;
-      margin: 0.2rem 0 0;
-      font-size: 0.95rem;
-      line-height: 1.55;
-      color: var(--news-mute);
     }
     .home-latest__all {
       grid-area: all;
@@ -95,12 +85,11 @@
         grid-template-columns: minmax(0, 1fr);
         grid-template-areas:
           "title"
-          "lede"
           "all";
       }
       .home-latest__all {
         justify-self: start;
-        margin-top: 0.45rem;
+        margin-top: 0.5rem;
       }
     }
   </style>
@@ -109,8 +98,7 @@
   <section class="news-index home-latest" aria-labelledby="home-latest-title">
     <header class="news-mast">
       <div class="home-latest__bar">
-        <h2 class="home-latest__title" id="home-latest-title">From the two teams</h2>
-        <p class="home-latest__lede">Reports, notes and results, newest first.</p>
+        <h2 class="home-latest__title" id="home-latest-title">Latest advances</h2>
         <a class="home-latest__all" href="{{ `/news/` | relLangURL }}">All releases <span class="news-arrow" aria-hidden="true">&#8594;</span></a>
       </div>
     </header>
