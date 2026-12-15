@@ -79,3 +79,23 @@ body:not(:has(.toc)) section > .max-w-fit {
 .article-content {
   max-width: min(100%, 64rem);
 }
+
+/* ---------------------------------------------------------------------------
+   Body copy size
+   One step up from the theme default so the wider column does not read as a
+   wall of small type. Sizes are fixed px-equivalents rather than root em so the
+   64rem column and every layout measurement stay where they are.
+   ------------------------------------------------------------------------- */
+
+.article-content {
+  font-size: 1.125rem;
+  line-height: 1.75;
+}
+
+.article-content p,
+.article-content li,
+.article-content dd,
+.article-content blockquote {
+  font-size: inherit;
+  line-height: inherit;
+}
