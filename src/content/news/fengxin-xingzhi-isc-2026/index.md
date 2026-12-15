@@ -1,8 +1,8 @@
 ---
 title: "Fengxin-Xingzhi delegation wins the overall championship at the 2026 International Space Communication Challenge"
-description: "Space Systems' joint delegation took first place in three tracks and the highest aggregate score among delegations at the Harbin contest, with scale launch-vehicle models, SatSDR hardware and multi-site ground-station support."
+description: "The Fengxin-Xingzhi joint delegation secures the overall championship of the 2026 International Space Communication Challenge, claiming three track first places and the top aggregated score across six official competition categories in Harbin."
 date: 2026-07-24
-summary: "First place in three of the six official tracks and the highest aggregate delegation score at the Harbin contest."
+summary: "The Fengxin-Xingzhi delegation takes overall championship at the 2026 International Space Communication Challenge with three first-place finishes across six official tracks."
 categories: ["Space Systems"]
 ---
 
