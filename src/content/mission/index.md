@@ -14,7 +14,7 @@ SatWiki Research publishes work that people here chose to do, with the method at
 
 ## Most of it stays in a drawer.
 
-The work usually exists already. A spreadsheet carries columns only its author can follow. A lab notebook holds six weeks of counts and no summary. Spectra are named by the day each one was run, and a CubeSat schematic lives in a folder few people open. Each of these is sound science held back by a single missing step: writing it down where the next person can find it.
+The work usually exists already. A spreadsheet carries columns only its author can follow. A lab notebook holds six weeks of counts and no summary. Spectra are named by the day each one was run, and a CubeSat schematic lives in a folder few people open. Each of these is sound science held back by a single missing step: writing it down so the next person can find it.
 
 That step is the whole business of this site. Two teams choose their own questions, run them as far as their own time allows, and file the result here with the method beside it. Nobody is paid for it, so a note appears whenever there is something worth recording.
 
