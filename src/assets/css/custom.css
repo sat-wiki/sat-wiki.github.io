@@ -437,3 +437,229 @@ html.dark .news-index {
     display: none;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Site footer
+   A night band closing every page: the wordmark and one line of what the place
+   is on the left, three short lists on the right, the small print on a rule,
+   and the wordmark again at display size, cropped by the bottom edge. It runs
+   the full width of the viewport under the 1280px shell, as the home page
+   banners and the mission photograph do.
+   ------------------------------------------------------------------------- */
+
+.sitefoot {
+  --foot-mute: #93a0b0;
+  --foot-rule: rgba(255, 255, 255, 0.14);
+  --foot-accent: #5fb0ea;
+
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-top: clamp(3rem, 7vh, 5rem);
+  overflow: hidden;
+  background: #05080e;
+  color: #e9eef4;
+  font-size: 1rem;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+.sitefoot a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.sitefoot__inner {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: clamp(2.8rem, 6vh, 4.5rem) clamp(1.35rem, 4vw, 2rem) 0;
+}
+
+.sitefoot__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) auto;
+  gap: clamp(2.4rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.sitefoot__wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.sitefoot__wordmark img {
+  display: block;
+  width: auto;
+  height: 30px;
+  filter: brightness(1.35) saturate(1.1);
+}
+
+.sitefoot__pitch {
+  max-width: 25rem;
+  margin: 1.05rem 0 1.35rem;
+  color: var(--foot-mute);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.sitefoot__log {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding-bottom: 0.15rem;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-bottom: 1px solid var(--foot-rule);
+  transition: border-color 0.18s ease;
+}
+
+.sitefoot__log:hover {
+  border-bottom-color: var(--foot-accent);
+}
+
+.sitefoot__arrow {
+  transition: transform 0.18s ease;
+}
+
+.sitefoot__log:hover .sitefoot__arrow {
+  transform: translateX(0.25rem);
+}
+
+.sitefoot__cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(7rem, auto));
+  gap: clamp(1.6rem, 4vw, 3.5rem);
+}
+
+.sitefoot__col h2 {
+  margin: 0 0 0.85rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: #fff;
+}
+
+.sitefoot__col ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.sitefoot__col li + li {
+  margin-top: 0.55rem;
+}
+
+.sitefoot__col a {
+  color: var(--foot-mute);
+  transition: color 0.16s ease;
+}
+
+.sitefoot__col a:hover,
+.sitefoot__col a:focus-visible {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.sitefoot__base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem 2rem;
+  margin-top: clamp(2.4rem, 6vh, 3.6rem);
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--foot-rule);
+  color: var(--foot-mute);
+  font-size: 0.82rem;
+}
+
+.sitefoot__base p {
+  margin: 0;
+}
+
+.sitefoot__legal {
+  color: #cfd8e3;
+}
+
+.sitefoot__base .sitefoot__built {
+  margin-left: auto;
+}
+
+.sitefoot__base a {
+  color: #cfd8e3;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.28);
+  text-underline-offset: 0.18em;
+}
+
+.sitefoot__base a:hover {
+  color: #fff;
+  text-decoration-color: var(--foot-accent);
+}
+
+/* The wordmark again, at display size, sitting on the bottom edge of the page.
+   The type is set to fit the shell and the descenders are cropped by the
+   footer's own edge. */
+.sitefoot__giant {
+  max-width: 68rem;
+  margin: 1.1rem auto 0;
+  padding: 0 clamp(1.35rem, 4vw, 2rem);
+  font-size: clamp(2rem, 8.6vw, 7.6rem);
+  font-weight: 900;
+  /* The negative bottom margin pulls the line below the footer's own edge, so
+     the page cuts the bottom of the letters instead of leaving them on a
+     baseline. */
+  line-height: 1;
+  margin-bottom: -0.22em;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.12);
+  user-select: none;
+  pointer-events: none;
+}
+
+@media (max-width: 860px) {
+  .sitefoot__top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.6rem;
+  }
+
+  .sitefoot__cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Less of the wordmark is lost off the bottom edge when the page is narrow:
+     at phone size the crop was reading as an artefact. */
+  .sitefoot__giant {
+    font-size: clamp(2rem, 10.5vw, 3.6rem);
+    margin-bottom: -0.18em;
+  }
+}
+
+@media (max-width: 520px) {
+  .sitefoot__base {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .sitefoot__base .sitefoot__built {
+    margin-left: 0;
+  }
+}
+
+@media print {
+  .sitefoot {
+    display: none;
+  }
+}

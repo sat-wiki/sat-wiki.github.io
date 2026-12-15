@@ -1,0 +1,79 @@
+{{- /* The site's own footer: a night band under every page, carrying the
+       wordmark, one line of what the place is, the three places a reader can go
+       next, and the small print. It replaces the theme's footer, which only
+       listed the footer menu against a copyright line. The service-worker
+       registration in extend-footer.html is still rendered at the end. */ -}}
+{{- $rss := site.Home.OutputFormats.Get "rss" -}}
+<footer id="site-footer" class="sitefoot print:hidden">
+  <div class="sitefoot__inner">
+    <div class="sitefoot__top">
+      <div class="sitefoot__brand">
+        <a class="sitefoot__wordmark" href="{{ `/` | relLangURL }}">
+          <img
+            src="{{ `img/logo-satwiki.png` | relURL }}"
+            alt=""
+            width="44"
+            height="30"
+            loading="lazy"
+            decoding="async" />
+          <span>SatWiki Research</span>
+        </a>
+        <p class="sitefoot__pitch">
+          Members of SatWiki pick their own questions in the biological sciences and in space
+          systems, and publish the work with the method beside it.
+        </p>
+        <a class="sitefoot__log" href="{{ `/news/` | relLangURL }}">
+          Release log <span class="sitefoot__arrow" aria-hidden="true">&#8594;</span>
+        </a>
+      </div>
+
+      <nav class="sitefoot__cols" aria-label="{{ i18n `nav.footer_menu` | default `Footer` }}">
+        <div class="sitefoot__col">
+          <h2>Branches</h2>
+          <ul>
+            <li><a href="{{ `/biological-sciences/` | relLangURL }}">Biological Sciences</a></li>
+            <li><a href="{{ `/space-systems/` | relLangURL }}">Space Systems</a></li>
+          </ul>
+        </div>
+        <div class="sitefoot__col">
+          <h2>Site</h2>
+          <ul>
+            <li><a href="{{ `/news/` | relLangURL }}">News</a></li>
+            <li><a href="{{ `/mission/` | relLangURL }}">Our Mission</a></li>
+            <li><a href="{{ `/about/` | relLangURL }}">About</a></li>
+          </ul>
+        </div>
+        <div class="sitefoot__col">
+          <h2>Elsewhere</h2>
+          <ul>
+            <li>
+              <a href="https://github.com/sat-wiki/sat-wiki.github.io" rel="noopener">GitHub</a>
+            </li>
+            <li><a href="https://sat.huijiwiki.com/" rel="noopener">sat.huijiwiki.com</a></li>
+            {{- with $rss }}
+              <li><a href="{{ .RelPermalink }}">RSS</a></li>
+            {{- end }}
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <div class="sitefoot__base">
+      <p class="sitefoot__legal">
+        &copy;
+        {{ now.Format "2006" }}
+        SatWiki Research
+      </p>
+      <p class="sitefoot__note">A research body under SatWiki.</p>
+      <p class="sitefoot__built">
+        Built with <a href="https://gohugo.io/" rel="noopener">Hugo</a> and
+        <a href="https://blowfish.page/" rel="noopener">Blowfish</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="sitefoot__giant" aria-hidden="true">SatWiki Research</div>
+</footer>
+{{- if templates.Exists "partials/extend-footer.html" }}
+  {{- partialCached "extend-footer.html" . -}}
+{{- end }}
