@@ -107,15 +107,15 @@
       display: block;
     }
 
-    /* Above the edge: white, with just enough shadow to hold shape over the
-       bright parts of the Milky Way. */
+    /* Above the edge the letters invert whatever photograph sits behind them:
+       white plus difference blending turns the star field into a dark stroke
+       and the bright Milky Way band into a pale one, so the wordmark reads as
+       part of the image rather than a label pasted on it. */
     .mission__over {
       position: absolute;
       inset: 0;
       color: #fff;
-      text-shadow:
-        0 0.012em 0.01em rgba(0, 0, 0, 0.45),
-        0 0.04em 0.16em rgba(0, 0, 0, 0.4);
+      mix-blend-mode: difference;
       clip-path: inset(0 0 calc(100% - var(--overlap)) 0);
     }
 
