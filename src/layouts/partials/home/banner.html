@@ -79,6 +79,41 @@
       rgba(6, 17, 30, 0.74) 100%
     );
   }
+  /* Each veil carries one faint pattern, drawn inside the clip so it follows
+     the diagonal. The two differ: drafting grid on the left banner, concentric
+     survey rings on the right, so the pair reads as two instruments rather
+     than one texture repeated. */
+  .bfm-banner__veil::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .bfm-banner--left .bfm-banner__veil::after {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to right, rgba(255, 255, 255, 0.075) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.075) 1px, transparent 1px);
+    background-size: 64px 64px, 64px 64px, 256px 256px, 256px 256px;
+    -webkit-mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.55) 58%, transparent 94%);
+    mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.55) 58%, transparent 94%);
+  }
+  .bfm-banner--right .bfm-banner__veil::after {
+    background-image:
+      repeating-radial-gradient(
+        circle at 4% 52%,
+        rgba(255, 255, 255, 0.1) 0 1px,
+        transparent 1px 46px
+      ),
+      repeating-radial-gradient(
+        circle at 4% 52%,
+        rgba(255, 255, 255, 0.055) 0 1px,
+        transparent 1px 9.2px
+      );
+    -webkit-mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.5) 62%, transparent 96%);
+    mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.5) 62%, transparent 96%);
+  }
   .bfm-banner__inner {
     position: relative;
     z-index: 2;
