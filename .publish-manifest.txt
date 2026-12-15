@@ -11,8 +11,8 @@ categories/index.xml
 categories/space-systems/index.html
 categories/space-systems/index.xml
 categories/space-systems/page/1/index.html
-chunqiu/LICENSE
 chunqiu/index.html
+chunqiu/LICENSE
 chunqiu/script.js
 chunqiu/styles.css
 chunqiu/text/LICENSE
@@ -22,14 +22,14 @@ favicon-16x16.png
 favicon-32x32.png
 favicon-48x48.png
 favicon.ico
+fonts/leaderboard.ttf
 fonts/SmileySans-Oblique-HTQY.ttf
-fonts/TitilliumWeb-400.woff2
 fonts/TitilliumWeb-400i.woff2
+fonts/TitilliumWeb-400.woff2
 fonts/TitilliumWeb-600.woff2
 fonts/TitilliumWeb-700.woff2
 fonts/TitilliumWeb-900.woff2
 fonts/TitilliumWeb-LICENSE.txt
-fonts/leaderboard.ttf
 img/home-bio.jpg
 img/home-mission.jpg
 img/iscc-2026-cover.jpg
@@ -56,8 +56,8 @@ news/student-satellite-forum-2026/index.html
 robots.txt
 series/index.html
 series/index.xml
-site.webmanifest
 sitemap.xml
+site.webmanifest
 space-systems/index.html
 space-systems/index.xml
 space-systems/page/1/index.html
