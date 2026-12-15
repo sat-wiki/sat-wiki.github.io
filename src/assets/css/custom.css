@@ -71,7 +71,15 @@ body:not(:has(.toc)) #single_header {
   margin-inline: auto;
 }
 
+/* The max-w-fit wrapper reports the width of its widest child (the sharing and
+   related blocks, ~1024px), not the prose column, so centring the wrapper alone
+   leaves the text flush against its left edge while the headline is centred.
+   Centre the prose column inside the wrapper as well; both then share one axis. */
 body:not(:has(.toc)) section > .max-w-fit {
+  margin-inline: auto;
+}
+
+body:not(:has(.toc)) .article-content {
   margin-inline: auto;
 }
 
