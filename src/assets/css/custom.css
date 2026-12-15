@@ -586,16 +586,14 @@ html.dark .news-index {
    be searched for in the app. */
 .sitefoot__plain {
   display: inline-flex;
-  flex-direction: column;
-  gap: 0.1rem;
+  align-items: baseline;
+  gap: 0.3rem;
   color: var(--foot-mute);
   cursor: help;
 }
 
 .sitefoot__plain-name {
   color: #cfd8e3;
-  font-size: 0.9rem;
-  line-height: 1.35;
 }
 
 .sitefoot__base {
