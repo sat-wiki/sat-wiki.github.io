@@ -30,6 +30,8 @@ fonts/TitilliumWeb-700.woff2
 fonts/TitilliumWeb-900.woff2
 fonts/TitilliumWeb-LICENSE.txt
 fonts/leaderboard.ttf
+img/home-bio.jpg
+img/home-mission.jpg
 img/iscc-2026-cover.jpg
 img/logo-satwiki.png
 img/mission-hero.jpg
