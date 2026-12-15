@@ -1,8 +1,8 @@
 ---
 title: "Space Systems presents technical achievements at the 2026 International Forum on Student Micro/Nano-Satellite Technology"
-description: "SatWiki Space Systems and its partners exhibited the SatSDR radio and the launch-vehicle models at the Wenchang forum, and spoke on ground-station networking, weather-satellite reception and distributed orbit determination."
+description: "Space Systems contributors present SatSDR ground-segment hardware, launch-vehicle scale models and technical findings on amateur satellite communications at the 2026 International Forum on Student Micro/Nano-Satellite Technology in Wenchang."
 date: 2026-11-26
-summary: "SatSDR hardware, launch-vehicle models and ground-segment talks at the Wenchang forum for student satellite teams."
+summary: "Community participants demonstrate SatSDR hardware, launch vehicle models and ground-station communication research at Wenchang’s student micro/nano-satellite forum."
 categories: ["Space Systems"]
 ---
 
