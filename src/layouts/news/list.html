@@ -54,8 +54,12 @@
       {{ end }}
     </section>
 
-    <footer class="news-foot">
-      <p>Corrections and follow-ups are appended to the entry they belong to. Subscribe by feed: <a href="{{ "index.xml" | relURL }}">RSS</a>.</p>
-    </footer>
+    {{/* The closing note is editorial copy, so it lives in the page front matter
+         (`footnote`) rather than in this template. */}}
+    {{ with .Params.footnote }}
+      <footer class="news-foot">
+        <p>{{ . | safeHTML }} Subscribe by feed: <a href="{{ "index.xml" | relURL }}">RSS</a>.</p>
+      </footer>
+    {{ end }}
   </div>
 {{ end }}
