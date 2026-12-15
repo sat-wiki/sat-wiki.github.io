@@ -53,6 +53,14 @@
               <a href="https://github.com/sat-wiki/sat-wiki.github.io" rel="noopener">GitHub</a>
             </li>
             <li><a href="https://sat.huijiwiki.com/" rel="noopener">sat.huijiwiki.com</a></li>
+            {{- with $rss }}
+              <li><a href="{{ .RelPermalink }}">RSS</a></li>
+            {{- end }}
+          </ul>
+        </div>
+        <div class="sitefoot__col">
+          <h2>Channels</h2>
+          <ul>
             <li><a href="https://space.bilibili.com/672211383/" rel="noopener">bilibili</a></li>
             <li><a href="https://weibo.com/u/7845519488" rel="noopener">Weibo</a></li>
             <li>
@@ -60,9 +68,11 @@
                 >YouTube</a
               >
             </li>
-            {{- with $rss }}
-              <li><a href="{{ .RelPermalink }}">RSS</a></li>
-            {{- end }}
+            <li>
+              <span class="sitefoot__plain" title="Search this name in WeChat"
+                >WeChat <span class="sitefoot__plain-name">卫星百科编辑部</span></span
+              >
+            </li>
           </ul>
         </div>
       </nav>
