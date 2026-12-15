@@ -30,6 +30,7 @@ fonts/TitilliumWeb-600.woff2
 fonts/TitilliumWeb-700.woff2
 fonts/TitilliumWeb-900.woff2
 fonts/TitilliumWeb-LICENSE.txt
+img/forum-2026-cover.jpg
 img/home-bio.jpg
 img/home-mission.jpg
 img/iscc-2026-cover.jpg

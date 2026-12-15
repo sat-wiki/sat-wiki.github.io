@@ -4,7 +4,15 @@ description: "Space Systems contributors present SatSDR ground-segment hardware,
 date: 2026-11-26
 summary: "Community participants demonstrate SatSDR hardware, launch vehicle models and ground-station communication research at Wenchang’s student micro/nano-satellite forum."
 categories: ["Space Systems"]
+carouselImage: "/img/forum-2026-cover.jpg"
+featureimage: "img/forum-2026-cover.jpg"
 ---
+
+<figure class="post-fig">
+  <img src="/img/forum-2026-cover.jpg" alt="Delegates of the 2026 International Forum on Student Micro/Nano-Satellite Technology gathered in front of the venue in Wenchang" loading="eager">
+  <figcaption>The forum cohort outside the venue in Wenchang: delegates from the host institutes, student satellite teams and the SatWiki Space Systems contingent behind the 2026 forum banner.</figcaption>
+</figure>
+
 
 Members of the Fengxin-Xingzhi delegation, with SatWiki Space Systems (SSS) as a core participant, took part in the 2026 International Forum on Student Micro/Nano-Satellite Technology in Wenchang. The School of Astronautics of Harbin Institute of Technology and the Hainan Aerospace Technology Innovation Center organized the forum, which brought student satellite teams, researchers and industry practitioners together to compare progress on CubeSat development, low-cost space payloads, ground segment design and student-led missions.
 
