@@ -50,6 +50,7 @@ news/fengxin-xingzhi-isc-2026/presentation.jpg
 news/fengxin-xingzhi-isc-2026/station-work.jpg
 news/index.html
 news/index.xml
+news/student-satellite-forum-2026/index.html
 robots.txt
 series/index.html
 series/index.xml
