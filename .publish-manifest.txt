@@ -20,6 +20,7 @@ chunqiu/text/text.txt
 css/main.bundle.min.f4f50048cb35275c1c35c179d419aeb9a2717465002a982e11df9108a2d8f063e4cc5457302d7b1284090287e7e64304803228626b4cc9a29ce8ef8c01d88140.css
 favicon-16x16.png
 favicon-32x32.png
+favicon-48x48.png
 favicon.ico
 fonts/leaderboard.ttf
 fonts/SmileySans-Oblique-HTQY.ttf
