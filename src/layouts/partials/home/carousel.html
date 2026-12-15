@@ -238,12 +238,13 @@
       align-items: center;
       gap: 0.6rem;
     }
-    /* The active pill doubles as the dwell timer: --bfc-p runs 0 -> 1 and the
-       bar thickens with it, so the wait before the next slide is visible
-       without adding numbers or a second progress element. */
+    /* The active pill doubles as the dwell timer. --bfc-p runs 0 -> 1 over the
+       seven-second wait, and the bar answers by swelling into a wedge: thin at
+       its left end, thickening towards the right until that edge reaches the
+       full 0.75rem. One bar, no numbers, no second progress element. */
     .bfc-dot {
       width: 1.5rem;
-      height: calc(0.25rem + 0.25rem * var(--bfc-p, 0));
+      height: 0.25rem;
       padding: 0;
       border: 0;
       border-radius: 9999px;
@@ -253,10 +254,19 @@
     }
     .bfc-dot.is-active {
       width: 2.5rem;
+      height: 0.75rem;
+      border-radius: 0;
       background: #fff;
+      /* The taper: 0.25rem at the left, the right edge thickening with time. */
+      clip-path: polygon(
+        0 calc(50% - 0.125rem),
+        100% calc(50% - 0.125rem - 0.25rem * var(--bfc-p, 0)),
+        100% calc(50% + 0.125rem + 0.25rem * var(--bfc-p, 0)),
+        0 calc(50% + 0.125rem)
+      );
     }
     .bfc-dot.is-active[data-dot] {
-      will-change: height;
+      will-change: clip-path;
     }
     .bfc-dot:focus-visible {
       outline: 2px solid #fff;
