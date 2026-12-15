@@ -1,7 +1,7 @@
 ---
 title: "SatWiki presents technical achievements at the 2026 International Forum on Student Micro/Nano-Satellite Technology"
 description: "SatWiki and its partners exhibited the SatSDR radio and the launch-vehicle models at the Wenchang forum, and spoke on ground-station networking, weather-satellite reception and distributed orbit determination."
-date: 2026-12-15
+date: 2026-11-26
 summary: "SatSDR hardware, launch-vehicle models and ground-segment talks at the Wenchang forum for student satellite teams."
 categories: ["Space Systems"]
 ---
