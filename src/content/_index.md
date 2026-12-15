@@ -17,8 +17,8 @@ heroButtons:
 # the branches to the front page; delete the list to go back to the fallback.
 carousel:
   - label: "News"
-    title: "Fengxin-Xingzhi takes the overall championship at the 2026 International Space Communication Challenge"
-    summary: "First place in three tracks and the highest aggregate delegation score at Harbin, with scale launch-vehicle models, SatSDR hardware and multi-site ground-station support."
+    title: "Overall champions at the 2026 International Space Communication Challenge"
+    summary: "The Fengxin-Xingzhi delegation took first place in three tracks and the highest aggregate score at Harbin."
     url: "/news/fengxin-xingzhi-isc-2026/"
     image: "/img/iscc-2026-cover.jpg"
     link: "Read the report"

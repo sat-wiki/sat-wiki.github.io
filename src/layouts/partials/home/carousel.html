@@ -148,6 +148,20 @@
     .bfc-sep {
       color: rgba(255, 255, 255, 0.42);
     }
+    /* Photo slides: the photograph is the message, so the headline steps back
+       to two comfortable lines instead of four display lines over the faces. */
+    .bfc-slide.is-photo .bfc-content {
+      max-width: 44rem;
+    }
+    .bfc-slide.is-photo .bfc-title {
+      font-size: clamp(1.45rem, 2.55vw, 2.5rem);
+      line-height: 1.18;
+    }
+    .bfc-slide.is-photo .bfc-summary {
+      margin-top: 0.7rem;
+      max-width: 36rem;
+      font-size: 0.98rem;
+    }
     .bfc-title {
       margin: 0.75rem 0 0;
       font-size: clamp(1.6rem, 4.6vw, 3.6rem);
@@ -291,7 +305,7 @@
             {{ $iso = time.Format "2006-01-02" . }}
             {{ $human = time.Format (site.Params.dateFormat | default "2 January 2006") . }}
           {{ end }}
-          <section class="bfc-slide">
+          <section class="bfc-slide{{ with $item.image }} is-photo{{ end }}">
             {{ with $item.image }}
               {{ $src := . }}
               {{ with $.Resources.Get . }}{{ $src = .RelPermalink }}{{ end }}
