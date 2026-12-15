@@ -8,8 +8,8 @@ SatWiki Research is a research body under SatWiki, and sat-wiki.github.io is its
 
 Two teams are active at present:
 
-- **Bio** covers the biological sciences, working on questions that can be settled by experiment or by a dataset, alone or with collaborators outside SatWiki.
-- **Space** covers space systems: small satellites and their subsystems, orbital mechanics, tracking, and the data formats that link a spacecraft to the ground.
+- [**Biological Sciences Collaboration**](/biological-sciences/) covers the biological sciences, working on questions that can be settled by experiment or by a dataset, alone or with collaborators outside SatWiki.
+- [**Space Systems**](/space-systems/) covers space systems: small satellites and their subsystems, orbital mechanics, tracking, and the data formats that link a spacecraft to the ground.
 
 Branches of the site open onto each team. The notes filed there are long-form, with tables and formulas where the argument needs them, and they are written so that a reader can repeat the work rather than take it on trust.
 

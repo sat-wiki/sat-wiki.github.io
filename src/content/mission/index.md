@@ -14,7 +14,7 @@ SatWiki Research exists so that work done out of interest can be read, checked a
 
 Most research done outside an institution stays in a drawer: a spreadsheet, a lab notebook, a folder of spectra, a working CubeSat schematic. The work is often good, and the only thing missing is a habit of writing it down where the next person can find it. SatWiki Research is the place inside SatWiki where that habit is kept. Members bring the questions they have chosen for themselves, and the site publishes the answer with enough of the working attached that a reader can disagree with it on the evidence.
 
-The questions come from two teams. **Bio** works on the biological sciences, where the unit of publication is an experiment or a dataset with its method beside it. **Space** works on small satellites and the systems around them — power, attitude control, radios, flight software, orbital mechanics — where the unit is a subsystem that has to survive a test campaign and then a launch. Both teams write the same way: what was asked, how it was done, what came out, and where the uncertainty sits.
+The questions come from two teams. [**Biological Sciences Collaboration**](/biological-sciences/) works on the biological sciences, where the unit of publication is an experiment or a dataset with its method beside it. [**Space Systems**](/space-systems/) works on small satellites and the systems around them — power, attitude control, radios, flight software, orbital mechanics — where the unit is a subsystem that has to survive a test campaign and then a launch. Both teams write the same way: what was asked, how it was done, what came out, and where the uncertainty sits.
 
 ## What we hold to
 
