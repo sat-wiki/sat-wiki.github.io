@@ -58,3 +58,24 @@
     "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
     "Segoe UI Symbol", "Noto Color Emoji";
 }
+
+/* ---------------------------------------------------------------------------
+   Reading column
+   Article pages without a table of contents leave the right half of the body
+   empty, because the prose column is flush left inside the 1280px shell. Centre
+   the column whenever there is no TOC to sit beside it, and give it a shade more
+   measure than the theme's 65ch so it reads as a page rather than a strip.
+   ------------------------------------------------------------------------- */
+
+body:not(:has(.toc)) #single_header {
+  margin-inline: auto;
+}
+
+body:not(:has(.toc)) section > .max-w-fit {
+  margin-inline: auto;
+}
+
+#single_header,
+.article-content {
+  max-width: 40rem;
+}
