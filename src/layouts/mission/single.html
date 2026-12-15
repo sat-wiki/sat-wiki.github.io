@@ -22,7 +22,7 @@
       <span class="mission__over" aria-hidden="true">{{ .Title }}</span>
     </h1>
 
-    <div class="mission__copy prose dark:prose-invert">
+    <div class="mission__copy">
       {{ .Content }}
     </div>
   </article>
@@ -31,6 +31,19 @@
     .mission {
       /* Distance the wordmark reaches up over the photograph. */
       --overlap: 0.52em;
+
+      /* Ink for the body below the photograph. */
+      --m-ink: #101418;
+      --m-mute: #5a6472;
+      --m-rule: rgba(16, 20, 24, 0.16);
+      --m-accent: #0070bc;
+    }
+
+    html.dark .mission {
+      --m-ink: #eef2f6;
+      --m-mute: #9aa4b2;
+      --m-rule: rgba(255, 255, 255, 0.18);
+      --m-accent: #4aa8e8;
     }
 
     /* Photograph and wordmark ride the same offset, so the white edge they
@@ -141,24 +154,218 @@
       color: inherit;
     }
 
+    /* ---- The body -------------------------------------------------------
+       Set as a manifesto rather than an article: statement headings sitting on
+       hairlines that run the full width of the column, the two teams side by
+       side, the rules numbered in a two-up grid, and one full-bleed quotation
+       holding the middle of the page. Paragraphs stay a readable measure inside
+       the wider column, so headings and pictures carry the scale while the
+       prose does not. */
     .mission__copy {
-      max-width: 40rem;
-      margin: clamp(3.5rem, 8vh, 5.5rem) auto clamp(3rem, 8vh, 5rem);
+      width: 100%;
+      max-width: min(100%, 64rem);
+      margin: clamp(4.5rem, 10vh, 7rem) auto clamp(3.5rem, 8vh, 5.5rem);
+      color: var(--m-ink);
+      font-size: 1.125rem;
+      line-height: 1.7;
+      letter-spacing: 0.002em;
     }
 
-    /* The opening paragraph sets the question the rest of the page answers. */
+    .mission__copy > p {
+      max-width: 45rem;
+      margin: 0 0 1.15em;
+    }
+
+    .mission__copy a {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.17em;
+      text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+      transition: text-decoration-color 0.18s ease;
+    }
+
+    .mission__copy a:hover,
+    .mission__copy a:focus-visible {
+      text-decoration-color: var(--m-accent);
+    }
+
+    /* The opening sentence carries the whole argument, so it is set at the size
+       of a statement rather than of a paragraph. */
     .mission__copy > p:first-child {
-      font-size: 1.2em;
+      max-width: 46rem;
+      margin-bottom: clamp(1.2rem, 3vh, 2rem);
+      font-size: clamp(1.55rem, 3vw, 2.5rem);
+      line-height: 1.16;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      text-wrap: pretty;
+    }
+
+    .mission__copy h2 {
+      margin: clamp(3.6rem, 8vh, 6rem) 0 1.5rem;
+      padding-top: clamp(1.1rem, 2.4vh, 1.6rem);
+      border-top: 1px solid var(--m-rule);
+      font-size: clamp(1.85rem, 3.4vw, 3rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+    }
+
+    /* The two teams stand as a pair of plates: heavy rule, name at heading
+       size, one line of what the team publishes. */
+    .mission__copy ul {
+      margin: 0 0 1.6rem;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(1.8rem, 4vw, 3rem);
+    }
+
+    .mission__copy ul li {
+      max-width: 30rem;
+      padding-top: 1.05rem;
+      border-top: 2px solid var(--m-ink);
+      color: var(--m-mute);
+      font-size: 1rem;
       line-height: 1.6;
     }
 
-    /* Provenance note, set off from the argument the way the article pages
-       set off their footnotes. */
+    .mission__copy ul li strong {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.022em;
+      color: var(--m-ink);
+    }
+
+    .mission__copy ul li strong a {
+      text-decoration: none;
+    }
+
+    .mission__copy ul li strong a:hover {
+      text-decoration: underline;
+    }
+
+    .mission__copy ul li:hover {
+      border-top-color: var(--m-accent);
+    }
+
+    .mission__copy ul li {
+      transition: border-color 0.18s ease;
+    }
+
+    /* The rules: numeral, short claim, one paragraph of consequence. */
+    .mission__copy ol {
+      margin: 0 0 1.6rem;
+      padding: 0;
+      list-style: none;
+      counter-reset: rule;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(2rem, 4vw, 3.4rem) clamp(2rem, 5vw, 4rem);
+    }
+
+    .mission__copy ol li {
+      counter-increment: rule;
+      max-width: 31rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--m-rule);
+      color: var(--m-mute);
+      font-size: 1rem;
+      line-height: 1.62;
+    }
+
+    .mission__copy ol li::before {
+      content: counter(rule, decimal-leading-zero);
+      display: block;
+      margin-bottom: 0.7rem;
+      font-size: 2.3rem;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.045em;
+      color: color-mix(in oklab, var(--m-ink) 32%, transparent);
+    }
+
+    .mission__copy ol li strong {
+      display: block;
+      margin-bottom: 0.45rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.008em;
+      color: var(--m-ink);
+    }
+
+    /* The quotation leaves the column and takes the page: night ground, no
+       border, one sentence at display size. */
+    .mission__copy blockquote {
+      width: 100vw;
+      margin: clamp(3.5rem, 9vh, 6rem) 0 clamp(3.5rem, 9vh, 6rem) calc(50% - 50vw);
+      padding: clamp(3.4rem, 9vh, 6rem) max(1.5rem, calc(50vw - 32rem));
+      border: 0;
+      background: #05080e;
+      color: #f2f6fa;
+    }
+
+    /* On the dark theme the band sits close to the page tone, so it takes a
+       pair of hairlines to read as a deliberate break. */
+    html.dark .mission__copy blockquote {
+      border-block: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .mission__copy blockquote p {
+      max-width: 34rem;
+      margin: 0;
+      font-size: clamp(1.5rem, 2.9vw, 2.3rem);
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.022em;
+      text-wrap: pretty;
+    }
+
+    /* Provenance, set off from the argument the way the article pages set off
+       their footnotes. */
     .mission__copy > p:last-child {
-      margin-top: 2.4rem;
-      padding-top: 1.3rem;
-      border-top: 1px solid color-mix(in oklab, currentColor 20%, transparent);
-      font-size: 0.92em;
+      margin-top: 2.2rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--m-rule);
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--m-mute);
+    }
+
+    @media (max-width: 900px) {
+      .mission__copy ul,
+      .mission__copy ol {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .mission__copy ol {
+        gap: 1.9rem;
+      }
+    }
+
+    /* Sections rise into place once, by 14px. The class is added by the script
+       only when motion is welcome, so with scripting off everything is simply
+       there. */
+    @media (prefers-reduced-motion: no-preference) {
+      .mission__copy.reveal h2,
+      .mission__copy.reveal ul,
+      .mission__copy.reveal ol,
+      .mission__copy.reveal blockquote {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+      }
+      .mission__copy.reveal .is-in {
+        opacity: 1;
+        transform: none;
+      }
     }
 
     @media (max-width: 640px) {
@@ -212,6 +419,10 @@
       }
       .mission__over {
         display: none;
+      }
+      .mission__copy blockquote {
+        background: none;
+        color: #000;
       }
       .mission__ink {
         color: #000;
@@ -303,6 +514,30 @@
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
       window.setTimeout(queue, 60);
       window.setTimeout(queue, 1900);
+    })();
+  </script>
+
+  <script>
+    /* Sections rise 14px into place as they are reached. The reveal class is
+       added here, so with scripting or motion off the page is simply static. */
+    (function () {
+      var copy = document.querySelector('.mission__copy');
+      if (!copy || !('IntersectionObserver' in window)) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      copy.classList.add('reveal');
+      var io = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-in');
+            io.unobserve(entry.target);
+          });
+        },
+        { rootMargin: '0px 0px -10% 0px', threshold: 0.04 }
+      );
+      copy.querySelectorAll('h2, ul, ol, blockquote').forEach(function (el) {
+        io.observe(el);
+      });
     })();
   </script>
 {{ end }}
