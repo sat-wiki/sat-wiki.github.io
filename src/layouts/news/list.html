@@ -1,0 +1,62 @@
+{{/* Newsroom index: a dated dispatch log rather than a grid of cards.
+     Rows are separated by hairlines so an edition with one entry still reads as
+     a column of record, and the first entry carries the artwork. */}}
+{{ define "main" }}
+  {{ $posts := .Pages.ByDate.Reverse }}
+  <div class="news-index">
+    <header class="news-mast">
+      <p class="news-kicker">Dispatch log</p>
+      <h1 class="news-title">{{ .Title | emojify }}</h1>
+      {{ with .Content }}
+        <div class="news-lede">{{ . }}</div>
+      {{ end }}
+      <p class="news-stat">
+        <span>{{ len $posts }} {{ cond (eq (len $posts) 1) "entry" "entries" }}</span>
+        {{ with index $posts 0 }}
+          <span class="news-stat__sep">/</span>
+          <span>latest {{ time.Format "2 January 2006" .Date }}</span>
+        {{ end }}
+      </p>
+    </header>
+
+    <section class="news-list">
+      {{ range $i, $p := $posts }}
+        {{/* Artwork: the front-matter image if set, otherwise the first figure in
+             the body, so a dispatch that only carries an inline cover still leads
+             with a picture. */}}
+        {{ $thumb := $p.Params.featureimage }}
+        {{ if not $thumb }}
+          {{ with (findRESubmatch `<img[^>]+src="([^"]+)"` $p.Content 1) }}
+            {{ $thumb = index (index . 0) 1 }}
+          {{ end }}
+        {{ end }}
+        {{ $featured := and (eq $i 0) $thumb }}
+        <a class="news-row{{ if $featured }} news-row--featured{{ end }}" href="{{ $p.RelPermalink }}">
+          <div class="news-row__date">
+            <span class="news-row__day">{{ time.Format "02" $p.Date }}</span>
+            <span class="news-row__rest">{{ time.Format "Jan 2006" $p.Date }}</span>
+          </div>
+          <div class="news-row__body">
+            {{ with $p.Params.categories }}
+              <p class="news-row__cat">{{ delimit . " · " }}</p>
+            {{ end }}
+            <h2 class="news-row__title">{{ $p.Title }}</h2>
+            {{ with ($p.Params.summary | default $p.Summary | plainify | htmlUnescape) }}
+              <p class="news-row__sum">{{ . }}</p>
+            {{ end }}
+            <span class="news-row__more">Read the report<span class="news-arrow">&#8594;</span></span>
+          </div>
+          {{ if $featured }}
+            <div class="news-row__thumb">
+              <img src="{{ $thumb | relURL }}" alt="" loading="{{ cond (eq $i 0) "eager" "lazy" }}" decoding="async">
+            </div>
+          {{ end }}
+        </a>
+      {{ end }}
+    </section>
+
+    <footer class="news-foot">
+      <p>Corrections and follow-ups are appended to the entry they belong to. Subscribe by feed: <a href="{{ "index.xml" | relURL }}">RSS</a>.</p>
+    </footer>
+  </div>
+{{ end }}

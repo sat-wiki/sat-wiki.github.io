@@ -17,7 +17,7 @@ chunqiu/script.js
 chunqiu/styles.css
 chunqiu/text/LICENSE
 chunqiu/text/text.txt
-css/main.bundle.min.f4f50048cb35275c1c35c179d419aeb9a2717465002a982e11df9108a2d8f063e4cc5457302d7b1284090287e7e64304803228626b4cc9a29ce8ef8c01d88140.css
+css/main.bundle.min.45fb496e585117e263146e118d0bc4573ea354eafc18e6c5aa6d98d63d8025d549b5720d2635d83fb84b3e8a28412219abda76c0f520384b52da173d022d4747.css
 favicon-16x16.png
 favicon-32x32.png
 favicon-48x48.png
@@ -50,7 +50,6 @@ news/fengxin-xingzhi-isc-2026/presentation.jpg
 news/fengxin-xingzhi-isc-2026/station-work.jpg
 news/index.html
 news/index.xml
-news/page/1/index.html
 page/1/index.html
 robots.txt
 series/index.html

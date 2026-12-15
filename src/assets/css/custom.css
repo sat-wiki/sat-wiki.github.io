@@ -202,3 +202,257 @@ body:not(:has(.toc)) .article-content {
   font-weight: 800;
   text-wrap: balance;
 }
+
+/* ---------------------------------------------------------------------------
+   Newsroom index
+   The section landing page is a log of record, not a card wall: a masthead, then
+   hairline-separated rows with the date in a left rail. The newest entry carries
+   the artwork, so an edition holding a single entry still reads as intentional.
+   ------------------------------------------------------------------------- */
+
+.news-index {
+  --news-ink: #101418;
+  --news-mute: #5d6673;
+  --news-faint: #8b95a3;
+  --news-rule: rgba(16, 20, 24, 0.14);
+  --news-accent: #0070bc;
+  max-width: min(100%, 64rem);
+  margin: 2.5rem auto 5rem;
+  color: var(--news-ink);
+}
+
+html.dark .news-index {
+  --news-ink: #eef2f6;
+  --news-mute: #9aa4b2;
+  --news-faint: #7b8494;
+  --news-rule: rgba(255, 255, 255, 0.16);
+  --news-accent: #4aa8e8;
+}
+
+.news-mast {
+  border-bottom: 1px solid var(--news-rule);
+  padding-bottom: 2rem;
+}
+
+.news-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1.1rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--news-faint);
+}
+
+.news-kicker::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  background: var(--news-accent);
+}
+
+.news-title {
+  margin: 0;
+  font-size: clamp(2.9rem, 6vw, 4.6rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.news-lede {
+  max-width: 38rem;
+  margin-top: 1.6rem;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--news-mute);
+}
+
+.news-lede p {
+  margin: 0;
+}
+
+.news-stat {
+  margin: 1.8rem 0 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--news-faint);
+}
+
+.news-stat__sep {
+  padding: 0 0.5rem;
+  opacity: 0.6;
+}
+
+.news-list {
+  border-bottom: 1px solid var(--news-rule);
+}
+
+.news-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem 2rem;
+  padding: 2.4rem 0;
+  border-top: 1px solid var(--news-rule);
+  text-decoration: none;
+  color: inherit;
+}
+
+.news-row:first-child {
+  border-top: none;
+}
+
+.news-row__date {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--news-faint);
+}
+
+.news-row__day {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--news-ink);
+}
+
+.news-row__rest {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.news-row__cat {
+  margin: 0 0 0.55rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--news-accent);
+}
+
+.news-row__title {
+  margin: 0;
+  color: var(--news-ink);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  transition: color 0.18s ease;
+}
+
+.news-row__sum {
+  max-width: 42rem;
+  margin: 0.7rem 0 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--news-mute);
+}
+
+.news-row__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--news-faint);
+  transition: color 0.18s ease;
+}
+
+.news-arrow {
+  transition: transform 0.18s ease;
+}
+
+.news-row:hover .news-row__title,
+.news-row:focus-visible .news-row__title,
+.news-row:hover .news-row__more,
+.news-row:focus-visible .news-row__more {
+  color: var(--news-accent);
+}
+
+.news-row:hover .news-arrow {
+  transform: translateX(0.28rem);
+}
+
+.news-row__thumb {
+  overflow: hidden;
+  border-radius: 2px;
+  background: color-mix(in oklab, var(--news-ink) 6%, transparent);
+}
+
+.news-row__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+
+.news-row:hover .news-row__thumb img {
+  transform: scale(1.025);
+}
+
+/* On a narrow screen the artwork follows the date, so the entry reads date →
+   picture → headline → summary instead of trailing a "read more" link. */
+@media (max-width: 767px) {
+  .news-row--featured .news-row__date {
+    order: 0;
+  }
+
+  .news-row--featured .news-row__thumb {
+    order: 1;
+    aspect-ratio: 16 / 10;
+  }
+
+  .news-row--featured .news-row__body {
+    order: 2;
+  }
+}
+
+@media (min-width: 768px) {
+  .news-row {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .news-row--featured {
+    grid-template-columns: 7rem minmax(0, 1fr) 25rem;
+    padding: 2.75rem 0 3rem;
+  }
+
+  .news-row--featured .news-row__thumb {
+    aspect-ratio: 16 / 10;
+  }
+
+  .news-row--featured .news-row__title {
+    font-size: clamp(1.85rem, 2.7vw, 2.45rem);
+  }
+}
+
+.news-foot {
+  margin-top: 2rem;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--news-faint);
+}
+
+.news-foot a {
+  color: var(--news-mute);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+@media print {
+  .news-row__more {
+    display: none;
+  }
+}
