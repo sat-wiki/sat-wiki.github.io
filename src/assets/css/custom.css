@@ -234,27 +234,8 @@ html.dark .news-index {
   padding-bottom: 2rem;
 }
 
-.news-kicker {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin: 0 0 1.1rem;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--news-faint);
-}
-
-.news-kicker::before {
-  content: "";
-  width: 0.45rem;
-  height: 0.45rem;
-  background: var(--news-accent);
-}
-
 .news-title {
-  margin: 0;
+  margin: 0.15em 0 0;
   font-size: clamp(2.9rem, 6vw, 4.6rem);
   font-weight: 900;
   line-height: 0.95;

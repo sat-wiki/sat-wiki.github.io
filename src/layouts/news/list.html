@@ -5,7 +5,6 @@
   {{ $posts := .Pages.ByDate.Reverse }}
   <div class="news-index">
     <header class="news-mast">
-      <p class="news-kicker">Dispatch log</p>
       <h1 class="news-title">{{ .Title | emojify }}</h1>
       {{ with .Content }}
         <div class="news-lede">{{ . }}</div>

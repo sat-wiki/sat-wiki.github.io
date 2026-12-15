@@ -1,6 +1,6 @@
 ---
 title: "News"
-description: "Releases and announcements from SatWiki Research: mission milestones, datasets, papers and corrections."
+description: "Contest and flight results, hardware releases, preprints and corrections from SatWiki Research and its two branches, dated as they are announced."
 ---
 
-News carries dated announcements from the two teams, newest first. Each entry states what was released, when, and where it can be found; the technical detail stays in the branch pages.
+SatWiki Research builds amateur spacecraft hardware, ground-station software and the documentation that lets other teams rebuild and re-fly the work. Announcements from both branches cover contest and flight results, hardware releases, preprints, and corrections to earlier entries.
