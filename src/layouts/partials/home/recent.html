@@ -18,9 +18,51 @@
   {{- if not (.Store.Get "homeLatestCSS") -}}
   {{- .Store.Set "homeLatestCSS" true -}}
   <style>
+    /* A pale band separates the record from the two dark banners above it. The
+       colour is pushed past the content box with box-shadow so the band runs
+       edge to edge while the reading column stays put. */
     .home-latest {
-      margin-top: clamp(3rem, 7vw, 5.5rem);
-      margin-bottom: clamp(2rem, 5vw, 4rem);
+      position: relative;
+      margin-top: clamp(2.5rem, 6vw, 4.5rem);
+      margin-bottom: clamp(1rem, 3vw, 2rem);
+      padding-block: clamp(2.2rem, 4.6vw, 3.4rem) clamp(2.4rem, 5vw, 3.6rem);
+      background: #f6f7f9;
+      box-shadow: 0 0 0 100vmax #f6f7f9;
+      clip-path: inset(0 -100vmax);
+      border-block: 1px solid rgba(16, 20, 24, 0.08);
+    }
+    /* The 64px column rule the banners use, carried on at 5% so the band reads
+       as part of the same drawing rather than a grey box. */
+    .home-latest::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(16, 20, 24, 0.055) 0 1px,
+        transparent 1px 4rem
+      );
+      -webkit-mask-image: linear-gradient(180deg, #000 0, #000 7%, transparent 11%, transparent 89%, #000 93%, #000 100%);
+      mask-image: linear-gradient(180deg, #000 0, #000 7%, transparent 11%, transparent 89%, #000 93%, #000 100%);
+    }
+    .home-latest > * {
+      position: relative;
+      z-index: 1;
+    }
+    html.dark .home-latest {
+      /* Dark mode: the band sits a shade above the page rather than below it,
+         so it reads as a raised panel instead of a hole cut in the page. */
+      background: #24314a;
+      box-shadow: 0 0 0 100vmax #24314a;
+      border-block-color: rgba(255, 255, 255, 0.08);
+    }
+    html.dark .home-latest::before {
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.06) 0 1px,
+        transparent 1px 4rem
+      );
     }
     .home-latest .news-mast {
       padding-bottom: clamp(1rem, 2vw, 1.4rem);
@@ -101,6 +143,57 @@
         padding: 1.7rem 0;
       }
     }
+    /* Entries carry a small 16:10 plate on the right once there is room for it:
+       the log reads as a newsroom index rather than a column of text, and the
+       plate is small enough that the headline still leads. */
+    .home-latest .news-row__thumb {
+      display: none;
+      overflow: hidden;
+      border-radius: 2px;
+      background: rgba(16, 20, 24, 0.06);
+    }
+    .home-latest .news-row__thumb img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s cubic-bezier(0.2, 0.6, 0.2, 1);
+    }
+    .home-latest .news-row:hover .news-row__thumb img,
+    .home-latest .news-row:focus-visible .news-row__thumb img {
+      transform: scale(1.035);
+    }
+    .home-latest .news-row:hover .news-row__more .news-arrow,
+    .home-latest .news-row:focus-visible .news-row__more .news-arrow {
+      transform: translateX(0.28rem);
+    }
+    .home-latest .news-row:hover .news-row__more,
+    .home-latest .news-row:focus-visible .news-row__more {
+      color: var(--news-accent);
+    }
+    @media (max-width: 767px) {
+      /* One plate on a phone, on the lead entry: five pictures would double the
+         scroll for no extra information. */
+      .home-latest__lead .news-row__thumb {
+        display: block;
+        order: 1;
+        aspect-ratio: 16 / 10;
+        margin-top: 0.2rem;
+      }
+      .home-latest__lead .news-row__body {
+        order: 2;
+      }
+    }
+    @media (min-width: 768px) {
+      .home-latest .news-row {
+        grid-template-columns: 7.5rem minmax(0, 1fr) 12.5rem;
+      }
+      .home-latest .news-row__thumb {
+        display: block;
+        aspect-ratio: 16 / 10;
+        margin-top: 0.2rem;
+      }
+    }
     /* The block sits under two dark banners, so it arrives from below rather
        than appearing all at once: the head first, then the entries in order.
        Hidden states exist only once the script has added .rise-on, so a
@@ -137,7 +230,15 @@
     </header>
     <section class="news-list">
       {{ range $i, $p := $pages }}
-        <a class="news-row{{ if eq $i 0 }} home-latest__lead{{ end }}" href="{{ $p.RelPermalink }}" data-rise style="--rise-i: {{ add $i 1 }}">
+        {{/* Artwork for the entry: the front-matter cover if set, otherwise the
+             first figure in the body, so an inline cover still shows here. */}}
+        {{ $thumb := $p.Params.carouselImage | default $p.Params.featureimage }}
+        {{ if not $thumb }}
+          {{ with (findRESubmatch `<img[^>]+src="([^"]+)"` $p.Content 1) }}
+            {{ $thumb = index (index . 0) 1 }}
+          {{ end }}
+        {{ end }}
+        <a class="news-row{{ if eq $i 0 }} home-latest__lead{{ end }}{{ with $thumb }} has-thumb{{ end }}" href="{{ $p.RelPermalink }}" data-rise style="--rise-i: {{ add $i 1 }}">
           {{ if not $p.Date.IsZero }}
             <div class="news-row__date">
               <span class="news-row__day">{{ time.Format "02" $p.Date }}</span>
@@ -154,6 +255,11 @@
             {{ end }}
             <span class="news-row__more">Read the report<span class="news-arrow" aria-hidden="true">&#8594;</span></span>
           </div>
+          {{ with $thumb }}
+            <div class="news-row__thumb">
+              <img src="{{ . | relURL }}" alt="" loading="{{ cond (eq $i 0) "eager" "lazy" }}" decoding="async">
+            </div>
+          {{ end }}
         </a>
       {{ end }}
     </section>

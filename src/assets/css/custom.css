@@ -423,8 +423,10 @@ html.dark .news-index {
     aspect-ratio: 16 / 10;
   }
 
+  /* The featured entry gives a third of the row to its plate, so the headline
+     column is narrow: at 39px it broke into six lines. 32px holds it to four. */
   .news-row--featured .news-row__title {
-    font-size: clamp(1.85rem, 2.7vw, 2.45rem);
+    font-size: clamp(1.6rem, 2vw, 2rem);
   }
 }
 

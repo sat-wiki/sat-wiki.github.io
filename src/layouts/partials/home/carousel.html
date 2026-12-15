@@ -122,6 +122,9 @@
     .bfc-slide:nth-child(5n + 5) {
       background: linear-gradient(160deg, #1a1a1f 0%, #33343c 55%, #4d4f59 100%);
     }
+    /* House tone for every hero photograph: desaturate, then multiply a deep
+       navy through it. Three photos taken on three different cameras end up in
+       one family, and a soft 690px original stops reading as soft. */
     .bfc-bg {
       position: absolute;
       inset: 0;
@@ -129,6 +132,14 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      filter: grayscale(0.12) contrast(1.05) saturate(1.02);
+    }
+    .bfc-tint {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(155deg, #0a1b31 0%, #12314e 55%, #1b3f60 100%);
+      mix-blend-mode: color;
+      opacity: 0.3;
     }
     .bfc-scrim {
       position: absolute;
@@ -367,6 +378,7 @@
               {{ $src := . }}
               {{ with $.Resources.Get . }}{{ $src = .RelPermalink }}{{ end }}
               <img class="bfc-bg" src="{{ $src | relURL }}" alt="" decoding="async" />
+              <div class="bfc-tint" aria-hidden="true"></div>
             {{ end }}
             <div class="bfc-scrim" aria-hidden="true"></div>
             <div class="bfc-inner">
