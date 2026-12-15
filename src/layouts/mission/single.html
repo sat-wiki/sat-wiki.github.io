@@ -107,16 +107,32 @@
       display: block;
     }
 
-    /* Above the edge the letters invert whatever photograph sits behind them:
-       white plus difference blending turns the star field into a dark stroke
-       and the bright Milky Way band into a pale one, so the wordmark reads as
-       part of the image rather than a label pasted on it. */
+    /* Above the edge the letters carry the photograph itself, inverted: the
+       same frame the hero shows, clipped to the glyphs and flipped, so the
+       wordmark is cut out of the image rather than laid over it. Blending with
+       difference would be the cheap version, but every transform on the hero
+       (lift, drift, entrance zoom) isolates it from the backdrop and leaves the
+       letters a flat tint, so the image is painted into the text instead and
+       kept in step with the hero by the script at the bottom of this page. */
     .mission__over {
       position: absolute;
       inset: 0;
       color: #fff;
-      mix-blend-mode: difference;
       clip-path: inset(0 0 calc(100% - var(--overlap)) 0);
+    }
+
+    @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+      .mission__over {
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+        background-image: url("/img/mission-hero.jpg");
+        background-repeat: no-repeat;
+        background-size: var(--sky-w, 100vw) var(--sky-h, 56.25vw);
+        background-position: var(--sky-x, 0px) var(--sky-y, 0px);
+        -webkit-background-clip: text;
+        background-clip: text;
+        filter: invert(1);
+      }
     }
 
     .mission__ink {
@@ -239,6 +255,54 @@
       window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', onScroll, { passive: true });
       paint();
+    })();
+  </script>
+
+  <script>
+    /* The upper half of the wordmark shows the photograph inverted, clipped to
+       the glyphs. To land on the same pixels as the hero it reads where
+       object-fit: cover actually put the picture (transforms and all) and
+       repaints that rectangle as the text's background. Runs on scroll and
+       resize so the letters keep the image they are cut out of. */
+    (function () {
+      var stage = document.querySelector('.mission');
+      var img = document.querySelector('.mission__frame img');
+      var over = document.querySelector('.mission__over');
+      if (!stage || !img || !over) return;
+
+      var waiting = false;
+
+      function sync() {
+        waiting = false;
+        if (!img.naturalWidth) return;
+        var r = img.getBoundingClientRect();
+        var o = over.getBoundingClientRect();
+        var scale = Math.max(r.width / img.naturalWidth, r.height / img.naturalHeight);
+        var w = img.naturalWidth * scale;
+        var h = img.naturalHeight * scale;
+        var parts = (getComputedStyle(img).objectPosition || '50% 50%').split(' ');
+        var py = parts.length > 1 ? parseFloat(parts[1]) / 100 : 0.5;
+        if (isNaN(py)) py = 0.5;
+        stage.style.setProperty('--sky-w', w.toFixed(1) + 'px');
+        stage.style.setProperty('--sky-h', h.toFixed(1) + 'px');
+        stage.style.setProperty('--sky-x', ((r.width - w) * 0.5 + r.left - o.left).toFixed(1) + 'px');
+        stage.style.setProperty('--sky-y', ((r.height - h) * py + r.top - o.top).toFixed(1) + 'px');
+      }
+
+      function queue() {
+        if (waiting) return;
+        waiting = true;
+        window.requestAnimationFrame(sync);
+      }
+
+      if (img.complete) sync();
+      else img.addEventListener('load', queue);
+      window.addEventListener('scroll', queue, { passive: true });
+      window.addEventListener('resize', queue, { passive: true });
+      over.addEventListener('transitionend', queue);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
+      window.setTimeout(queue, 60);
+      window.setTimeout(queue, 1900);
     })();
   </script>
 {{ end }}

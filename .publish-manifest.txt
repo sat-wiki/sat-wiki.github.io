@@ -11,8 +11,8 @@ categories/index.xml
 categories/space-systems/index.html
 categories/space-systems/index.xml
 categories/space-systems/page/1/index.html
-chunqiu/LICENSE
 chunqiu/index.html
+chunqiu/LICENSE
 chunqiu/script.js
 chunqiu/styles.css
 chunqiu/text/LICENSE
@@ -21,14 +21,14 @@ css/main.bundle.min.337fdeb7f24a2d4fcd05b073da370ac56e505a5bf6206a573050f7c1fe0f
 favicon-16x16.png
 favicon-32x32.png
 favicon.ico
+fonts/leaderboard.ttf
 fonts/SmileySans-Oblique-HTQY.ttf
-fonts/TitilliumWeb-400.woff2
 fonts/TitilliumWeb-400i.woff2
+fonts/TitilliumWeb-400.woff2
 fonts/TitilliumWeb-600.woff2
 fonts/TitilliumWeb-700.woff2
 fonts/TitilliumWeb-900.woff2
 fonts/TitilliumWeb-LICENSE.txt
-fonts/leaderboard.ttf
 img/iscc-2026-cover.jpg
 img/logo-satwiki.png
 img/mission-hero.jpg
@@ -54,8 +54,8 @@ page/1/index.html
 robots.txt
 series/index.html
 series/index.xml
-site.webmanifest
 sitemap.xml
+site.webmanifest
 space-systems/index.html
 space-systems/index.xml
 space-systems/page/1/index.html
