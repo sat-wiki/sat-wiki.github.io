@@ -25,6 +25,9 @@
         <a class="sitefoot__log" href="{{ `/news/` | relLangURL }}">
           Release log <span class="sitefoot__arrow" aria-hidden="true">&#8594;</span>
         </a>
+        <p class="sitefoot__mail">
+          <a href="mailto:satellitency@outlook.com">satellitency@outlook.com</a>
+        </p>
       </div>
 
       <nav class="sitefoot__cols" aria-label="{{ i18n `nav.footer_menu` | default `Footer` }}">
@@ -50,6 +53,8 @@
               <a href="https://github.com/sat-wiki/sat-wiki.github.io" rel="noopener">GitHub</a>
             </li>
             <li><a href="https://sat.huijiwiki.com/" rel="noopener">sat.huijiwiki.com</a></li>
+            <li><a href="https://space.bilibili.com/672211383/" rel="noopener">bilibili</a></li>
+            <li><a href="https://weibo.com/u/7845519488" rel="noopener">Weibo</a></li>
             {{- with $rss }}
               <li><a href="{{ .RelPermalink }}">RSS</a></li>
             {{- end }}

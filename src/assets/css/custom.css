@@ -531,6 +531,26 @@ html.dark .news-index {
   transform: translateX(0.25rem);
 }
 
+.sitefoot__mail {
+  margin: 1.05rem 0 0;
+  font-size: 0.88rem;
+}
+
+.sitefoot__mail a {
+  color: var(--foot-mute);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.22);
+  text-underline-offset: 0.18em;
+  transition:
+    color 0.16s ease,
+    text-decoration-color 0.16s ease;
+}
+
+.sitefoot__mail a:hover {
+  color: #fff;
+  text-decoration-color: var(--foot-accent);
+}
+
 .sitefoot__cols {
   display: grid;
   grid-template-columns: repeat(3, minmax(7rem, auto));
