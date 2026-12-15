@@ -1,0 +1,60 @@
+/* ---------------------------------------------------------------------------
+   Typeface
+   Titillium Web (SIL Open Font License 1.1, licence in /fonts/) is the face the
+   wordmark already uses: a technical grotesque designed at the Accademia di
+   Belle Arti di Urbino, drawn for signage and academic text, with true italics
+   and six weights. Self-hosted in woff2, so every reader gets the same shapes
+   instead of whatever the operating system happens to ship.
+
+   Subsets are latin only (~12 KB each); latin-ext is not shipped, and accented
+   or Greek/Cyrillic glyphs fall back to the system face rather than break.
+   ------------------------------------------------------------------------- */
+
+@font-face {
+  font-family: "Titillium";
+  src: url("/fonts/TitilliumWeb-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Titillium";
+  src: url("/fonts/TitilliumWeb-400i.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Titillium";
+  src: url("/fonts/TitilliumWeb-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Titillium";
+  src: url("/fonts/TitilliumWeb-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Titillium";
+  src: url("/fonts/TitilliumWeb-900.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* The theme reads --font-sans everywhere, including Tailwind's font-sans
+   utility, so this one line carries the change through the whole site. */
+:root {
+  --font-sans:
+    "Titillium", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+    "Segoe UI Symbol", "Noto Color Emoji";
+}
