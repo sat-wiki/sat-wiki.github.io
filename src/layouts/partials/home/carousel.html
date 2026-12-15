@@ -3,26 +3,56 @@
   slide fills the viewport, the article title and date sit over the image
   with a dark scrim, dots and arrows float above the scrim.
 
-  Slides come from the `carousel` list in the homepage front matter
-  (src/content/_index.md), one entry per slide:
-      - date: 2026-12-01
+  Slides come from two places in the homepage front matter
+  (src/content/_index.md):
+
+    carouselNews: 2        prepends the newest N published posts, so a new
+                           article lands on the front page without an edit here.
+                           Label from the section, image from the post's
+                           `carouselImage` or `featureimage`, text from `summary`.
+
+    carousel:              entries pinned after those, for non-post pages and
+      - date: 2026-12-01     older posts worth keeping up:
         title: "..."
         summary: "..."
         url: "/news/some-post/"
         label: "News"
         image: "/images/hero.jpg"     # optional; a gradient is used otherwise
         link: "Read the post"         # optional; defaults to "Read article"
-  With no entries it falls back to the newest articles in mainSections.
+
+  With neither key set it falls back to the newest articles in mainSections.
 
   Styles are written out in full rather than as Tailwind utilities: the
   theme ships precompiled CSS, so utilities used only here would not exist.
 */ -}}
 {{ $items := slice }}
+{{ $pinned := slice }}
 {{ with .Params.carousel }}
   {{ range . }}
-    {{ $items = $items | append (dict "date" .date "title" .title "summary" .summary "url" .url "label" .label "image" .image "link" .link) }}
+    {{ $pinned = $pinned | append (dict "date" .date "title" .title "summary" .summary "url" .url "label" .label "image" .image "link" .link) }}
   {{ end }}
 {{ end }}
+{{ $autoNews := .Params.carouselNews | default 0 }}
+{{ if $autoNews }}
+  {{ $seen := slice }}
+  {{ range $pinned }}{{ with .url }}{{ $seen = $seen | append . }}{{ end }}{{ end }}
+  {{ $news := slice }}
+  {{ range first $autoNews (where (where site.RegularPages "Section" "news") "Draft" false).ByDate.Reverse }}
+    {{ if not (in $seen .RelPermalink) }}
+      {{ $cover := .Params.carouselImage | default .Params.featureimage }}
+      {{ $news = $news | append (dict
+        "date" .Date
+        "title" .Title
+        "summary" (.Params.summary | default (.Summary | plainify | truncate 140))
+        "url" .RelPermalink
+        "label" (humanize .Section)
+        "image" $cover
+        "link" .Params.carouselLink) }}
+    {{ end }}
+  {{ end }}
+  {{ $items = $news }}
+{{ end }}
+{{ $items = $items | append $pinned }}
 {{ if not $items }}
   {{ range first 5 (where site.RegularPages "Type" "in" site.Params.mainSections) }}
     {{ $items = $items | append (dict "date" .Date "title" .Title "summary" (.Summary | plainify | truncate 140) "url" .RelPermalink "label" "" "image" .Params.featureimage) }}
