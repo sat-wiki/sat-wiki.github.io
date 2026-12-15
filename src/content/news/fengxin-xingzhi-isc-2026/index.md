@@ -4,6 +4,7 @@ description: "The Fengxin-Xingzhi joint delegation secures the overall champions
 date: 2026-07-24
 summary: "The delegation takes overall championship at the 2026 International Space Communication Challenge with three first-place finishes across six official tracks."
 categories: ["Space Systems"]
+carouselImage: "/img/iscc-2026-cover.jpg"
 ---
 
 <figure class="post-fig">

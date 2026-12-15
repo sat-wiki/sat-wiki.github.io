@@ -11,17 +11,16 @@ heroButtons:
     url: "/news/"
     style: "outline"
 
-# The homepage carousel reads its slides from a `carousel` list here, one entry
-# per slide (date, title, url, optional summary, label, image). With no list it
-# falls back to the newest articles in mainSections. The two entries below pin
-# the branches to the front page; delete the list to go back to the fallback.
+# Slides are assembled from two sources.
+#   carouselNews: N  the newest N published posts are prepended automatically,
+#                    so a new article reaches the front page on its own. Their
+#                    label comes from the section, their image from the post's
+#                    `carouselImage` or `featureimage`, their text from `summary`.
+#   carousel:        entries listed here are pinned after those, for pages that
+#                    are not posts (the branches) or older posts worth keeping.
+# Without either, the carousel falls back to the newest articles.
+carouselNews: 2
 carousel:
-  - label: "News"
-    title: "Overall champions at the 2026 International Space Communication Challenge"
-    summary: "The Fengxin-Xingzhi delegation took first place in three tracks and the highest aggregate score at Harbin."
-    url: "/news/fengxin-xingzhi-isc-2026/"
-    image: "/img/iscc-2026-cover.jpg"
-    link: "Read the report"
   - label: "Branch"
     title: "The Bio team"
     summary: "Biological questions chosen by the people working on them, with method and result published together."
