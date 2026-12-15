@@ -92,11 +92,35 @@
         margin-top: 0.5rem;
       }
     }
+    /* The block sits under two dark banners, so it arrives from below rather
+       than appearing all at once: the head first, then the entries in order.
+       Hidden states exist only once the script has added .rise-on, so a
+       reader without JavaScript still gets the whole section. */
+    .rise-on .home-latest [data-rise] {
+      opacity: 0;
+      transform: translateY(1.15rem);
+      transition:
+        opacity 0.72s cubic-bezier(0.22, 0.61, 0.36, 1),
+        transform 0.72s cubic-bezier(0.22, 0.61, 0.36, 1);
+      transition-delay: calc(var(--rise-i, 0) * 70ms);
+    }
+    .rise-on .home-latest [data-rise].is-in {
+      opacity: 1;
+      transform: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .rise-on .home-latest [data-rise],
+      .rise-on .home-latest [data-rise].is-in {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
   </style>
   {{- end -}}
 
   <section class="news-index home-latest" aria-labelledby="home-latest-title">
-    <header class="news-mast">
+    <header class="news-mast" data-rise>
       <div class="home-latest__bar">
         <h2 class="home-latest__title" id="home-latest-title">Latest advances</h2>
         <a class="home-latest__all" href="{{ `/news/` | relLangURL }}">All releases <span class="news-arrow" aria-hidden="true">&#8594;</span></a>
@@ -104,7 +128,7 @@
     </header>
     <section class="news-list">
       {{ range $i, $p := $pages }}
-        <a class="news-row{{ if eq $i 0 }} home-latest__lead{{ end }}" href="{{ $p.RelPermalink }}">
+        <a class="news-row{{ if eq $i 0 }} home-latest__lead{{ end }}" href="{{ $p.RelPermalink }}" data-rise style="--rise-i: {{ add $i 1 }}">
           {{ if not $p.Date.IsZero }}
             <div class="news-row__date">
               <span class="news-row__day">{{ time.Format "02" $p.Date }}</span>
@@ -125,4 +149,26 @@
       {{ end }}
     </section>
   </section>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var items = document.querySelectorAll(".home-latest [data-rise]");
+      if (!items.length) return;
+      if (!("IntersectionObserver" in window)) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      root.classList.add("rise-on");
+      var io = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-in");
+            io.unobserve(entry.target);
+          });
+        },
+        { rootMargin: "0px 0px -6% 0px", threshold: 0.01 }
+      );
+      items.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
 {{ end }}
