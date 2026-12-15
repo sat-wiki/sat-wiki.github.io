@@ -135,6 +135,34 @@
   }
   /* Match the page gutters (px-6 / sm:px-14 / md:px-24 / lg:px-32) so the
      eyebrow lines up with the section heading below. */
+  /* A measurement scale along the foot of each plate: ticks every 12px, faded
+     out towards the photograph so it reads as an instrument edge rather than a
+     dotted border. */
+  .bfm-banner__scale {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 0.5rem;
+    z-index: 2;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.22) 0 1px,
+      transparent 1px 12px
+    );
+    background-position: 0 100%;
+    background-size: 100% 0.35rem;
+    background-repeat: no-repeat;
+  }
+  .bfm-banner--left .bfm-banner__scale {
+    -webkit-mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.45) 52%, transparent 76%);
+    mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.45) 52%, transparent 76%);
+  }
+  .bfm-banner--right .bfm-banner__scale {
+    -webkit-mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.45) 52%, transparent 76%);
+    mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.45) 52%, transparent 76%);
+  }
   @media (min-width: 640px) {
     .bfm-banner__inner {
       padding-left: 3.5rem;
@@ -153,33 +181,117 @@
       padding-right: 8rem;
     }
   }
+  /* The label row is a small instrument: a plate number, a hairline, then the
+     name. Set in a single line so the eye reads it as a serial, not a heading. */
   .bfm-banner__eyebrow {
-    font-size: 0.75rem;
-    letter-spacing: 0.16em;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin: 0 0 0.15rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.19em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.72);
+    font-variant-numeric: tabular-nums;
+    color: rgba(255, 255, 255, 0.62);
+  }
+  .bfm-banner--right .bfm-banner__eyebrow {
+    flex-direction: row-reverse;
+  }
+  .bfm-banner__no {
+    color: #8ecdf7;
+    font-weight: 700;
+  }
+  .bfm-banner__tick {
+    display: block;
+    width: 1.75rem;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.32);
   }
   .bfm-banner__title {
     margin: 0;
-    font-size: clamp(1.65rem, 2.9vw, 2.625rem);
-    line-height: 1.1;
+    font-size: clamp(1.875rem, 2.9vw, 2.75rem);
+    line-height: 1.04;
     font-weight: 700;
+    letter-spacing: -0.022em;
     color: #fff;
+    text-wrap: balance;
   }
   .bfm-banner__link {
+    position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    margin-top: 0.25rem;
-    font-size: 0.95rem;
+    gap: 0.55rem;
+    margin-top: 0.6rem;
+    padding-bottom: 0.4rem;
+    font-size: 0.9375rem;
     font-weight: 500;
-    color: #fff;
+    color: rgba(255, 255, 255, 0.92);
     text-decoration: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.45);
-    padding-bottom: 0.15rem;
   }
-  .bfm-banner__link:hover {
-    border-bottom-color: #fff;
+  /* The rule under the link is drawn as a layer so it can be redrawn from the
+     reading side on hover instead of just going solid. */
+  .bfm-banner__link::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.42);
+    transform-origin: left center;
+    transition: background-color 0.2s ease, transform 0.32s cubic-bezier(0.2, 0.6, 0.2, 1);
+  }
+  .bfm-banner--right .bfm-banner__link::after {
+    transform-origin: right center;
+  }
+  .bfm-banner__link:hover::after,
+  .bfm-banner__link:focus-visible::after {
+    background: #fff;
+  }
+  .bfm-banner__arrow {
+    transition: transform 0.32s cubic-bezier(0.2, 0.6, 0.2, 1);
+  }
+  .bfm-banner__link:hover .bfm-banner__arrow,
+  .bfm-banner__link:focus-visible .bfm-banner__arrow {
+    transform: translateX(0.3rem);
+  }
+  /* Drafting crop marks, one per plate at the top corner on the type side: the
+     panel reads as a framed plate rather than a photo with text dropped on it.
+     Only the top mark survives; the bottom one landed on the link rule. */
+  .bfm-banner::before,
+  .bfm-banner::after {
+    content: "";
+    position: absolute;
+    z-index: 3;
+    width: 1.35rem;
+    height: 1.35rem;
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    pointer-events: none;
+  }
+  .bfm-banner--left::before {
+    top: 1.5rem;
+    left: 1.5rem;
+    border-right: 0;
+    border-bottom: 0;
+  }
+  .bfm-banner--left::after {
+    bottom: 1.5rem;
+    left: 1.5rem;
+    border-right: 0;
+    border-top: 0;
+    display: none;
+  }
+  .bfm-banner--right::before {
+    top: 1.5rem;
+    right: 1.5rem;
+    border-left: 0;
+    border-bottom: 0;
+  }
+  .bfm-banner--right::after {
+    bottom: 1.5rem;
+    right: 1.5rem;
+    border-left: 0;
+    border-top: 0;
+    display: none;
   }
   @media (max-width: 767px) {
     .bfm-banner {
@@ -216,10 +328,17 @@
     <div class="bfm-banner__photo bfm-banner__photo--{{ $tone }}"></div>
   {{- end }}
   <div class="bfm-banner__veil"></div>
+  <div class="bfm-banner__scale" aria-hidden="true"></div>
   <div class="bfm-banner__inner">
-    <span class="bfm-banner__eyebrow">{{ .eyebrow }}</span>
+    <p class="bfm-banner__eyebrow">
+      {{ with .index }}<span class="bfm-banner__no">{{ . }}</span><span class="bfm-banner__tick" aria-hidden="true"></span>{{ end }}
+      <span>{{ .eyebrow }}</span>
+    </p>
     <h2 class="bfm-banner__title">{{ .title }}</h2>
-    <a class="bfm-banner__link" href="{{ .href }}">{{ .link }}</a>
+    <a class="bfm-banner__link" href="{{ .href }}">
+      <span>{{ .link }}</span>
+      <span class="bfm-banner__arrow" aria-hidden="true">&#8594;</span>
+    </a>
   </div>
 
   {{- if not (.page.Store.Get "bfmBannerJS") -}}
