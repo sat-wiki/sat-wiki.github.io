@@ -161,7 +161,7 @@
   }
   .bfm-banner__title {
     margin: 0;
-    font-size: clamp(1.75rem, 4vw, 3.25rem);
+    font-size: clamp(1.65rem, 2.9vw, 2.625rem);
     line-height: 1.1;
     font-weight: 700;
     color: #fff;
@@ -184,6 +184,13 @@
   @media (max-width: 767px) {
     .bfm-banner {
       height: clamp(300px, 52vh, 420px);
+    }
+    /* The right-hand banner sets its type against the diagonal, which left the
+       last letter about 24px from the viewport edge on a 390px phone. Give the
+       block a wider gutter so the line clears the cut. */
+    .bfm-banner__inner {
+      padding-left: 2rem;
+      padding-right: 2rem;
     }
     .bfm-banner--left .bfm-banner__veil {
       clip-path: polygon(0 0, 88% 0, 52% 100%, 0 100%);

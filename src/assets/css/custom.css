@@ -329,9 +329,9 @@ html.dark .news-index {
 .news-row__title {
   margin: 0;
   color: var(--news-ink);
-  font-size: 1.5rem;
+  font-size: clamp(1.25rem, 1.65vw, 1.5rem);
   font-weight: 700;
-  line-height: 1.22;
+  line-height: 1.24;
   letter-spacing: -0.015em;
   text-wrap: balance;
   transition: color 0.18s ease;
@@ -699,4 +699,23 @@ html.dark .news-index {
   .sitefoot {
     display: none;
   }
+}
+
+/* ---------------------------------------------------------------------------
+   Sticky header fill
+   The theme paints this bar with primary-200 at 80% and a heavy saturate, which
+   over a white page reads as a dirty blue band and lets the section type show
+   through it. A near-white pane with one hairline replaces it: the bar keeps the
+   page colour, only the rule underneath marks it. Dark mode keeps the same idea
+   with a near-black pane.
+   ------------------------------------------------------------------------- */
+
+.bfm-header-fill {
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 1px 0 rgba(16, 20, 24, 0.1);
+}
+
+html.dark .bfm-header-fill {
+  background: rgba(13, 18, 24, 0.84);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.1);
 }

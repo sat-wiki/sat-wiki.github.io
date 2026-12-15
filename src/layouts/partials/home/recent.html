@@ -35,7 +35,7 @@
     .home-latest__title {
       grid-area: title;
       margin: 0;
-      font-size: clamp(1.5rem, 2.3vw, 2rem);
+      font-size: clamp(1.6rem, 2.8vw, 2.5rem);
       line-height: 1.12;
       font-weight: 800;
       letter-spacing: -0.022em;
@@ -86,6 +86,19 @@
       .home-latest__all {
         justify-self: start;
         margin-top: 0.5rem;
+      }
+      /* On a phone the mast, the all-releases link and the first entry were
+         three separate gaps stacked up, about 100px of air before any content.
+         Close the mast and pull the first row up. */
+      .home-latest {
+        margin-top: 2.2rem;
+        margin-bottom: 2.4rem;
+      }
+      .home-latest .news-mast {
+        padding-bottom: 0.9rem;
+      }
+      .home-latest .news-row {
+        padding: 1.7rem 0;
       }
     }
     /* The block sits under two dark banners, so it arrives from below rather
