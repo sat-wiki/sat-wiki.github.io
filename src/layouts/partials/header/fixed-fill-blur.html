@@ -38,6 +38,13 @@
     display: block;
     white-space: nowrap;
     text-overflow: clip;
+    /* Keeping the text on its own compositing layer stops phones from wiping
+       and re-sharpening it the moment the slide finishes, which reads as a
+       flicker at the end of the return. */
+    transform: translate3d(0, 0, 0);
+    will-change: transform;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
     transition:
       transform 0.62s cubic-bezier(0.33, 0.1, 0.2, 1),
       opacity 0.36s ease;
@@ -46,7 +53,7 @@
     max-width: 0;
   }
   html.bfm-narrow .bfm-brand__text {
-    transform: translateX(-70%);
+    transform: translate3d(-70%, 0, 0);
     opacity: 0;
   }
   @media (prefers-reduced-motion: reduce) {
@@ -91,9 +98,14 @@
       document.fonts.ready.then(measure);
     }
 
+    /* Two thresholds, so a bounce or momentum wobble around one number cannot
+       flip the state back and forth and restart the animation mid-flight. */
+    var COLLAPSE_AT = 96;
+    var EXPAND_AT = 32;
     var narrow = null;
     function sync() {
-      var next = (window.scrollY || document.documentElement.scrollTop || 0) > 80;
+      var y = window.scrollY || document.documentElement.scrollTop || 0;
+      var next = narrow ? y > EXPAND_AT : y > COLLAPSE_AT;
       if (next === narrow) return;
       narrow = next;
       root.classList.toggle("bfm-narrow", next);
