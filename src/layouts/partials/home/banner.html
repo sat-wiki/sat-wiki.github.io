@@ -55,11 +55,26 @@
     inset: 0;
     background: rgba(6, 17, 30, 0.76);
   }
+  /* Under a photograph the flat veil leaves lit points behind the type, so each
+     side gets a gradient: near solid at the text edge, opening towards the
+     diagonal where the picture takes over. */
   .bfm-banner--left .bfm-banner__veil {
     clip-path: polygon(0 0, 56% 0, 34% 100%, 0 100%);
+    background: linear-gradient(
+      to right,
+      rgba(6, 17, 30, 0.97) 0%,
+      rgba(6, 17, 30, 0.9) 40%,
+      rgba(6, 17, 30, 0.74) 100%
+    );
   }
   .bfm-banner--right .bfm-banner__veil {
     clip-path: polygon(44% 0, 100% 0, 100% 100%, 66% 100%);
+    background: linear-gradient(
+      to left,
+      rgba(6, 17, 30, 0.97) 0%,
+      rgba(6, 17, 30, 0.9) 40%,
+      rgba(6, 17, 30, 0.74) 100%
+    );
   }
   .bfm-banner__inner {
     position: relative;
@@ -136,9 +151,10 @@
       clip-path: polygon(0 0, 88% 0, 52% 100%, 0 100%);
     }
     /* Narrow screens cannot hold a mirrored wedge of that width, so the veil
-       covers most of the frame and only cuts the left edge. */
+       covers most of the frame and leaves a wedge of picture in the lower
+       corner away from the type. */
     .bfm-banner--right .bfm-banner__veil {
-      clip-path: polygon(0 0, 100% 0, 100% 100%, 25% 100%);
+      clip-path: polygon(12% 0, 100% 0, 100% 100%, 50% 100%);
     }
   }
 </style>
@@ -147,7 +163,7 @@
 <div class="bfm-banner bfm-banner--{{ $side }}" id="{{ .id }}">
   {{- with $img }}
   {{- with resources.Get . }}
-    <div class="bfm-banner__photo" style="background-image:url({{ .RelPermalink }})"></div>
+    <div class="bfm-banner__photo" aria-hidden="true" style="background-image:url({{ .RelPermalink }})"></div>
   {{- else }}
     <div class="bfm-banner__photo bfm-banner__photo--{{ $tone }}"></div>
   {{- end }}
