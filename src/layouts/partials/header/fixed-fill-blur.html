@@ -27,34 +27,25 @@
      the mark stays, returning by sliding back out to the right. The wrapper
      collapses its width so the menu takes the freed space instead of leaving
      a gap. */
+  /* The wordmark leaves by giving up its width. The wrapper clips, so the name
+     withdraws towards the mark and returns the same way, letter by letter.
+     Nothing is translated and nothing fades, so the glyphs never leave their
+     baseline and there is no layer to rebuild when the motion stops, which is
+     what made phones twitch at the end of the old slide. */
   .bfm-brand {
     display: inline-flex;
     align-items: center;
     overflow: hidden;
     max-width: var(--bfm-brand-w, 14rem);
-    transition: max-width 0.62s cubic-bezier(0.33, 0.1, 0.2, 1);
+    transition: max-width 0.58s cubic-bezier(0.4, 0, 0.2, 1);
   }
   .bfm-brand__text {
     display: block;
     white-space: nowrap;
     text-overflow: clip;
-    /* Keeping the text on its own compositing layer stops phones from wiping
-       and re-sharpening it the moment the slide finishes, which reads as a
-       flicker at the end of the return. */
-    transform: translate3d(0, 0, 0);
-    will-change: transform;
-    -webkit-backface-visibility: hidden;
-    backface-visibility: hidden;
-    transition:
-      transform 0.62s cubic-bezier(0.33, 0.1, 0.2, 1),
-      opacity 0.36s ease;
   }
   html.bfm-narrow .bfm-brand {
     max-width: 0;
-  }
-  html.bfm-narrow .bfm-brand__text {
-    transform: translate3d(-70%, 0, 0);
-    opacity: 0;
   }
   @media (prefers-reduced-motion: reduce) {
     .bfm-brand,
