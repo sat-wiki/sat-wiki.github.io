@@ -1,0 +1,124 @@
+{{- /*
+  Closing block of the homepage: the newest releases, set as the first screen of
+  the newsroom's dispatch log so the two pages read as one publication.
+
+  Markup and styles come from the newsroom index (`layouts/news/list.html` and
+  the `.news-*` block in custom.css); this partial only adds the compact head —
+  kicker, heading, "All releases" — and a display size for the lead entry.
+  Entries are the newest pages in `mainSections`, capped by
+  `homepage.showRecentItems`. With nothing published the block disappears.
+
+  No artwork here: the carousel above already carries the lead photograph.
+*/ -}}
+{{ $limit := site.Params.homepage.showRecentItems | default 5 }}
+{{ $pages := first $limit (where site.RegularPages "Type" "in" site.Params.mainSections) }}
+
+{{ if $pages }}
+  {{- if not (.Store.Get "homeLatestCSS") -}}
+  {{- .Store.Set "homeLatestCSS" true -}}
+  <style>
+    .home-latest {
+      margin-top: clamp(3rem, 7vw, 5.5rem);
+      margin-bottom: clamp(2rem, 5vw, 4rem);
+    }
+    .home-latest .news-mast {
+      padding-bottom: clamp(1rem, 2vw, 1.4rem);
+    }
+    .home-latest .news-kicker {
+      margin-bottom: 0.9rem;
+    }
+    .home-latest__bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.9rem 2rem;
+      flex-wrap: wrap;
+    }
+    .home-latest__title {
+      margin: 0;
+      font-size: clamp(1.6rem, 2.4vw, 2.15rem);
+      line-height: 1.1;
+      font-weight: 800;
+      letter-spacing: -0.022em;
+      text-wrap: balance;
+    }
+    .home-latest__all {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-left: auto;
+      padding-bottom: 0.22rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--news-mute);
+      text-decoration: none;
+      border-bottom: 1px solid var(--news-rule);
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+    .home-latest__all:hover,
+    .home-latest__all:focus-visible {
+      color: var(--news-accent);
+      border-bottom-color: var(--news-accent);
+    }
+    .home-latest__all:hover .news-arrow {
+      transform: translateX(0.28rem);
+    }
+    /* The lead entry takes display type; the rest stay at the newsroom size. */
+    .home-latest__lead .news-row__title {
+      font-size: clamp(1.4rem, 2.3vw, 1.9rem);
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+    }
+    .home-latest__lead .news-row__more {
+      color: var(--news-mute);
+    }
+    /* Summaries under the lead stay whole; later ones are held to two lines so
+       five entries still fit one screen. */
+    .home-latest .news-row:not(.home-latest__lead) .news-row__sum {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    @media (max-width: 767px) {
+      .home-latest__all {
+        margin-left: 0;
+      }
+    }
+  </style>
+  {{- end -}}
+
+  <section class="news-index home-latest" aria-labelledby="home-latest-title">
+    <header class="news-mast">
+      <p class="news-kicker">Latest</p>
+      <div class="home-latest__bar">
+        <h2 class="home-latest__title" id="home-latest-title">News from the two teams</h2>
+        <a class="home-latest__all" href="{{ `/news/` | relLangURL }}">All releases<span class="news-arrow" aria-hidden="true">&#8594;</span></a>
+      </div>
+    </header>
+    <section class="news-list">
+      {{ range $i, $p := $pages }}
+        <a class="news-row{{ if eq $i 0 }} home-latest__lead{{ end }}" href="{{ $p.RelPermalink }}">
+          {{ if not $p.Date.IsZero }}
+            <div class="news-row__date">
+              <span class="news-row__day">{{ time.Format "02" $p.Date }}</span>
+              <span class="news-row__rest">{{ time.Format "Jan 2006" $p.Date }}</span>
+            </div>
+          {{ end }}
+          <div class="news-row__body">
+            {{ with $p.Params.categories }}
+              <p class="news-row__cat">{{ delimit . " · " }}</p>
+            {{ end }}
+            <h3 class="news-row__title">{{ $p.Title }}</h3>
+            {{ with ($p.Params.summary | default $p.Summary | plainify | htmlUnescape) }}
+              <p class="news-row__sum">{{ . | truncate 210 }}</p>
+            {{ end }}
+            <span class="news-row__more">Read the report<span class="news-arrow" aria-hidden="true">&#8594;</span></span>
+          </div>
+        </a>
+      {{ end }}
+    </section>
+  </section>
+{{ end }}

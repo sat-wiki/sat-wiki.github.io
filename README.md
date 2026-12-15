@@ -70,6 +70,6 @@ hugo new content -s src news/my-release/index.md
 
 - `src/layouts/partials/` 下有两个覆盖主题的小改动：`cta-button.html` 去掉首页按钮尾部的外链图标，`home/landing.html` 让首页正文左对齐（主题默认在桌面端居中，中文长段落读起来很碎）。改主题其它行为时同样放这里，不要动 `themes/blowfish/`。
 - 导航结构：News / Branches（Bio、Space）/ About；改菜单在 `src/config/_default/menus.en.toml`。
-- 首页是轮播 + 两块镜像横幅 + 最新文章。轮播由 `src/content/_index.md` 的 `carousel` 列表指定（不写则回退到 `mainSections` 的最新文章），横幅文案在 `src/layouts/index.html`，英雄区文案在 `_index.md` 的 front matter（`heroCaption`、`heroLead`、`heroButtons`）。
+- 首页自上而下是轮播、两块镜像横幅、最新发布索引（`src/layouts/partials/home/recent.html`）。轮播由 `src/content/_index.md` 的 `carousel` 列表指定（不写则回退到 `mainSections` 的最新文章），横幅文案在 `src/layouts/index.html`，英雄区文案在 `_index.md` 的 front matter（`heroCaption`、`heroLead`、`heroButtons`）。索引按 `homepage.showRecentItems` 取 `mainSections` 最新几篇：第一条用大号标题，其余为横线分隔的行，没有文章时整块不渲染。
 - `.nojekyll` 让 Pages 跳过 Jekyll，直接按文件提供 Hugo 产物。
 - `src/` 与主题 submodule 也会被 Pages 原样提供（内容与 git 仓库一致），不影响主站；如需彻底隔离，可改用 GitHub Actions 部署。

@@ -45,10 +45,5 @@
       "link" "Meet the branches"
       "image" "img/work-hero.jpg") }}
 
-  {{ $posted := where site.RegularPages "Type" "in" site.Params.mainSections }}
-  {{ if $posted }}
-    <div class="mt-4">
-      {{ partial "recent-articles/main.html" . }}
-    </div>
-  {{ end }}
+  {{ partial "home/recent.html" . }}
 {{ end }}
