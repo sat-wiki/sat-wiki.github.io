@@ -1,0 +1,47 @@
+name: Publish site
+
+# Build Hugo from src/ and commit the output to the branch root, which is what
+# GitHub Pages serves. Edits to generated files are overwritten by the build, so
+# content belongs in src/ only.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "deploy.sh"
+      - ".github/workflows/publish.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# One build at a time; a newer push supersedes a build still running.
+concurrency:
+  group: publish-main
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    # The build's own commit carries [skip ci], so it never triggers itself.
+    if: github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[skip ci]')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out, with the theme submodule
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Install Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.169.0"
+          extended: true
+
+      - name: Build, check integrity, publish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          bash deploy.sh "build: publish site from ${GITHUB_SHA:0:7}"
