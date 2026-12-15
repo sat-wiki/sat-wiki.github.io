@@ -3,56 +3,26 @@
   slide fills the viewport, the article title and date sit over the image
   with a dark scrim, dots and arrows float above the scrim.
 
-  Slides come from two places in the homepage front matter
-  (src/content/_index.md):
-
-    carouselNews: 2        prepends the newest N published posts, so a new
-                           article lands on the front page without an edit here.
-                           Label from the section, image from the post's
-                           `carouselImage` or `featureimage`, text from `summary`.
-
-    carousel:              entries pinned after those, for non-post pages and
-      - date: 2026-12-01     older posts worth keeping up:
+  Slides come from the `carousel` list in the homepage front matter
+  (src/content/_index.md), one entry per slide:
+      - date: 2026-12-01
         title: "..."
         summary: "..."
         url: "/news/some-post/"
         label: "News"
         image: "/images/hero.jpg"     # optional; a gradient is used otherwise
         link: "Read the post"         # optional; defaults to "Read article"
-
-  With neither key set it falls back to the newest articles in mainSections.
+  With no entries it falls back to the newest articles in mainSections.
 
   Styles are written out in full rather than as Tailwind utilities: the
   theme ships precompiled CSS, so utilities used only here would not exist.
 */ -}}
 {{ $items := slice }}
-{{ $pinned := slice }}
 {{ with .Params.carousel }}
   {{ range . }}
-    {{ $pinned = $pinned | append (dict "date" .date "title" .title "summary" .summary "url" .url "label" .label "image" .image "link" .link) }}
+    {{ $items = $items | append (dict "date" .date "title" .title "summary" .summary "url" .url "label" .label "image" .image "link" .link) }}
   {{ end }}
 {{ end }}
-{{ $autoNews := .Params.carouselNews | default 0 }}
-{{ if $autoNews }}
-  {{ $seen := slice }}
-  {{ range $pinned }}{{ with .url }}{{ $seen = $seen | append . }}{{ end }}{{ end }}
-  {{ $news := slice }}
-  {{ range first $autoNews (where (where site.RegularPages "Section" "news") "Draft" false).ByDate.Reverse }}
-    {{ if not (in $seen .RelPermalink) }}
-      {{ $cover := .Params.carouselImage | default .Params.featureimage }}
-      {{ $news = $news | append (dict
-        "date" .Date
-        "title" .Title
-        "summary" (.Params.summary | default (.Summary | plainify | truncate 140))
-        "url" .RelPermalink
-        "label" (humanize .Section)
-        "image" $cover
-        "link" .Params.carouselLink) }}
-    {{ end }}
-  {{ end }}
-  {{ $items = $news }}
-{{ end }}
-{{ $items = $items | append $pinned }}
 {{ if not $items }}
   {{ range first 5 (where site.RegularPages "Type" "in" site.Params.mainSections) }}
     {{ $items = $items | append (dict "date" .Date "title" .Title "summary" (.Summary | plainify | truncate 140) "url" .RelPermalink "label" "" "image" .Params.featureimage) }}
@@ -268,10 +238,10 @@
       align-items: center;
       gap: 0.6rem;
     }
-    /* The active pill doubles as the dwell timer. --bfc-p runs 0 -> 1 over the
-       seven-second wait, and the bar answers by swelling into a wedge: thin at
-       its left end, thickening towards the right until that edge reaches the
-       full 0.75rem. One bar, no numbers, no second progress element. */
+    /* The active pill doubles as the dwell timer and reads as a progress bar:
+       a dim track with a white fill that runs left to right across the
+       seven-second wait, then hands over to the next slide. Short by design,
+       so the movement stays tied to the pill rather than the whole frame. */
     .bfc-dot {
       width: 1.5rem;
       height: 0.25rem;
@@ -284,19 +254,18 @@
     }
     .bfc-dot.is-active {
       width: 2.5rem;
-      height: 0.75rem;
-      border-radius: 0;
+      background: rgba(255, 255, 255, 0.28);
+      overflow: hidden;
+    }
+    .bfc-dot.is-active::before {
+      content: "";
+      display: block;
+      width: calc(100% * var(--bfc-p, 0));
+      height: 100%;
       background: #fff;
-      /* The taper: 0.25rem at the left, the right edge thickening with time. */
-      clip-path: polygon(
-        0 calc(50% - 0.125rem),
-        100% calc(50% - 0.125rem - 0.25rem * var(--bfc-p, 0)),
-        100% calc(50% + 0.125rem + 0.25rem * var(--bfc-p, 0)),
-        0 calc(50% + 0.125rem)
-      );
     }
     .bfc-dot.is-active[data-dot] {
-      will-change: clip-path;
+      will-change: background-color;
     }
     .bfc-dot:focus-visible {
       outline: 2px solid #fff;
