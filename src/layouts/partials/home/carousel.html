@@ -178,24 +178,21 @@
     .bfc-sep {
       color: rgba(255, 255, 255, 0.42);
     }
-    /* Photo slides: the photograph is the message, so the headline steps back
-       to two comfortable lines instead of four display lines over the faces. */
+    /* Photo slides keep a narrower measure so the type clears the faces, but
+       the type itself is the same everywhere: one scale for every slide, set
+       once below, so a headline never changes size depending on whether a
+       picture happens to be attached. */
     .bfc-slide.is-photo .bfc-content {
       max-width: 44rem;
-    }
-    .bfc-slide.is-photo .bfc-title {
-      font-size: clamp(1.45rem, 2.55vw, 2.5rem);
-      line-height: 1.18;
     }
     .bfc-slide.is-photo .bfc-summary {
       margin-top: 0.7rem;
       max-width: 36rem;
-      font-size: 0.98rem;
     }
     .bfc-title {
       margin: 0.75rem 0 0;
-      font-size: clamp(1.6rem, 4.6vw, 3.6rem);
-      line-height: 1.13;
+      font-size: clamp(1.45rem, 2.55vw, 2.5rem);
+      line-height: 1.18;
       font-weight: 800;
       letter-spacing: -0.01em;
       color: #fff;
