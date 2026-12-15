@@ -3,8 +3,9 @@
   the newsroom's dispatch log so the two pages read as one publication.
 
   Markup and styles come from the newsroom index (`layouts/news/list.html` and
-  the `.news-*` block in custom.css); this partial only adds the compact head —
-  kicker, heading, "All releases" — and a display size for the lead entry.
+  the `.news-*` block in custom.css); this partial only adds a plain head —
+  heading, one line of prose, "All releases" — and a display size for the lead
+  entry. No kicker, no badge: the rows below already carry the newsroom voice.
   Entries are the newest pages in `mainSections`, capped by
   `homepage.showRecentItems`. With nothing published the block disappears.
 
@@ -24,34 +25,41 @@
     .home-latest .news-mast {
       padding-bottom: clamp(1rem, 2vw, 1.4rem);
     }
-    .home-latest .news-kicker {
-      margin-bottom: 0.9rem;
-    }
     .home-latest__bar {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 0.9rem 2rem;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "title all"
+        "lede lede";
+      align-items: baseline;
+      gap: 0.35rem 2rem;
     }
     .home-latest__title {
+      grid-area: title;
       margin: 0;
-      font-size: clamp(1.6rem, 2.4vw, 2.15rem);
-      line-height: 1.1;
+      font-size: clamp(1.5rem, 2.3vw, 2rem);
+      line-height: 1.12;
       font-weight: 800;
       letter-spacing: -0.022em;
       text-wrap: balance;
     }
+    .home-latest__lede {
+      grid-area: lede;
+      max-width: 40rem;
+      margin: 0.2rem 0 0;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: var(--news-mute);
+    }
     .home-latest__all {
+      grid-area: all;
+      justify-self: end;
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      margin-left: auto;
-      padding-bottom: 0.22rem;
-      font-size: 0.72rem;
+      gap: 0.4rem;
+      padding-bottom: 0.18rem;
+      font-size: 0.95rem;
       font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
       color: var(--news-mute);
       text-decoration: none;
       border-bottom: 1px solid var(--news-rule);
@@ -82,9 +90,17 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    @media (max-width: 767px) {
+    @media (max-width: 640px) {
+      .home-latest__bar {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+          "title"
+          "lede"
+          "all";
+      }
       .home-latest__all {
-        margin-left: 0;
+        justify-self: start;
+        margin-top: 0.45rem;
       }
     }
   </style>
@@ -92,10 +108,10 @@
 
   <section class="news-index home-latest" aria-labelledby="home-latest-title">
     <header class="news-mast">
-      <p class="news-kicker">Latest</p>
       <div class="home-latest__bar">
-        <h2 class="home-latest__title" id="home-latest-title">News from the two teams</h2>
-        <a class="home-latest__all" href="{{ `/news/` | relLangURL }}">All releases<span class="news-arrow" aria-hidden="true">&#8594;</span></a>
+        <h2 class="home-latest__title" id="home-latest-title">From the two teams</h2>
+        <p class="home-latest__lede">Reports, notes and results, newest first.</p>
+        <a class="home-latest__all" href="{{ `/news/` | relLangURL }}">All releases <span class="news-arrow" aria-hidden="true">&#8594;</span></a>
       </div>
     </header>
     <section class="news-list">
