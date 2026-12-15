@@ -1,4 +1,20 @@
 /* ---------------------------------------------------------------------------
+   Page frame
+
+   The banner, the mission photograph and the quotation band are drawn 100vw
+   wide so they can run edge to edge. On desktop browsers 100vw includes the
+   width of the classic scrollbar, which the page itself cannot use, so those
+   bands stick out by a few pixels and the whole document gains a horizontal
+   scrollbar. Clip the horizontal axis at the root: vertical scrolling and the
+   sticky header are untouched, and the extra pixels are background.
+   ------------------------------------------------------------------------- */
+
+html {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+/* ---------------------------------------------------------------------------
    Typeface
    Titillium Web (SIL Open Font License 1.1, licence in /fonts/) is the face the
    wordmark already uses: a technical grotesque designed at the Accademia di
