@@ -20,11 +20,11 @@
     overflow: hidden;
     background: #0b1b2b;
   }
-  /* The picture is taller than the frame by a seventh at each end, so it can
+  /* The picture is taller than the frame by a quarter at each end, so it can
      travel against the scroll without the frame ever showing a seam. */
   .bfm-banner__photo {
     position: absolute;
-    inset: -14% 0;
+    inset: -26% 0;
     background-color: #0b1b2b;
     background-repeat: no-repeat;
     background-position: center;
@@ -184,58 +184,68 @@
   {{- .page.Store.Set "bfmBannerJS" true -}}
   <script>
     (function () {
-      var photos = [].slice.call(document.querySelectorAll(".bfm-banner__photo"));
-      if (!photos.length) return;
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      function init() {
+        var photos = [].slice.call(document.querySelectorAll(".bfm-banner__photo"));
+        if (!photos.length) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-      photos.forEach(function (photo) {
-        photo.__frame = photo.parentNode;
-        photo.__live = false;
-      });
-
-      var io = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            var photo = entry.target.__photo;
-            if (!photo) return;
-            photo.__live = entry.isIntersecting;
-          });
-          paint();
-        },
-        { rootMargin: "25% 0px 25% 0px" }
-      );
-      photos.forEach(function (photo) {
-        photo.__frame.__photo = photo;
-        io.observe(photo.__frame);
-      });
-
-      function paint() {
-        var vh = window.innerHeight;
         photos.forEach(function (photo) {
-          if (!photo.__live) return;
-          var rect = photo.__frame.getBoundingClientRect();
-          /* A seventh of the frame is headroom at each end; the travel uses most of it. */
-          var travel = rect.height * 0.10;
-          var mid = rect.top + rect.height / 2;
-          var progress = (vh / 2 - mid) / (vh / 2 + rect.height / 2);
-          photo.style.transform =
-            "translate3d(0," + (progress * travel).toFixed(2) + "px,0)";
+          photo.__frame = photo.parentNode;
+          photo.__frame.__photo = photo;
+          photo.__live = false;
         });
+
+        var io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              var photo = entry.target.__photo;
+              if (!photo) return;
+              photo.__live = entry.isIntersecting;
+            });
+            paint();
+          },
+          { rootMargin: "25% 0px 25% 0px" }
+        );
+        photos.forEach(function (photo) { io.observe(photo.__frame); });
+
+        function paint() {
+          var vh = window.innerHeight;
+          photos.forEach(function (photo) {
+            if (!photo.__live) return;
+            var rect = photo.__frame.getBoundingClientRect();
+            /* A quarter of the frame is headroom at each end; the travel uses
+               most of it. */
+            var travel = rect.height * 0.22;
+            var mid = rect.top + rect.height / 2;
+            /* -1 when the frame is just below the viewport, +1 when just
+               above, held at the ends so the layer never runs out. */
+            var progress = (vh / 2 - mid) / (vh / 2 + rect.height / 2);
+            progress = Math.max(-1, Math.min(1, progress));
+            photo.style.transform =
+              "translate3d(0," + (progress * travel).toFixed(2) + "px,0)";
+          });
+        }
+
+        var queued = false;
+        function request() {
+          if (queued) return;
+          queued = true;
+          requestAnimationFrame(function () {
+            queued = false;
+            paint();
+          });
+        }
+
+        addEventListener("scroll", request, { passive: true });
+        addEventListener("resize", request);
+        paint();
       }
 
-      var queued = false;
-      function request() {
-        if (queued) return;
-        queued = true;
-        requestAnimationFrame(function () {
-          queued = false;
-          paint();
-        });
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
       }
-
-      addEventListener("scroll", request, { passive: true });
-      addEventListener("resize", request);
-      paint();
     })();
   </script>
   {{- end -}}
