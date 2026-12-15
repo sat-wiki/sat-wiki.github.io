@@ -238,9 +238,12 @@
       align-items: center;
       gap: 0.6rem;
     }
+    /* The active pill doubles as the dwell timer: --bfc-p runs 0 -> 1 and the
+       bar thickens with it, so the wait before the next slide is visible
+       without adding numbers or a second progress element. */
     .bfc-dot {
       width: 1.5rem;
-      height: 0.25rem;
+      height: calc(0.25rem + 0.25rem * var(--bfc-p, 0));
       padding: 0;
       border: 0;
       border-radius: 9999px;
@@ -251,6 +254,9 @@
     .bfc-dot.is-active {
       width: 2.5rem;
       background: #fff;
+    }
+    .bfc-dot.is-active[data-dot] {
+      will-change: height;
     }
     .bfc-dot:focus-visible {
       outline: 2px solid #fff;
@@ -403,6 +409,7 @@
           var on = n === i;
           d.classList.toggle("is-active", on);
           d.setAttribute("aria-selected", on ? "true" : "false");
+          if (!on) d.style.setProperty("--bfc-p", 0);
         });
         if (prev) prev.disabled = i === 0;
         if (next) next.disabled = i === dots.length - 1;
@@ -427,36 +434,95 @@
         if (e.key === "ArrowRight") { e.preventDefault(); goTo(current() + 1); restart(); }
       });
 
-      /* Autoplay: advance on a fixed dwell time, wrap to the first slide
-         without the long sweep back, and yield to anyone reading the slide. */
+      /* Autoplay: advance on a fixed dwell time and let the active pill thicken
+         as that time runs out, so the wait is legible. Progress is driven by the
+         same clock as the timer: hovering or focusing freezes both, and the bar
+         resumes from where it stopped rather than starting over. */
       var DELAY = 7000;
       var timer = 0;
+      var rafId = 0;
+      var startAt = 0;
+      var elapsed = 0;
       var paused = false;
       var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      function schedule() {
+      function setBar(i, p) {
+        if (dots[i]) dots[i].style.setProperty("--bfc-p", p);
+      }
+
+      function stopProgress() {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = 0;
+        if (startAt) {
+          elapsed += performance.now() - startAt;
+          startAt = 0;
+        }
+      }
+
+      function startProgress() {
+        if (reduceMotion) return;
+        if (!startAt) startAt = performance.now();
+        if (rafId) return;
+        var step = function (now) {
+          rafId = 0;
+          var p = Math.min((elapsed + (now - startAt)) / DELAY, 1);
+          setBar(current(), p);
+          if (p < 1) rafId = requestAnimationFrame(step);
+        };
+        rafId = requestAnimationFrame(step);
+      }
+
+      function schedule(remaining) {
         clearTimeout(timer);
         timer = 0;
         if (paused || reduceMotion || document.hidden || dots.length < 2) return;
+        var wait = typeof remaining === "number" ? remaining : DELAY - elapsed;
+        if (wait <= 0) { elapsed = 0; wait = DELAY; }
+        startProgress();
         timer = setTimeout(function () {
+          timer = 0;
+          stopProgress();
+          elapsed = 0;
           var i = current();
           if (i >= dots.length - 1) {
             goTo(0, true);
           } else {
             goTo(i + 1);
           }
+          setBar(current(), 0);
           schedule();
-        }, DELAY);
+        }, wait);
       }
-      function restart() { schedule(); }
+      function restart() {
+        stopProgress();
+        elapsed = 0;
+        setBar(current(), 0);
+        schedule();
+      }
+      function freeze() {
+        paused = true;
+        clearTimeout(timer);
+        timer = 0;
+        stopProgress();
+      }
+      function thaw() {
+        paused = false;
+        schedule(DELAY - elapsed);
+      }
 
-      root.addEventListener("pointerenter", function () { paused = true; clearTimeout(timer); timer = 0; });
-      root.addEventListener("pointerleave", function () { paused = false; schedule(); });
-      root.addEventListener("focusin", function () { paused = true; clearTimeout(timer); timer = 0; });
-      root.addEventListener("focusout", function () { paused = false; schedule(); });
+      root.addEventListener("pointerenter", freeze);
+      root.addEventListener("pointerleave", thaw);
+      root.addEventListener("focusin", freeze);
+      root.addEventListener("focusout", thaw);
       track.addEventListener("pointerdown", function () { restart(); });
       document.addEventListener("visibilitychange", function () {
-        if (document.hidden) { clearTimeout(timer); timer = 0; } else { schedule(); }
+        if (document.hidden) {
+          clearTimeout(timer);
+          timer = 0;
+          stopProgress();
+        } else if (!paused) {
+          schedule(DELAY - elapsed);
+        }
       });
 
       var raf = 0;
@@ -466,6 +532,7 @@
       });
 
       paint(0);
+      setBar(0, 0);
       schedule();
     })();
   </script>
