@@ -1,14 +1,14 @@
 ---
-title: "SatWiki presents technical achievements at the 2026 International Forum on Student Micro/Nano-Satellite Technology"
-description: "SatWiki and its partners exhibited the SatSDR radio and the launch-vehicle models at the Wenchang forum, and spoke on ground-station networking, weather-satellite reception and distributed orbit determination."
+title: "Space Systems presents technical achievements at the 2026 International Forum on Student Micro/Nano-Satellite Technology"
+description: "SatWiki Space Systems and its partners exhibited the SatSDR radio and the launch-vehicle models at the Wenchang forum, and spoke on ground-station networking, weather-satellite reception and distributed orbit determination."
 date: 2026-11-26
 summary: "SatSDR hardware, launch-vehicle models and ground-segment talks at the Wenchang forum for student satellite teams."
 categories: ["Space Systems"]
 ---
 
-Members of the Fengxin-Xingzhi delegation, with SatWiki as a core participant, took part in the 2026 International Forum on Student Micro/Nano-Satellite Technology in Wenchang. The School of Astronautics of Harbin Institute of Technology and the Hainan Aerospace Technology Innovation Center organised the forum, which brought student satellite teams, researchers and industry practitioners together to compare progress on CubeSat development, low-cost space payloads, ground segment design and student-led missions.
+Members of the Fengxin-Xingzhi delegation, with SatWiki Space Systems (SSS) as a core participant, took part in the 2026 International Forum on Student Micro/Nano-Satellite Technology in Wenchang. The School of Astronautics of Harbin Institute of Technology and the Hainan Aerospace Technology Innovation Center organized the forum, which brought student satellite teams, researchers and industry practitioners together to compare progress on CubeSat development, low-cost space payloads, ground segment design and student-led missions.
 
-SatWiki and its collaborating partners exhibited the SatSDR software-defined radio platform, alongside the scale models of the Long March 2E and the fairing-integrated Long March 5 first prepared for the 2026 International Space Communication Challenge. The team gave technical presentations on amateur satellite communication workflows, weather-satellite signal reception, ground-station networking and distributed orbit determination for student micro-satellite projects.
+SSS and its collaborating partners exhibited the SatSDR software-defined radio platform, alongside the scale models of the Long March 2E and the fairing-integrated Long March 5 first prepared for the 2026 International Space Communication Challenge. The team gave technical presentations on amateur satellite communication workflows, weather-satellite signal reception, ground-station networking and distributed orbit determination for student micro-satellite projects.
 
 The exhibition and the talks centred on ground infrastructure a student team can build and keep running. The delegation passed on what it had learned from cross-site cooperative reception, antenna fabrication and SDR-based demodulation, and laid out the trade-offs between performance, cost and reproducibility that decide what a university or community station can afford. Attendees replied with comments on system architecture, test methods and plans for joint observation.
 
