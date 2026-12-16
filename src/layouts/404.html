@@ -9,19 +9,19 @@
 
       <p class="nf__lead">
         No page sits at this address. A link may have been typed short, or a note may
-        now live under a different name. Everything that is filed is reachable from the
-        two branches and the release log.
+        now live under a different name.
       </p>
 
-      <p class="nf__hint">
+      <p class="nf__hint nf__hint--keys">
         Press <kbd>Ctrl</kbd> <kbd>K</kbd> to search, or start from
       </p>
+      <p class="nf__hint nf__hint--touch">Tap the search icon above, or start from</p>
 
       <nav class="nf__links" aria-label="Where to go instead">
-        <a href="{{ `news/` | relLangURL }}">Release log <span aria-hidden="true">&#8594;</span></a>
-        <a href="{{ `biological-sciences/` | relLangURL }}">Biological Sciences <span aria-hidden="true">&#8594;</span></a>
-        <a href="{{ `space-systems/` | relLangURL }}">Space Systems <span aria-hidden="true">&#8594;</span></a>
+        <a href="{{ `` | relLangURL }}">Home <span aria-hidden="true">&#8594;</span></a>
+        <a href="{{ `news/` | relLangURL }}">News <span aria-hidden="true">&#8594;</span></a>
         <a href="{{ `about/` | relLangURL }}">About <span aria-hidden="true">&#8594;</span></a>
+        <a href="https://sat.huijiwiki.com/" rel="noopener">Community wiki <span aria-hidden="true">&#8594;</span></a>
       </nav>
 
       <p class="nf__foot">
@@ -116,6 +116,10 @@
       margin: 0 0 0.9rem;
       font-size: 0.94rem;
       color: var(--n-mute);
+    }
+
+    .nf__hint--touch {
+      display: none;
     }
 
     .nf__hint kbd {
@@ -213,6 +217,14 @@
 
       .nf__kicker {
         margin-top: 5rem;
+      }
+
+      .nf__hint--keys {
+        display: none;
+      }
+
+      .nf__hint--touch {
+        display: block;
       }
 
       .nf__links {
