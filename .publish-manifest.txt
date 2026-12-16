@@ -8,6 +8,9 @@ biological-sciences/index.xml
 biological-sciences/page/1/index.html
 categories/index.html
 categories/index.xml
+categories/satwiki-research/index.html
+categories/satwiki-research/index.xml
+categories/satwiki-research/page/1/index.html
 categories/space-systems/index.html
 categories/space-systems/index.xml
 categories/space-systems/page/1/index.html
@@ -36,6 +39,7 @@ img/home-mission.jpg
 img/iscc-2026-cover.jpg
 img/logo-satwiki.png
 img/mission-hero.jpg
+img/satwiki-research-cover.jpg
 index.html
 index.json
 index.xml
@@ -53,6 +57,7 @@ news/fengxin-xingzhi-isc-2026/presentation.jpg
 news/fengxin-xingzhi-isc-2026/station-work.jpg
 news/index.html
 news/index.xml
+news/satwiki-research-opens/index.html
 news/student-satellite-forum-2026/index.html
 robots.txt
 series/index.html
