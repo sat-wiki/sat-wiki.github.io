@@ -2,6 +2,7 @@
 title: "Biological Sciences"
 description: "Biological Sciences Collaboration of SatWiki Research: employing AI for Science methods to discover drugs, identify signally pathways, and pursue science integrity."
 branch:
+  index: "01"
   name: "Biological Sciences"
   short: "Bio"
   category: "Biological Sciences"
@@ -9,6 +10,7 @@ branch:
   imageAlt: "Confocal image of a whole mouse retina flatmount. Yellow axons converge on the optic disc while blue nuclei fill the surrounding tissue"
   imageW: 2048
   imageH: 984
+  imageCredit: "Header image: confocal flatmount of a mouse retina, Thomas Deerinck and Keunyoung Kim, NCMIR / NIGMS, CC BY-NC-SA 3.0."
   lead: "Living material, measured on purpose, and written down with the method that produced the number."
   facts:
     - label: "Team"
