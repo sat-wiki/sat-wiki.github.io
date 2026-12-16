@@ -5,18 +5,29 @@
   an action, so this sits between the log and the footer. It carries no links of
   its own — the footer directly below already holds every destination, and
   repeating them here only made the two bands read as one duplicated block.
-  The night-sky photograph is held down by a left-to-right scrim so the type
-  keeps its contrast while the frame still reads as a picture.
+
+  A manuscript photograph sits behind the type and travels against the scroll,
+  so the band's top and bottom edges slide over the picture like the frame of a
+  window rather than carrying it along.
 */ -}}
 <section class="home-invite" aria-label="Contact">
   <style>
     .home-invite {
       position: relative;
       isolation: isolate;
+      overflow: hidden;
       width: 100vw;
       margin-left: calc(50% - 50vw);
-      background: #0a0908 url("/img/home-invite.jpg") right center / auto 100% no-repeat;
+      background: #0a0908;
       color: #e9eef4;
+    }
+    /* Taller than the frame at both ends, so the travel never exposes a gap. */
+    .home-invite__photo {
+      position: absolute;
+      inset: -14% 0;
+      z-index: -2;
+      background: #0a0908 url("/img/home-invite.jpg") 22% 32% / auto 100% no-repeat;
+      will-change: transform;
     }
     .home-invite::before {
       content: "";
@@ -34,9 +45,10 @@
         linear-gradient(0deg, rgba(5, 8, 14, 0.85) 0%, rgba(5, 8, 14, 0) 26%);
     }
     .home-invite__inner {
+      position: relative;
       max-width: 68rem;
       margin: 0 auto;
-      padding: clamp(4.2rem, 9.5vw, 7rem) clamp(1.35rem, 4vw, 2rem) clamp(3.8rem, 8.5vw, 6rem);
+      padding: clamp(4.8rem, 10.5vw, 7.8rem) clamp(1.35rem, 4vw, 2rem) clamp(4.4rem, 9.5vw, 7rem);
     }
     .home-invite__line {
       margin: 0;
@@ -75,15 +87,15 @@
     }
     @media (max-width: 48rem) {
       /* No clear side to spare on a phone, so the whole frame is held down. */
-      .home-invite {
-        background-position: 100% 62%;
+      .home-invite__photo {
+        background-position: 44% 42%;
       }
       .home-invite::before {
         background: linear-gradient(
           180deg,
-          rgba(10, 9, 8, 0.92) 0%,
-          rgba(10, 9, 8, 0.8) 46%,
-          rgba(10, 9, 8, 0.9) 100%
+          rgba(10, 9, 8, 0.88) 0%,
+          rgba(10, 9, 8, 0.74) 46%,
+          rgba(10, 9, 8, 0.88) 100%
         );
       }
     }
@@ -97,6 +109,7 @@
       margin-bottom: 0;
     }
   </style>
+  <div class="home-invite__photo" aria-hidden="true"></div>
   <div class="home-invite__inner">
     <p class="home-invite__line">Bring us a question worth keeping.</p>
     <p class="home-invite__what">
@@ -106,4 +119,59 @@
       Write to us <span aria-hidden="true">&#8594;</span>
     </a>
   </div>
+  <script>
+    (function () {
+      function init() {
+        var band = document.querySelector(".home-invite");
+        if (!band) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var photo = band.querySelector(".home-invite__photo");
+        if (!photo) return;
+
+        var live = false;
+        var io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) { live = entry.isIntersecting; });
+            paint();
+          },
+          { rootMargin: "25% 0px 25% 0px" }
+        );
+        io.observe(band);
+
+        function paint() {
+          if (!live) return;
+          var vh = window.innerHeight;
+          var rect = band.getBoundingClientRect();
+          /* A sixth of the frame is headroom at each end; the travel uses it. */
+          var travel = rect.height * 0.14;
+          /* Measured against the frame's own entry into the viewport, so the
+             window keeps its full travel however long the page runs below. */
+          var progress = (vh - rect.top) / vh;
+          progress = Math.max(0, Math.min(1, progress));
+          photo.style.transform =
+            "translate3d(0," + ((0.5 - progress) * travel).toFixed(2) + "px,0)";
+        }
+
+        var queued = false;
+        function request() {
+          if (queued) return;
+          queued = true;
+          requestAnimationFrame(function () {
+            queued = false;
+            paint();
+          });
+        }
+
+        addEventListener("scroll", request, { passive: true });
+        addEventListener("resize", request);
+        paint();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
 </section>
