@@ -462,12 +462,13 @@
       window.addEventListener("resize", sizeViewport);
       window.addEventListener("orientationchange", sizeViewport);
 
-      /* Geometry is read on layout changes only. Reading scrollLeft and
-         clientWidth inside the animation loop forced a style/layout flush
-         every frame, which is what made the dwell bar stutter. */
+      /* Geometry is read on layout changes only, never inside the frame loop. */
       var slideW = 0;
       var target = 0;
       var settling = 0;
+      var settleTimer = 0;
+      var ignoreScrollUntil = 0;
+
       function measure() {
         slideW = track.clientWidth || 1;
         if (!settling) track.scrollLeft = target * slideW;
@@ -491,120 +492,168 @@
           d.setAttribute("aria-selected", on ? "true" : "false");
           if (!on) {
             var f = fillOf(d);
-            if (f) {
-              f.getAnimations().forEach(function (a) { a.cancel(); });
-              f.style.transform = "";
-            }
+            if (f) f.style.transform = "";
           }
         });
         if (prev) prev.disabled = i === 0;
         if (next) next.disabled = i === dots.length - 1;
       }
+
       function goTo(i, instant) {
         i = Math.min(Math.max(i, 0), dots.length - 1);
         target = i;
-        settling = instant ? 0 : 1;
-        track.scrollTo({ left: i * slideW, behavior: instant ? "auto" : "smooth" });
+        var still = instant || reduceMotion;
+        settling = still ? 0 : 1;
+        if (settleTimer) { clearTimeout(settleTimer); settleTimer = 0; }
+        if (still) {
+          track.scrollLeft = i * slideW;
+          ignoreScrollUntil = performance.now() + 150;
+        } else {
+          track.scrollTo({ left: i * slideW, behavior: "smooth" });
+          settleTimer = setTimeout(function () { settling = 0; settleTimer = 0; }, 900);
+        }
         paint(i);
-        if (settling) setTimeout(function () { settling = 0; }, 900);
+        idx = i;
+        fillEl = fillOf(dots[i]);
+        resetDwell();
+      }
+
+      /* One clock owns the dwell. The bar is drawn from a timestamp rather than
+         left to a CSS animation, so a dropped frame, a hidden tab or a hover can
+         only delay the next tick, never strand the fill halfway: every tick
+         recomputes where the bar belongs, and a bar that reaches the end moves
+         the slide on. */
+      var DELAY = 7000;
+      var reduceMotion = window.matchMedia
+        ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        : false;
+      var idx = 0;
+      var startAt = 0;
+      var accrued = 0;
+      var rafId = 0;
+      var paused = false;
+      var holding = false;
+      var holdTimer = 0;
+      var fillEl = null;
+
+      function setFill(p) {
+        if (!fillEl || reduceMotion) return;
+        fillEl.style.transform = "scaleX(" + (p > 1 ? 1 : p) + ")";
+      }
+      function resetDwell() {
+        accrued = 0;
+        startAt = performance.now();
+        setFill(0);
+      }
+      function schedule() {
+        if (!rafId && dots.length > 1) rafId = requestAnimationFrame(tick);
+      }
+      function tick(now) {
+        rafId = 0;
+        if (paused || holding) return;
+        var spent = accrued + (now - startAt);
+        if (spent >= DELAY) { advance(); return; }
+        setFill(spent / DELAY);
+        schedule();
+      }
+      function advance() {
+        var last = idx >= dots.length - 1;
+        goTo(last ? 0 : idx + 1, last);
+        if (!paused && !holding) schedule();
+      }
+      function pauseDwell() {
+        if (paused) return;
+        paused = true;
+        if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+        accrued = Math.min(DELAY, accrued + (performance.now() - startAt));
+      }
+      function resumeDwell() {
+        if (!paused) return;
+        paused = false;
+        if (accrued >= DELAY) { advance(); return; }
+        startAt = performance.now();
+        schedule();
+      }
+      /* A finger on the track owns the timer until it lifts and the snap-back
+         goes quiet; then the bar starts again from zero on whichever slide
+         settled, rather than finishing a run that belonged to the old one. */
+      function hold() {
+        holding = true;
+        if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+        if (holdTimer) clearTimeout(holdTimer);
+        holdTimer = setTimeout(releaseHold, 220);
+      }
+      function releaseHold() {
+        holdTimer = 0;
+        if (!holding) return;
+        holding = false;
+        var i = current();
+        if (i !== idx) { idx = i; painted = -1; paint(i); }
+        fillEl = fillOf(dots[idx]);
+        resetDwell();
+        if (!paused) schedule();
       }
 
       dots.forEach(function (d) {
         d.addEventListener("click", function () {
           goTo(parseInt(d.getAttribute("data-dot"), 10));
-          restart();
+          if (!paused) schedule();
         });
       });
-      if (prev) prev.addEventListener("click", function () { goTo(current() - 1); restart(); });
-      if (next) next.addEventListener("click", function () { goTo(current() + 1); restart(); });
+      function step(delta) {
+        goTo(current() + delta);
+        if (!paused) schedule();
+      }
+      if (prev) prev.addEventListener("click", function () { step(-1); });
+      if (next) next.addEventListener("click", function () { step(1); });
 
       track.addEventListener("keydown", function (e) {
-        if (e.key === "ArrowLeft") { e.preventDefault(); goTo(current() - 1); restart(); }
-        if (e.key === "ArrowRight") { e.preventDefault(); goTo(current() + 1); restart(); }
+        if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+        if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
       });
 
-      /* Autoplay. The dwell bar is a WAAPI transform animation: it runs on the
-         compositor, so it stays smooth while the main thread works, and pausing
-         is anim.pause() with the resume picking up exactly where it stopped. */
-      var DELAY = 7000;
-      var timer = 0;
-      var anim = null;
-      var paused = false;
-      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-      function clearBar() {
-        if (timer) { clearTimeout(timer); timer = 0; }
-        if (anim) { anim.onfinish = null; anim.cancel(); anim = null; }
-      }
-
-      function runBar(remaining) {
-        clearBar();
-        if (dots.length < 2) return;
-        var f = fillOf(dots[painted < 0 ? current() : painted]);
-        if (!f) return;
-        var dur = typeof remaining === "number" && remaining > 0 ? remaining : DELAY;
-        if (reduceMotion) {
-          timer = setTimeout(advance, dur);
-          return;
-        }
-        anim = f.animate(
-          [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
-          { duration: DELAY, easing: "linear", fill: "both" }
-        );
-        if (dur < DELAY) anim.currentTime = DELAY - dur;
-        anim.onfinish = advance;
-      }
-
-      function advance() {
-        var i = current();
-        clearBar();
-        var last = i >= dots.length - 1;
-        goTo(last ? 0 : i + 1, last);
-        runBar();
-      }
-
-      function restart() {
-        clearBar();
-        runBar();
-      }
-      function freeze() {
-        if (reduceMotion) return;
-        paused = true;
-        if (anim) anim.pause();
-      }
-      function thaw() {
-        if (reduceMotion) return;
-        paused = false;
-        if (anim) anim.play();
-      }
-
-      root.addEventListener("pointerenter", freeze);
-      root.addEventListener("pointerleave", thaw);
-      root.addEventListener("focusin", freeze);
-      root.addEventListener("focusout", thaw);
-      track.addEventListener("pointerdown", function () { restart(); });
+      /* Only a mouse hovers. A tap fires pointerenter without ever a matching
+         pointerleave, which used to leave the bar frozen for good on phones. */
+      root.addEventListener("pointerenter", function (e) {
+        if (e.pointerType === "mouse") pauseDwell();
+      });
+      root.addEventListener("pointerleave", function (e) {
+        if (e.pointerType === "mouse") resumeDwell();
+      });
+      root.addEventListener("pointercancel", function (e) {
+        if (e.pointerType === "mouse") resumeDwell();
+      });
+      /* A cursor parked on the hero while the page scrolls away is not reading
+         the slide, so the frozen timer lets go. */
+      window.addEventListener("scroll", function () {
+        if (paused) resumeDwell();
+      }, { passive: true });
+      /* Keyboard focus pauses; a mouse click that happens to focus does not. */
+      root.addEventListener("focusin", function (e) {
+        var t = e.target;
+        if (t && t.matches && t.matches(":focus-visible")) pauseDwell();
+      });
+      root.addEventListener("focusout", resumeDwell);
       document.addEventListener("visibilitychange", function () {
-        if (reduceMotion) return;
-        if (document.hidden) { if (anim) anim.pause(); }
-        else if (!paused && anim) anim.play();
+        if (document.hidden) pauseDwell();
+        else resumeDwell();
       });
 
-      /* Repaint the dots once per frame at most, and only when the slide
-         actually changed. */
-      var raf = 0;
+      var scrollRaf = 0;
       track.addEventListener("scroll", function () {
-        if (raf) return;
-        raf = requestAnimationFrame(function () {
-          raf = 0;
-          if (settling) return;
+        if (settling || performance.now() < ignoreScrollUntil) return;
+        if (scrollRaf) { hold(); return; }
+        scrollRaf = requestAnimationFrame(function () {
+          scrollRaf = 0;
           var i = current();
-          if (i !== painted) {
-            paint(i);
-            if (!paused) runBar();
-          }
+          if (i !== painted) { painted = -1; paint(i); }
+          hold();
         });
       });
-      track.addEventListener("scrollend", function () { settling = 0; });
+      track.addEventListener("scrollend", function () {
+        if (settleTimer) { clearTimeout(settleTimer); settleTimer = 0; }
+        settling = 0;
+      });
 
       if (window.ResizeObserver) {
         new ResizeObserver(measure).observe(track);
@@ -613,7 +662,10 @@
       window.addEventListener("orientationchange", measure);
 
       paint(0);
-      runBar();
+      idx = 0;
+      fillEl = fillOf(dots[0]);
+      resetDwell();
+      schedule();
     })();
   </script>
 {{ end }}
