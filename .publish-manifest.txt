@@ -5,7 +5,6 @@ android-chrome-512x512.png
 apple-touch-icon.png
 biological-sciences/index.html
 biological-sciences/index.xml
-biological-sciences/page/1/index.html
 categories/index.html
 categories/index.xml
 categories/satwiki-research/index.html
@@ -67,7 +66,6 @@ site.webmanifest
 sitemap.xml
 space-systems/index.html
 space-systems/index.xml
-space-systems/page/1/index.html
 sw.js
 tags/index.html
 tags/index.xml
