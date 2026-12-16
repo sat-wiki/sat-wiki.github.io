@@ -80,10 +80,17 @@
       text-decoration: none;
       transition: color 0.18s ease, border-color 0.18s ease;
     }
+    .home-invite__act span {
+      transition: transform 0.18s ease;
+    }
     .home-invite__act:hover,
     .home-invite__act:focus-visible {
       color: #5fb0ea;
       border-bottom-color: #5fb0ea;
+    }
+    .home-invite__act:hover span,
+    .home-invite__act:focus-visible span {
+      transform: translateX(0.25rem);
     }
     @media (max-width: 48rem) {
       /* No clear side to spare on a phone, so the whole frame is held down. */
