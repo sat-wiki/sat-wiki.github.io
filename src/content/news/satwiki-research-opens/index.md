@@ -1,7 +1,7 @@
 ---
 title: "Introducing SatWiki Research: SatWiki's own researching platform"
 description: "SatWiki's Chinese-language aerospace encyclopedia has run on unpaid editors since 28 June 2020. The research body now sitting beside it carries the same arrangement into instruments, test campaigns and the notes that let another team repeat them."
-date: 2026-12-16
+date: 2026-01-22
 summary: "Five years of volunteer editing built the encyclopedia. SatWiki Research puts the same arrangement behind instruments, test campaigns and the record that lets someone else rebuild them."
 categories: ["SatWiki Research"]
 carouselImage: "/img/satwiki-research-cover.jpg"
