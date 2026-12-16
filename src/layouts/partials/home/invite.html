@@ -1,0 +1,110 @@
+{{- /*
+  Closing band of the homepage: one invitation and one way to answer it.
+
+  The page otherwise ends on a list of releases; a research body should end on
+  an action, so this sits between the log and the footer and shares the footer's
+  night colour. It carries no artwork and no second navigation — the two banners
+  above already own the photography, and the footer owns the link columns.
+
+  Separators in the closing line are pipes with a space either side, never the
+  interpunct.
+*/ -}}
+<section class="home-invite" aria-label="Contact">
+  <style>
+    .home-invite {
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      background: #05080e;
+      color: #e9eef4;
+    }
+    .home-invite__inner {
+      max-width: 68rem;
+      margin: 0 auto;
+      padding: clamp(3.2rem, 7vw, 4.8rem) clamp(1.35rem, 4vw, 2rem) clamp(2.4rem, 5vw, 3.4rem);
+    }
+    .home-invite__line {
+      margin: 0;
+      max-width: 20ch;
+      font-size: clamp(1.85rem, 3.4vw, 2.9rem);
+      line-height: 1.1;
+      font-weight: 800;
+      letter-spacing: -0.022em;
+      text-wrap: balance;
+      color: #fff;
+    }
+    .home-invite__what {
+      margin: 1.05rem 0 0;
+      max-width: 34rem;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.62);
+    }
+    .home-invite__act {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.45rem;
+      margin-top: 1.75rem;
+      padding-bottom: 0.22rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #fff;
+      text-decoration: none;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+    .home-invite__act:hover,
+    .home-invite__act:focus-visible {
+      color: #5fb0ea;
+      border-bottom-color: #5fb0ea;
+    }
+    .home-invite__facts {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.55rem;
+      margin: clamp(2rem, 4vw, 2.8rem) 0 0;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.46);
+    }
+    .home-invite__facts a {
+      color: rgba(255, 255, 255, 0.72);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+    .home-invite__facts a:hover,
+    .home-invite__facts a:focus-visible {
+      color: #fff;
+      border-bottom-color: rgba(255, 255, 255, 0.5);
+    }
+    .home-invite__pipe {
+      color: rgba(255, 255, 255, 0.26);
+    }
+    /* The band and the footer are the same colour; keep them touching so the
+       page closes as one dark mass instead of two stacked blocks. */
+    body:has(.home-invite) .sitefoot {
+      margin-top: 0;
+    }
+    /* The band starts where the pale log band ends; a white sliver between the
+       two would read as a stray margin. */
+    body:has(.home-invite) .home-latest {
+      margin-bottom: 0;
+    }
+  </style>
+  <div class="home-invite__inner">
+    <p class="home-invite__line">Bring us a question worth keeping.</p>
+    <p class="home-invite__what">
+      A note, a dataset, or a paper you think we should read.
+    </p>
+    <a class="home-invite__act" href="mailto:satellitency@outlook.com">
+      Write to us <span aria-hidden="true">&#8594;</span>
+    </a>
+    <p class="home-invite__facts">
+      <a href="{{ `/biological-sciences/` | relLangURL }}">Branches</a>
+      <span class="home-invite__pipe" aria-hidden="true">|</span>
+      <a href="{{ `/news/` | relLangURL }}">Release log</a>
+      <span class="home-invite__pipe" aria-hidden="true">|</span>
+      <a href="https://github.com/sat-wiki/sat-wiki.github.io">GitHub</a>
+    </p>
+  </div>
+</section>
