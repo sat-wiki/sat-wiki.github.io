@@ -131,9 +131,16 @@
       display: flex;
       align-items: stretch;
       overflow: hidden;
+      /* Goldstone dish at dusk, NASA/JPL-Caltech, public domain. The photo sits
+         under three scrims so the headline block keeps a near-black base while
+         the instrument stays readable as a silhouette on the right. */
       background:
-        radial-gradient(120% 90% at 10% -10%, rgba(46, 96, 152, 0.34) 0%, rgba(7, 10, 16, 0) 58%),
-        linear-gradient(180deg, #0a0e15 0%, #06080c 62%, #05070a 100%);
+        linear-gradient(90deg, rgba(4, 7, 12, 0.95) 0%, rgba(4, 7, 12, 0.88) 32%, rgba(4, 7, 12, 0.62) 62%, rgba(4, 7, 12, 0.66) 100%),
+        linear-gradient(180deg, rgba(4, 7, 12, 0.72) 0%, rgba(4, 7, 12, 0.26) 42%, rgba(4, 7, 12, 0.8) 100%),
+        radial-gradient(52% 46% at 80% 38%, rgba(4, 7, 12, 0.58) 0%, rgba(4, 7, 12, 0) 72%),
+        radial-gradient(120% 90% at 8% -12%, rgba(46, 96, 152, 0.3) 0%, rgba(7, 10, 16, 0) 58%),
+        url("{{ "/img/about-field.jpg" | relURL }}") center 58% / cover no-repeat,
+        #05070a;
       color: #fff;
     }
 
@@ -193,7 +200,8 @@
       padding: 0.72rem 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       font-size: 0.92rem;
-      color: rgba(255, 255, 255, 0.55);
+      color: rgba(255, 255, 255, 0.7);
+      text-shadow: 0 1px 14px rgba(0, 0, 0, 0.6);
       text-decoration: none;
       transition: color 0.18s ease;
     }
@@ -540,6 +548,10 @@
 
     @media (max-width: 720px) {
       .about__stage {
+        background-position: center 42%;
+      }
+
+      .about__stage {
         min-height: clamp(440px, 70vh, 620px);
       }
       .about__meta {
@@ -565,51 +577,11 @@
       }
     }
 
-    /* The stage rises on load; the doors arrive as they are reached. */
-    @media (prefers-reduced-motion: no-preference) {
-      .about__stagein > * {
-        animation: aboutRise 0.85s cubic-bezier(0.22, 0.61, 0.36, 1) both;
-      }
-      .about__stagein > *:nth-child(2) {
-        animation-delay: 0.08s;
-      }
-      .about__stagein > *:nth-child(3) {
-        animation-delay: 0.16s;
-      }
-      @keyframes aboutRise {
-        from {
-          opacity: 0;
-          transform: translate3d(0, 18px, 0);
-        }
-        to {
-          opacity: 1;
-          transform: none;
-        }
-      }
-
-      .about.reveal .about__door {
-        opacity: 0;
-        transition: opacity 0.8s ease;
-      }
-      .about.reveal .about__door .about__doorname,
-      .about.reveal .about__door .about__doornote {
-        opacity: 0;
-        transform: translate3d(0, 10px, 0);
-        transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
-      }
-      .about.reveal .about__door.is-in,
-      .about.reveal .about__door.is-in .about__doorname,
-      .about.reveal .about__door.is-in .about__doornote {
-        opacity: 1;
-        transform: none;
-      }
-    }
   </style>
 
   <script>
     (function () {
       var bar = document.querySelector(".about__progress span");
-      var page = document.querySelector(".about");
 
       function paint() {
         if (!bar) return;
@@ -621,23 +593,6 @@
       addEventListener("scroll", paint, { passive: true });
       addEventListener("resize", paint, { passive: true });
       paint();
-
-      if (!page || !("IntersectionObserver" in window)) return;
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      page.classList.add("reveal");
-      var io = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add("is-in");
-            io.unobserve(entry.target);
-          });
-        },
-        { rootMargin: "0px 0px -10% 0px", threshold: 0.08 }
-      );
-      page.querySelectorAll(".about__door").forEach(function (el) {
-        io.observe(el);
-      });
     })();
   </script>
 </article>
