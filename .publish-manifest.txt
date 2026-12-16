@@ -35,6 +35,7 @@ fonts/TitilliumWeb-LICENSE.txt
 fonts/leaderboard.ttf
 img/forum-2026-cover.jpg
 img/home-bio.jpg
+img/home-invite.jpg
 img/home-mission.jpg
 img/iscc-2026-cover.jpg
 img/logo-satwiki.png
