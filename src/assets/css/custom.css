@@ -110,6 +110,47 @@ article > footer.max-w-prose {
   max-width: min(100%, 48rem);
 }
 
+/* Previous/next: two halves that meet in the middle, so a long title cannot
+   push its neighbour aside and the trailing arrow stays on the last line.
+   Below 40rem the pair stacks; a right-aligned block under a left-aligned one
+   reads as a mistake, so both go flush left and the dates drop their inset. */
+article > footer .flex.justify-between {
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+article > footer .flex.justify-between > span {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+article > footer .flex.justify-between > span > a {
+  max-width: 100%;
+}
+
+article > footer .flex.justify-between a > .leading-6 {
+  text-wrap: balance;
+}
+
+@media (max-width: 40rem) {
+  article > footer .flex.justify-between {
+    flex-direction: column;
+  }
+
+  article > footer .flex.justify-between > span {
+    flex: 0 0 auto;
+    align-items: flex-start;
+  }
+
+  article > footer .flex.justify-between a {
+    text-align: left;
+  }
+
+  article > footer .justify-between > span > span:last-child {
+    margin-inline: 0;
+  }
+}
+
 /* ---------------------------------------------------------------------------
    Body copy size
    One step up from the theme default so the wider column does not read as a
