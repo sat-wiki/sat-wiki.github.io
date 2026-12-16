@@ -15,7 +15,7 @@
       isolation: isolate;
       width: 100vw;
       margin-left: calc(50% - 50vw);
-      background: #05080e url("/img/mission-hero.jpg") center 45% / cover no-repeat;
+      background: #0a0908 url("/img/home-invite.jpg") right center / auto 100% no-repeat;
       color: #e9eef4;
     }
     .home-invite::before {
@@ -23,14 +23,15 @@
       position: absolute;
       inset: 0;
       z-index: -1;
-      background: linear-gradient(
-        90deg,
-        rgba(5, 8, 14, 0.96) 0%,
-        rgba(5, 8, 14, 0.93) 35%,
-        rgba(5, 8, 14, 0.86) 55%,
-        rgba(5, 8, 14, 0.6) 78%,
-        rgba(5, 8, 14, 0.42) 100%
-      );
+      background:
+        linear-gradient(
+          90deg,
+          rgba(10, 9, 8, 0.97) 0%,
+          rgba(10, 9, 8, 0.92) 34%,
+          rgba(10, 9, 8, 0.55) 62%,
+          rgba(10, 9, 8, 0.12) 100%
+        ),
+        linear-gradient(0deg, rgba(5, 8, 14, 0.85) 0%, rgba(5, 8, 14, 0) 26%);
     }
     .home-invite__inner {
       max-width: 68rem;
@@ -75,14 +76,14 @@
     @media (max-width: 48rem) {
       /* No clear side to spare on a phone, so the whole frame is held down. */
       .home-invite {
-        background-position: 58% 55%;
+        background-position: 100% 62%;
       }
       .home-invite::before {
         background: linear-gradient(
           180deg,
-          rgba(5, 8, 14, 0.9) 0%,
-          rgba(5, 8, 14, 0.7) 58%,
-          rgba(5, 8, 14, 0.88) 100%
+          rgba(10, 9, 8, 0.92) 0%,
+          rgba(10, 9, 8, 0.8) 46%,
+          rgba(10, 9, 8, 0.9) 100%
         );
       }
     }
