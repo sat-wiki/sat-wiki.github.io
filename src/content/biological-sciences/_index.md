@@ -1,24 +1,22 @@
 ---
 title: "Biological Sciences"
-description: "The Biological Sciences branch of SatWiki Research: preparations and counts, measurement on real material, published datasets re-analysed around a stated question, and methods tested by running them."
+description: "Biological Sciences Collaboration of SatWiki Research: employing AI for Science methods to discover drugs, identify signally pathways, and pursue science integrity."
 branch:
-  index: "01"
   name: "Biological Sciences"
   short: "Bio"
   category: "Biological Sciences"
   image: "/img/branch-bio.jpg"
-  imageAlt: "Confocal image of a whole mouse retina flatmount: yellow axons converge on the optic disc while blue nuclei fill the surrounding tissue"
+  imageAlt: "Confocal image of a whole mouse retina flatmount. Yellow axons converge on the optic disc while blue nuclei fill the surrounding tissue"
   imageW: 2048
   imageH: 984
-  imageCredit: "Header image: confocal flatmount of a mouse retina, Thomas Deerinck and Keunyoung Kim, NCMIR / NIGMS, CC BY-NC-SA 3.0."
   lead: "Living material, measured on purpose, and written down with the method that produced the number."
   facts:
     - label: "Team"
       value: "Volunteer members of SatWiki Research"
     - label: "Filed here"
-      value: "Bench runs, datasets, analysis code"
-    - label: "Rhythm"
-      value: "A note lands when a result settles"
+      value: "Research news"
+    - label: "Goal"
+      value: "To pursue science equity and integrity"
   focus:
     - title: "Preparations and counts"
       text: "Stains, sections and the counts taken off them, written so that the count can be repeated on fresh material."
