@@ -2,74 +2,93 @@
   Closing band of the homepage: one invitation and one way to answer it.
 
   The page otherwise ends on a list of releases; a research body should end on
-  an action, so this sits between the log and the footer. It carries no artwork
-  and no links of its own — the footer directly below already holds every
-  destination, and repeating them here only made the two bands read as one
-  duplicated block. The colour is the deep navy of the opening banner rather
-  than the footer's near-black, so this plane closes the page and the footer
-  stays visibly a footer beneath it.
+  an action, so this sits between the log and the footer. It carries no links of
+  its own — the footer directly below already holds every destination, and
+  repeating them here only made the two bands read as one duplicated block.
+  The night-sky photograph is held down by a left-to-right scrim so the type
+  keeps its contrast while the frame still reads as a picture.
 */ -}}
 <section class="home-invite" aria-label="Contact">
   <style>
     .home-invite {
+      position: relative;
+      isolation: isolate;
       width: 100vw;
       margin-left: calc(50% - 50vw);
-      background:
-        radial-gradient(120% 150% at 6% 0%, #143049 0%, #0b1b2b 52%, #081621 100%);
+      background: #05080e url("/img/mission-hero.jpg") center 45% / cover no-repeat;
       color: #e9eef4;
+    }
+    .home-invite::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        90deg,
+        rgba(5, 8, 14, 0.96) 0%,
+        rgba(5, 8, 14, 0.93) 35%,
+        rgba(5, 8, 14, 0.86) 55%,
+        rgba(5, 8, 14, 0.6) 78%,
+        rgba(5, 8, 14, 0.42) 100%
+      );
     }
     .home-invite__inner {
       max-width: 68rem;
       margin: 0 auto;
-      padding: clamp(3.2rem, 7vw, 4.8rem) clamp(1.35rem, 4vw, 2rem) clamp(2.6rem, 5.4vw, 3.6rem);
+      padding: clamp(4.2rem, 9.5vw, 7rem) clamp(1.35rem, 4vw, 2rem) clamp(3.8rem, 8.5vw, 6rem);
     }
     .home-invite__line {
       margin: 0;
-      max-width: 26ch;
-      font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
-      line-height: 1.45;
-      color: rgba(255, 255, 255, 0.7);
+      max-width: 20ch;
+      font-size: clamp(1.85rem, 3.4vw, 2.9rem);
+      line-height: 1.1;
+      font-weight: 800;
+      letter-spacing: -0.022em;
+      text-wrap: balance;
+      color: #fff;
     }
     .home-invite__what {
-      margin: 1.15rem 0 0;
-      max-width: 34rem;
-      font-size: 0.98rem;
+      margin: 1.05rem 0 0;
+      max-width: 32rem;
+      font-size: 1.0625rem;
       line-height: 1.6;
-      color: rgba(255, 255, 255, 0.6);
-    }
-    .home-invite__what span {
-      display: block;
+      color: rgba(255, 255, 255, 0.72);
     }
     .home-invite__act {
       display: inline-flex;
       align-items: baseline;
-      gap: 0.5rem;
-      margin-top: 0.95rem;
-      font-size: clamp(2.1rem, 5vw, 3.6rem);
-      line-height: 1.05;
-      font-weight: 800;
-      letter-spacing: -0.025em;
+      gap: 0.45rem;
+      margin-top: 1.9rem;
+      padding-bottom: 0.22rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+      font-size: 1.05rem;
+      font-weight: 600;
       color: #fff;
       text-decoration: none;
-      transition: color 0.18s ease;
-    }
-    .home-invite__act span {
-      display: inline-block;
-      transition: transform 0.22s ease;
+      transition: color 0.18s ease, border-color 0.18s ease;
     }
     .home-invite__act:hover,
     .home-invite__act:focus-visible {
       color: #5fb0ea;
+      border-bottom-color: #5fb0ea;
     }
-    .home-invite__act:hover span,
-    .home-invite__act:focus-visible span {
-      transform: translateX(0.35rem);
+    @media (max-width: 48rem) {
+      /* No clear side to spare on a phone, so the whole frame is held down. */
+      .home-invite {
+        background-position: 58% 55%;
+      }
+      .home-invite::before {
+        background: linear-gradient(
+          180deg,
+          rgba(5, 8, 14, 0.9) 0%,
+          rgba(5, 8, 14, 0.7) 58%,
+          rgba(5, 8, 14, 0.88) 100%
+        );
+      }
     }
-    /* The band and the footer touch, so the page closes on one dark block, but
-       a hairline keeps the footer legible as a separate plane. */
+    /* The band and the footer touch: one closes the page, the other lists it. */
     body:has(.home-invite) .sitefoot {
       margin-top: 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
     }
     /* The band starts where the pale log band ends; a white sliver between the
        two would read as a stray margin. */
@@ -79,12 +98,11 @@
   </style>
   <div class="home-invite__inner">
     <p class="home-invite__line">Bring us a question worth keeping.</p>
+    <p class="home-invite__what">
+      A note, a dataset, or a paper you think we should read.
+    </p>
     <a class="home-invite__act" href="mailto:satellitency@outlook.com">
       Write to us <span aria-hidden="true">&#8594;</span>
     </a>
-    <p class="home-invite__what">
-      <span>A note, a dataset, or a paper you think we should read.</span>
-      <span>Student-run, so a person answers.</span>
-    </p>
   </div>
 </section>
