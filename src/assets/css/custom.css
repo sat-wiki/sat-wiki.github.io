@@ -721,3 +721,17 @@ html.dark .bfm-header-fill {
   background: rgba(13, 18, 24, 0.84);
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.1);
 }
+
+/* Heading permalinks. Blowfish reveals the "#" whenever the heading is hovered,
+   and dragging a selection across a heading counts as a hover, so a stray hash
+   used to appear in the middle of selected text. The anchor stays in the DOM
+   and still takes keyboard focus, which is where it is genuinely useful; the
+   mouse gets the address bar for a deep link instead. */
+span.absolute:has(> a[aria-label="Anchor"]) {
+  opacity: 0;
+  pointer-events: none;
+}
+span.absolute:has(> a[aria-label="Anchor"]):focus-within {
+  opacity: 1;
+  pointer-events: auto;
+}
