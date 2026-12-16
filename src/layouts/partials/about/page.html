@@ -1,0 +1,425 @@
+{{- /*
+  About page: the same paper the branch pages are printed on, set as a
+  spec sheet rather than prose. The headline, the facts rail and the one
+  statement carry the page; below them the copy runs in labelled rows, a
+  label on the left and the paragraph it governs on the right, each row held
+  by a hairline. The two teams get a directory strip of their own, and the
+  page closes on the same single line the branch pages end with.
+
+  Copy lives in the markdown body, one `##` heading per row, so the page can
+  be rewritten without touching this file.
+*/ -}}
+{{- $a := .Params.about -}}
+<article class="about">
+  <header class="about__head">
+    <h1 class="about__title">{{ .Title }}</h1>
+    {{- with $a.lead }}
+    <p class="about__lead">{{ . }}</p>
+    {{- end }}
+  </header>
+
+  <dl class="about__facts">
+    {{- range $a.facts }}
+    <div class="about__fact">
+      <dt>{{ .label }}</dt>
+      <dd>{{ .value }}</dd>
+    </div>
+    {{- end }}
+  </dl>
+
+  {{- with $a.statement }}
+  <p class="about__statement"><span>{{ . }}</span></p>
+  {{- end }}
+
+  {{- with $a.teams }}
+  <section class="about__teams" aria-label="The two teams">
+    {{- range . }}
+    <a class="about__team" href="{{ .url | relLangURL }}">
+      <span class="about__teamname">{{ .name }} <span class="about__arrow" aria-hidden="true">&#8594;</span></span>
+      <span class="about__teamnote">{{ .note }}</span>
+    </a>
+    {{- end }}
+  </section>
+  {{- end }}
+
+  {{- /* One row per `##` heading in the body: the heading becomes the label in
+         the left column, everything up to the next heading becomes the text. */}}
+  {{- $body := .Content }}
+  {{- $chunks := split (replace $body "<h2" "@@@<h2") "@@@" }}
+  <div class="about__rows">
+    {{- range $chunks }}
+      {{- if strings.Contains . "<h2" }}
+        {{- $head := index (split . "</h2>") 0 }}
+        {{- $rest := index (split . "</h2>") 1 }}
+        {{- /* The theme drops an anchor div inside every heading, so the label
+               ends where that div starts, not where the tag does. */}}
+        {{- $label := index (split (index (split $head "<div") 0) ">") 1 | default "" }}
+        <section class="about__row">
+          <h2 class="about__label">{{ $label | safeHTML }}</h2>
+          <div class="about__body">{{ $rest | safeHTML }}</div>
+        </section>
+      {{- else }}
+        {{- if trim . " \n" }}
+        <div class="about__lede">{{ . | safeHTML }}</div>
+        {{- end }}
+      {{- end }}
+    {{- end }}
+  </div>
+
+  <p class="about__call">
+    Working on something that belongs here?
+    <a href="mailto:satellitency@outlook.com">Write to us <span aria-hidden="true">&#8594;</span></a>
+  </p>
+
+  <style>
+    .about {
+      --a-ink: #101418;
+      --a-mute: #5a6472;
+      --a-faint: #8a93a0;
+      --a-rule: rgba(16, 20, 24, 0.14);
+      --a-rule-hard: rgba(16, 20, 24, 0.55);
+      --a-strong: #101418;
+      --a-accent: #0070bc;
+      width: 100%;
+      max-width: min(100%, 68rem);
+      margin: 0 auto;
+      padding: clamp(2.2rem, 6vh, 3.6rem) 0 clamp(2.6rem, 6vh, 4.4rem);
+      color: var(--a-ink);
+    }
+
+    html.dark .about {
+      --a-ink: #eef2f6;
+      --a-mute: #9aa4b2;
+      --a-faint: #7d8794;
+      --a-rule: rgba(255, 255, 255, 0.16);
+      --a-rule-hard: rgba(255, 255, 255, 0.5);
+      --a-strong: rgba(255, 255, 255, 0.8);
+      --a-accent: #4aa8e8;
+    }
+
+    .about__title {
+      margin: 0;
+      font-size: clamp(2.6rem, 6vw, 4.2rem);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.036em;
+      color: var(--a-ink);
+    }
+
+    .about__lead {
+      max-width: 40rem;
+      margin: clamp(1.1rem, 2.4vh, 1.5rem) 0 0;
+      font-size: clamp(1.12rem, 1.7vw, 1.38rem);
+      line-height: 1.5;
+      letter-spacing: -0.008em;
+      color: var(--a-mute);
+      text-wrap: pretty;
+    }
+
+    /* The facts rail: four labelled values under one heavy rule, the same
+       device the branch pages open with. */
+    .about__facts {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(1.2rem, 3vw, 2.6rem);
+      margin: clamp(2.4rem, 6vh, 3.4rem) 0 0;
+      padding-top: 1.05rem;
+      border-top: 1px solid var(--a-rule-hard);
+    }
+
+    .about__fact dt {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--a-faint);
+    }
+
+    .about__fact dd {
+      margin: 0.42rem 0 0;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--a-ink);
+      text-wrap: pretty;
+    }
+
+    /* One sentence set large: the page's thesis, and the only place on the
+       site where type this size runs on paper instead of on a photograph. */
+    .about__statement {
+      margin: clamp(3rem, 8vh, 4.8rem) 0 0;
+      padding-top: clamp(1.4rem, 3vh, 1.9rem);
+      border-top: 2px solid var(--a-strong);
+      font-size: clamp(1.5rem, 2.7vw, 2.15rem);
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: -0.024em;
+      color: var(--a-ink);
+    }
+
+    /* The rule runs the width of the page; the sentence stops before it does. */
+    .about__statement span {
+      display: block;
+      max-width: 46rem;
+      text-wrap: balance;
+    }
+
+    /* The two teams, as a directory: name and arrow, one line of what each
+       covers, a hairline between them. */
+    .about__teams {
+      display: grid;
+      margin: clamp(2.6rem, 6vh, 3.8rem) 0 0;
+      border-top: 1px solid var(--a-rule);
+    }
+
+    .about__team {
+      display: grid;
+      grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+      gap: 0.5rem clamp(1.2rem, 3vw, 2.4rem);
+      align-items: baseline;
+      padding: 1.35rem 0;
+      border-bottom: 1px solid var(--a-rule);
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.18s ease;
+    }
+
+    .about__team:hover {
+      border-bottom-color: var(--a-accent);
+    }
+
+    .about__teamname {
+      font-size: clamp(1.2rem, 1.9vw, 1.5rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--a-ink);
+      transition: color 0.18s ease;
+    }
+
+    .about__arrow {
+      display: inline-block;
+      transition: transform 0.18s ease;
+    }
+
+    .about__team:hover .about__teamname,
+    .about__team:focus-visible .about__teamname {
+      color: var(--a-accent);
+    }
+
+    .about__team:hover .about__arrow {
+      transform: translateX(0.3rem);
+    }
+
+    .about__teamnote {
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--a-mute);
+      text-wrap: pretty;
+    }
+
+    /* The rows: label left, copy right, hairline above each. */
+    .about__rows {
+      margin-top: clamp(2.2rem, 5vh, 3rem);
+    }
+
+    /* The teams block closes on its own rule, so the first row opens without
+       a second one right under it. */
+    .about__row:first-child {
+      border-top: 0;
+    }
+
+    .about__row {
+      display: grid;
+      grid-template-columns: 13rem minmax(0, 1fr);
+      gap: clamp(0.6rem, 2vw, 3rem);
+      padding: clamp(1.6rem, 3.4vh, 2.2rem) 0;
+      border-top: 1px solid var(--a-rule);
+    }
+
+    .about__label {
+      position: sticky;
+      top: 5.5rem;
+      align-self: start;
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.012em;
+      color: var(--a-ink);
+    }
+
+    /* The rule runs the width of the page; the sentence stops before it does. */
+    .about__statement span {
+      display: block;
+      max-width: 46rem;
+      text-wrap: balance;
+    }
+
+    .about__body {
+      max-width: 40rem;
+      font-size: 1.02rem;
+      line-height: 1.68;
+      color: var(--a-mute);
+      text-wrap: pretty;
+    }
+
+    .about__body p {
+      margin: 0 0 1.05em;
+    }
+
+    .about__body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .about__body a {
+      color: var(--a-ink);
+      text-decoration: underline;
+      text-decoration-color: var(--a-rule-hard);
+      text-underline-offset: 0.18em;
+      transition: color 0.16s ease, text-decoration-color 0.16s ease;
+    }
+
+    .about__body a:hover {
+      color: var(--a-accent);
+      text-decoration-color: var(--a-accent);
+    }
+
+    .about__body strong {
+      font-weight: 600;
+      color: var(--a-ink);
+    }
+
+    .about__body ul {
+      margin: 0 0 1.05em;
+      padding: 0;
+      list-style: none;
+    }
+
+    .about__body li {
+      padding: 0.55rem 0 0.55rem 0;
+      border-top: 1px solid var(--a-rule);
+    }
+
+    .about__body li:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .about__lede {
+      font-size: 1.02rem;
+      line-height: 1.68;
+      color: var(--a-mute);
+    }
+
+    .about__call {
+      margin: clamp(2.6rem, 6vh, 4rem) 0 0;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--a-rule);
+      font-size: 0.96rem;
+      color: var(--a-mute);
+    }
+
+    .about__call a {
+      font-weight: 600;
+      white-space: nowrap;
+      color: var(--a-ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--a-rule-hard);
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .about__call a span {
+      display: inline-block;
+      transition: transform 0.18s ease;
+    }
+
+    .about__call a:hover,
+    .about__call a:focus-visible {
+      color: var(--a-accent);
+      border-bottom-color: var(--a-accent);
+    }
+
+    .about__call a:hover span {
+      transform: translateX(0.25rem);
+    }
+
+    @media (max-width: 900px) {
+      .about__facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 1.4rem;
+      }
+      .about__row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.7rem;
+      }
+      .about__label {
+        position: static;
+      }
+      .about__team {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.35rem;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .about__facts {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+        padding-top: 0;
+      }
+      .about__fact {
+        display: grid;
+        grid-template-columns: 7rem minmax(0, 1fr);
+        gap: 0.9rem;
+        align-items: baseline;
+        padding: 0.8rem 0;
+        border-bottom: 1px solid var(--a-rule);
+      }
+      .about__fact dd {
+        margin-top: 0;
+      }
+      /* The heavy rule of the statement closes the rail; one line is enough. */
+      .about__fact:last-child {
+        border-bottom: 0;
+      }
+    }
+
+    /* Rows arrive as they are reached, if motion is welcome. */
+    @media (prefers-reduced-motion: no-preference) {
+      .about.reveal .about__row,
+      .about.reveal .about__teams,
+      .about.reveal .about__statement {
+        opacity: 0;
+        transform: translate3d(0, 12px, 0);
+        transition:
+          opacity 0.65s ease,
+          transform 0.65s cubic-bezier(0.22, 0.61, 0.36, 1);
+      }
+      .about.reveal .is-in {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+
+  <script>
+    (function () {
+      var page = document.querySelector(".about");
+      if (!page || !("IntersectionObserver" in window)) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      page.classList.add("reveal");
+      var io = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-in");
+            io.unobserve(entry.target);
+          });
+        },
+        { rootMargin: "0px 0px -8% 0px", threshold: 0.03 }
+      );
+      page.querySelectorAll(".about__row, .about__teams, .about__statement").forEach(function (el) {
+        io.observe(el);
+      });
+    })();
+  </script>
+</article>

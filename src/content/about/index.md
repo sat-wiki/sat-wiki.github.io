@@ -1,20 +1,46 @@
 ---
 title: "About"
-description: "What SatWiki Research is, who works in it, and what this site publishes."
+description: "What SatWiki Research is, how its two teams work, what a note carries, and where the record lives."
 showDate: false
+about:
+  lead: "SatWiki Research is the research body under SatWiki: a small group of members who publish the work they chose to do, with the method that produced it."
+  facts:
+    - label: "Teams"
+      value: "Two, both active"
+    - label: "Membership"
+      value: "Volunteer, by invitation"
+    - label: "Review"
+      value: "Second reader on every note"
+    - label: "Record"
+      value: "Public, dated, corrected in place"
+  statement: "The record says what is finished, what is still open, and who checked it."
+  teams:
+    - name: "Biological Sciences"
+      url: "/biological-sciences/"
+      note: "Preparations, counts, datasets and methods run in the open."
+    - name: "Space Systems"
+      url: "/space-systems/"
+      note: "Small satellites from structure and power to orbit and downlink."
 ---
 
-SatWiki Research is a research body under SatWiki, and sat-wiki.github.io is its official website. SatWiki is the community platform where a group of researchers carry out work of their own choosing; SatWiki Research is where that work is organised into teams, reviewed, and put on the record.
+## Who this is
 
-Two teams are active at present:
+Members join as volunteers and keep their day jobs. Each picks a question in the biological sciences or in space systems, carries it as far as their own time allows, and files the result here. Work is organised into teams, read by someone other than its author, and published once it holds up.
 
-- [**Biological Sciences Collaboration**](/biological-sciences/) covers the biological sciences, working on questions that can be settled by experiment or by a dataset, alone or with collaborators outside SatWiki.
-- [**Space Systems**](/space-systems/) covers space systems: small satellites and their subsystems, orbital mechanics, tracking, and the data formats that link a spacecraft to the ground.
+The group stays small on purpose. Two or three people per team can read each other's work closely, which is the arrangement the record depends on.
 
-Branches of the site open onto each team. The notes filed there are long-form, with tables and formulas where the argument needs them, and they are written so that a reader can repeat the work rather than take it on trust.
+## What a note carries
 
-**News** (`/news/`) sits in front of every branch: it records what a team releases and when — a mission milestone, a dataset, a paper, a correction.
+A note opens with the question it started from and the procedure that answered it: the instrument, its settings, the batch, the day. The result follows at the precision the run supports, with tables and images next to the sentence that reads them.
 
-Work here is voluntary. Members choose their own problems, keep their day jobs, and publish as the work produces something worth recording. That arrangement sets the standard for the site: the record says plainly what is finished and what is still open, and an incomplete result is published with the same care as a clean one.
+Work that stopped early is published with the stopping point marked. Work that turns out wrong keeps its wrong sentence and gains a dated correction at the foot, so the change and its date stay visible together.
 
-The encyclopedic coverage of satellites stays on the community wiki at [sat.huijiwiki.com](https://sat.huijiwiki.com/); that is the reference, and this site is the notebook beside it. Source and issue tracker are on [GitHub](https://github.com/sat-wiki/sat-wiki.github.io), built with Hugo and Blowfish. Corrections are welcome as issues, and they stay visible in the record rather than being folded in silently.
+## How a note is read
+
+A second member reads every note before it goes up and is named on it. The reading covers the method and the arithmetic, and it is done for one person in particular: whoever will repeat the run. If that repeat needs a question, the note is not finished.
+
+## The site itself
+
+Satellite facts, from launch dates to transponders, belong on the community wiki at [sat.huijiwiki.com](https://sat.huijiwiki.com/). This site keeps the working around them: the test that failed, the budget that would not close, the release log.
+
+The site is built with Hugo and the Blowfish theme. Source, issues and history are on [GitHub](https://github.com/sat-wiki/sat-wiki.github.io), and a correction that arrives as an issue is fixed in the open.
