@@ -62,6 +62,19 @@
   html.bfm-narrow .bfm-brand {
     max-width: 0;
   }
+  /* A phone with large system type leaves the bar too narrow for the name at
+     full size. The name then gives up its width whole; the theme's truncation
+     would otherwise cut the word mid-letter, which reads as a broken header
+     rather than as a name that is simply not there. */
+  html.bfm-tight .bfm-brand {
+    max-width: 0;
+  }
+  @media (max-width: 26rem) {
+    .bfm-brand__text,
+    .main-menu > a {
+      font-size: 1.0625rem;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     .bfm-brand,
     .bfm-brand__text {
@@ -92,9 +105,28 @@
     link.classList.add("bfm-brand__text");
 
     var root = document.documentElement;
+    /* The name's own width, measured off a probe that is not part of the flex
+       row, so a bar that is already too narrow cannot make the name look
+       narrower than it is. */
+    function naturalWidth() {
+      var probe = link.cloneNode(true);
+      probe.style.cssText =
+        "position:absolute;left:-9999px;top:0;margin:0;white-space:nowrap;max-width:none;width:auto;visibility:hidden;";
+      document.body.appendChild(probe);
+      var w = probe.getBoundingClientRect().width;
+      probe.remove();
+      return w;
+    }
     function measure() {
-      if (root.classList.contains("bfm-narrow")) return;
-      wrap.style.setProperty("--bfm-brand-w", (link.getBoundingClientRect().width + 2) + "px");
+      var width = naturalWidth() + 2;
+      wrap.style.setProperty("--bfm-brand-w", width + "px");
+      var avail = menu.getBoundingClientRect().width;
+      var used = 0;
+      Array.prototype.forEach.call(menu.children, function (el) {
+        if (el !== wrap) used += el.getBoundingClientRect().width;
+      });
+      var gaps = Math.max(0, menu.children.length - 1) * 8;
+      root.classList.toggle("bfm-tight", width > avail - used - gaps - 4);
     }
     measure();
     addEventListener("resize", function () {
