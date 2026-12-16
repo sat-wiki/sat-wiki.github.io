@@ -1,13 +1,14 @@
 {{- /*
   Branch page: one page shape for the two teams.
 
-  Everything that differs between Biological Sciences and Space Systems lives in
-  the front matter of the section (_index.md) — the photograph, the three facts,
-  the work items, the steps and the sibling link — so the copy can change
-  without touching this file. The shape is deliberately spec-sheet rather than
-  brochure: a photograph with the name over it, a rail of facts, a numbered
-  index of the work, the four moves a note goes through, the record itself, and
-  a switch to the other branch.
+  Everything that differs between one branch and the next lives in the front
+  matter of the section (_index.md) — the photograph, the three facts, the work
+  items, the steps — so the copy can change without touching this file. The
+  shape is deliberately spec-sheet rather than brochure: a photograph with the
+  name over it, a rail of facts, a numbered index of the work, the four moves a
+  note goes through, the record itself, and a switch to the other branches.
+  The switch is built from the sections that carry a `branch` map, so a third
+  branch appears there by opening its own section, with no list to maintain.
 */ -}}
 {{- $b := .Params.branch -}}
 <article class="branch">
@@ -94,18 +95,21 @@
       {{- end }}
     </section>
 
-    {{- with $b.sibling }}
-    <section class="branch__switch" aria-label="Other branch">
+    {{- $others := where (where site.Sections "Params.branch" "ne" nil) "Permalink" "ne" .Permalink }}
+    {{- with $others }}
+    <section class="branch__switch" aria-label="Branches">
       <div class="branch__plate">
         <span class="branch__platelabel">You are reading</span>
         <span class="branch__platename">{{ $b.name }}</span>
-        <span class="branch__platenote">Branch {{ $b.index }} of two.</span>
       </div>
-      <a class="branch__plate branch__plate--link" href="{{ .url | relLangURL }}">
-        <span class="branch__platelabel">The other branch</span>
-        <span class="branch__platename">{{ .name }} <span class="branch__arrow" aria-hidden="true">&#8594;</span></span>
-        <span class="branch__platenote">{{ .note }}</span>
+      {{- range . }}
+      {{- $ob := .Params.branch }}
+      <a class="branch__plate branch__plate--link" href="{{ .RelPermalink }}">
+        <span class="branch__platelabel">Another branch</span>
+        <span class="branch__platename">{{ $ob.name }} <span class="branch__arrow" aria-hidden="true">&#8594;</span></span>
+        <span class="branch__platenote">{{ $ob.lead }}</span>
       </a>
+      {{- end }}
     </section>
     {{- end }}
 
@@ -458,10 +462,11 @@
       text-wrap: pretty;
     }
 
-    /* Two plates: where you are, and the way across. */
+    /* One plate for where you are, one for every other branch: the column
+       count follows the number of branches instead of assuming a pair. */
     .branch__switch {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
       gap: clamp(1.4rem, 3vw, 2.6rem);
       margin-top: clamp(3rem, 8vh, 5.2rem);
     }

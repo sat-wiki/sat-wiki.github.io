@@ -35,10 +35,6 @@ branch:
       text: "Tables and images at the precision the run supports, nothing rounded up to look cleaner."
     - title: "What is still open"
       text: "The uncertainty that survives the result, named plainly, so the next attempt starts there."
-  sibling:
-    name: "Space Systems"
-    url: "/space-systems/"
-    note: "Small satellites end to end, and the orbit arithmetic that puts them in place."
 ---
 
 Biology here is bench work at the size one person can carry: a preparation, an instrument, a count. Most of what decides whether a result holds sits in the conditions around it — the batch, the temperature, the sections that were thrown away — so those travel with the number rather than behind it.

@@ -13,7 +13,7 @@ Two teams are active at present:
 
 Branches of the site open onto each team. The notes filed there are long-form, with tables and formulas where the argument needs them, and they are written so that a reader can repeat the work rather than take it on trust.
 
-**News** (`/news/`) sits in front of both branches: it records what a team releases and when — a mission milestone, a dataset, a paper, a correction.
+**News** (`/news/`) sits in front of every branch: it records what a team releases and when — a mission milestone, a dataset, a paper, a correction.
 
 Work here is voluntary. Members choose their own problems, keep their day jobs, and publish as the work produces something worth recording. That arrangement sets the standard for the site: the record says plainly what is finished and what is still open, and an incomplete result is published with the same care as a clean one.
 

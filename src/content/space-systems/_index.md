@@ -2,7 +2,6 @@
 title: "Space Systems"
 description: "The Space Systems branch of SatWiki Research: small satellites from structure and power to attitude control, radios and downlinks, orbit work, test campaigns, and the flight and ground software that holds them together."
 branch:
-  index: "02"
   name: "Space Systems"
   short: "Space"
   category: "Space Systems"
@@ -40,10 +39,6 @@ branch:
       text: "The test that decides it: what was applied, what came back, what failed."
     - title: "Record"
       text: "The result filed with its limits, so the next mission does not learn the same thing twice."
-  sibling:
-    name: "Biological Sciences"
-    url: "/biological-sciences/"
-    note: "Bench work at the size one person can carry, filed with the conditions that shaped it."
 ---
 
 Space Systems takes a small satellite the whole way: structure and power, attitude determination and control, the radio link, and the software on both sides of it. Notes are filed by milestone, so the record follows a mission rather than a calendar.
