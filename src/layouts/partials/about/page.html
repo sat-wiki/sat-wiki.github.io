@@ -1,75 +1,88 @@
 {{- /*
-  About page: the same paper the branch pages are printed on, set as a
-  spec sheet rather than prose. The headline, the facts rail and the one
-  statement carry the page; below them the copy runs in labelled rows, a
-  label on the left and the paragraph it governs on the right, each row held
-  by a hairline. The two teams get a directory strip of their own, and the
-  page closes on the same single line the branch pages end with.
+  About page: a dark stage, a page of reading, two doors, and a closing band.
 
-  Copy lives in the markdown body, one `##` heading per row, so the page can
-  be rewritten without touching this file.
+  The shape is deliberately not the spec sheet the branch pages use. The page
+  opens on black with the name set as large as it will go and three facts along
+  the floor; the copy that follows sits in a reading column with one quotation
+  kept beside it; the two teams are then given the full width as a pair of
+  photographs that lighten under the cursor; and the page closes on the one
+  action it wants. Copy lives in the markdown body; everything that repeats
+  lives in the front matter.
 */ -}}
 {{- $a := .Params.about -}}
 <article class="about">
-  <header class="about__head">
-    <h1 class="about__title">{{ .Title }}</h1>
-    {{- with $a.lead }}
-    <p class="about__lead">{{ . }}</p>
-    {{- end }}
+  <div class="about__progress" aria-hidden="true"><span></span></div>
+
+  <header class="about__stage">
+    <div class="about__stagein">
+      <div class="about__stageMain">
+        <h1 class="about__title">{{ .Title }}</h1>
+        {{- with $a.lead }}
+        <p class="about__lead">{{ . }}</p>
+        {{- end }}
+      </div>
+      {{- with $a.index }}
+      <nav class="about__index" aria-label="On this page">
+        {{- range . }}
+        <a href="{{ .href }}">{{ .title }} <span aria-hidden="true">&#8594;</span></a>
+        {{- end }}
+      </nav>
+      {{- end }}
+      {{- with $a.meta }}
+      <ul class="about__meta">
+        {{- range . }}
+        <li>{{ . }}</li>
+        {{- end }}
+      </ul>
+      {{- end }}
+    </div>
   </header>
 
-  <dl class="about__facts">
-    {{- range $a.facts }}
-    <div class="about__fact">
-      <dt>{{ .label }}</dt>
-      <dd>{{ .value }}</dd>
-    </div>
-    {{- end }}
-  </dl>
+  <div class="about__read">
+    <div class="about__prose">{{ .Content }}</div>
+    <aside class="about__aside">
+      {{- with $a.statement }}
+      <p class="about__pull">{{ . }}</p>
+      {{- end }}
+      <nav class="about__elsewhere" aria-label="Elsewhere">
+        <a href="{{ `news/` | relLangURL }}">Release log <span aria-hidden="true">&#8594;</span></a>
+        <a href="https://sat.huijiwiki.com/" rel="noopener">Community wiki <span aria-hidden="true">&#8594;</span></a>
+        <a href="https://github.com/sat-wiki/sat-wiki.github.io" rel="noopener">Source and issues <span aria-hidden="true">&#8594;</span></a>
+      </nav>
+    </aside>
+  </div>
 
-  {{- with $a.statement }}
-  <p class="about__statement"><span>{{ . }}</span></p>
-  {{- end }}
-
-  {{- with $a.teams }}
-  <section class="about__teams" aria-label="The two teams">
+  {{- with $a.doors }}
+  <section class="about__teams" id="teams" aria-label="The two teams">
     {{- range . }}
-    <a class="about__team" href="{{ .url | relLangURL }}">
-      <span class="about__teamname">{{ .name }} <span class="about__arrow" aria-hidden="true">&#8594;</span></span>
-      <span class="about__teamnote">{{ .note }}</span>
+    <a class="about__door" href="{{ .url | relLangURL }}">
+      <img
+        class="about__doorimg"
+        src="{{ .image | relURL }}"
+        alt="{{ .alt }}"
+        width="2048"
+        height="984"
+        loading="lazy"
+        decoding="async" />
+      <span class="about__doorveil" aria-hidden="true"></span>
+      <span class="about__doortext">
+        <span class="about__doorname">{{ .name }} <span class="about__arrow" aria-hidden="true">&#8594;</span></span>
+        <span class="about__doornote">{{ .note }}</span>
+      </span>
     </a>
     {{- end }}
   </section>
   {{- end }}
 
-  {{- /* One row per `##` heading in the body: the heading becomes the label in
-         the left column, everything up to the next heading becomes the text. */}}
-  {{- $body := .Content }}
-  {{- $chunks := split (replace $body "<h2" "@@@<h2") "@@@" }}
-  <div class="about__rows">
-    {{- range $chunks }}
-      {{- if strings.Contains . "<h2" }}
-        {{- $head := index (split . "</h2>") 0 }}
-        {{- $rest := index (split . "</h2>") 1 }}
-        {{- /* The theme drops an anchor div inside every heading, so the label
-               ends where that div starts, not where the tag does. */}}
-        {{- $label := index (split (index (split $head "<div") 0) ">") 1 | default "" }}
-        <section class="about__row">
-          <h2 class="about__label">{{ $label | safeHTML }}</h2>
-          <div class="about__body">{{ $rest | safeHTML }}</div>
-        </section>
-      {{- else }}
-        {{- if trim . " \n" }}
-        <div class="about__lede">{{ . | safeHTML }}</div>
-        {{- end }}
-      {{- end }}
-    {{- end }}
-  </div>
-
-  <p class="about__call">
-    Working on something that belongs here?
-    <a href="mailto:satellitency@outlook.com">Write to us <span aria-hidden="true">&#8594;</span></a>
-  </p>
+  <section class="about__end">
+    <p class="about__endsay">Working on something that belongs here?</p>
+    <a class="about__write" href="mailto:satellitency@outlook.com">
+      Write to us <span aria-hidden="true">&#8594;</span>
+    </a>
+    <p class="about__endfoot">
+      Or start from the <a href="{{ `news/` | relLangURL }}">release log</a>.
+    </p>
+  </section>
 
   <style>
     .about {
@@ -78,13 +91,7 @@
       --a-faint: #8a93a0;
       --a-rule: rgba(16, 20, 24, 0.14);
       --a-rule-hard: rgba(16, 20, 24, 0.55);
-      --a-strong: #101418;
       --a-accent: #0070bc;
-      width: 100%;
-      max-width: min(100%, 68rem);
-      margin: 0 auto;
-      padding: clamp(2.2rem, 6vh, 3.6rem) 0 clamp(2.6rem, 6vh, 4.4rem);
-      color: var(--a-ink);
     }
 
     html.dark .about {
@@ -93,184 +100,201 @@
       --a-faint: #7d8794;
       --a-rule: rgba(255, 255, 255, 0.16);
       --a-rule-hard: rgba(255, 255, 255, 0.5);
-      --a-strong: rgba(255, 255, 255, 0.8);
       --a-accent: #4aa8e8;
     }
 
-    .about__title {
-      margin: 0;
-      font-size: clamp(2.6rem, 6vw, 4.2rem);
-      font-weight: 800;
-      line-height: 0.98;
-      letter-spacing: -0.036em;
-      color: var(--a-ink);
+    /* A hairline that fills as the page is read. */
+    .about__progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      z-index: 101;
+      pointer-events: none;
     }
 
-    .about__lead {
-      max-width: 40rem;
-      margin: clamp(1.1rem, 2.4vh, 1.5rem) 0 0;
-      font-size: clamp(1.12rem, 1.7vw, 1.38rem);
-      line-height: 1.5;
-      letter-spacing: -0.008em;
-      color: var(--a-mute);
-      text-wrap: pretty;
-    }
-
-    /* The facts rail: four labelled values under one heavy rule, the same
-       device the branch pages open with. */
-    .about__facts {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: clamp(1.2rem, 3vw, 2.6rem);
-      margin: clamp(2.4rem, 6vh, 3.4rem) 0 0;
-      padding-top: 1.05rem;
-      border-top: 1px solid var(--a-rule-hard);
-    }
-
-    .about__fact dt {
-      font-size: 0.82rem;
-      font-weight: 500;
-      color: var(--a-faint);
-    }
-
-    .about__fact dd {
-      margin: 0.42rem 0 0;
-      font-size: 1rem;
-      font-weight: 600;
-      line-height: 1.45;
-      color: var(--a-ink);
-      text-wrap: pretty;
-    }
-
-    /* One sentence set large: the page's thesis, and the only place on the
-       site where type this size runs on paper instead of on a photograph. */
-    .about__statement {
-      margin: clamp(3rem, 8vh, 4.8rem) 0 0;
-      padding-top: clamp(1.4rem, 3vh, 1.9rem);
-      border-top: 2px solid var(--a-strong);
-      font-size: clamp(1.5rem, 2.7vw, 2.15rem);
-      font-weight: 700;
-      line-height: 1.24;
-      letter-spacing: -0.024em;
-      color: var(--a-ink);
-    }
-
-    /* The rule runs the width of the page; the sentence stops before it does. */
-    .about__statement span {
+    .about__progress span {
       display: block;
-      max-width: 46rem;
-      text-wrap: balance;
+      height: 100%;
+      background: var(--a-accent);
+      transform: scaleX(0);
+      transform-origin: 0 50%;
     }
 
-    /* The two teams, as a directory: name and arrow, one line of what each
-       covers, a hairline between them. */
-    .about__teams {
-      display: grid;
-      margin: clamp(2.6rem, 6vh, 3.8rem) 0 0;
-      border-top: 1px solid var(--a-rule);
+    /* ---- The stage ------------------------------------------------------ */
+    .about__stage {
+      position: relative;
+      width: 100vw;
+      margin: 0 0 0 calc(50% - 50vw);
+      min-height: clamp(500px, 72vh, 740px);
+      display: flex;
+      align-items: stretch;
+      overflow: hidden;
+      background:
+        radial-gradient(120% 90% at 10% -10%, rgba(46, 96, 152, 0.34) 0%, rgba(7, 10, 16, 0) 58%),
+        linear-gradient(180deg, #0a0e15 0%, #06080c 62%, #05070a 100%);
+      color: #fff;
     }
 
-    .about__team {
+    /* Faint uprights, the kind of grid a product site uses to keep a black
+       panel from going flat. */
+    .about__stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.045) 0,
+        rgba(255, 255, 255, 0.045) 1px,
+        transparent 1px,
+        transparent 8.5rem
+      );
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.15));
+      pointer-events: none;
+    }
+
+    .about__stagein {
+      position: relative;
+      z-index: 1;
       display: grid;
-      grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
-      gap: 0.5rem clamp(1.2rem, 3vw, 2.4rem);
+      grid-template-columns: minmax(0, 1fr) 15.5rem;
+      grid-template-rows: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "main index"
+        "meta meta";
+      column-gap: clamp(2rem, 5vw, 4rem);
+      row-gap: clamp(1.2rem, 2.6vh, 1.8rem);
+      width: 100%;
+      max-width: 68rem;
+      margin: 0 auto;
+      padding: clamp(3rem, 9vh, 5.5rem) clamp(1.5rem, 4vw, 2rem) clamp(1.6rem, 4vh, 2.4rem);
+    }
+
+    .about__stageMain {
+      grid-area: main;
+      align-self: center;
+    }
+
+    /* A short index of the page, standing in the black beside the name so the
+       stage carries two columns rather than one block of white space. */
+    .about__index {
+      grid-area: index;
+      align-self: end;
+      display: grid;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .about__index a {
+      display: flex;
       align-items: baseline;
-      padding: 1.35rem 0;
-      border-bottom: 1px solid var(--a-rule);
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.72rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.55);
       text-decoration: none;
-      color: inherit;
-      transition: border-color 0.18s ease;
-    }
-
-    .about__team:hover {
-      border-bottom-color: var(--a-accent);
-    }
-
-    .about__teamname {
-      font-size: clamp(1.2rem, 1.9vw, 1.5rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      color: var(--a-ink);
       transition: color 0.18s ease;
     }
 
-    .about__arrow {
+    .about__index a span {
       display: inline-block;
       transition: transform 0.18s ease;
     }
 
-    .about__team:hover .about__teamname,
-    .about__team:focus-visible .about__teamname {
-      color: var(--a-accent);
+    .about__index a:hover,
+    .about__index a:focus-visible {
+      color: #fff;
     }
 
-    .about__team:hover .about__arrow {
-      transform: translateX(0.3rem);
+    .about__index a:hover span {
+      transform: translateX(0.22rem);
     }
 
-    .about__teamnote {
-      font-size: 1rem;
-      line-height: 1.55;
+    .about__title {
+      margin: 0;
+      font-size: clamp(3.4rem, 11vw, 8.2rem);
+      font-weight: 800;
+      line-height: 0.86;
+      letter-spacing: -0.05em;
+      color: #fff;
+    }
+
+    .about__lead {
+      max-width: 30rem;
+      margin: clamp(1.2rem, 3vh, 1.8rem) 0 0;
+      font-size: clamp(1.05rem, 1.45vw, 1.28rem);
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.72);
+      text-wrap: pretty;
+    }
+
+    /* The three facts sit on the floor of the stage, split by uprights. */
+    .about__meta {
+      grid-area: meta;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      gap: 0;
+      margin: auto 0 0;
+      padding: 1.05rem 0 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      list-style: none;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .about__meta li {
+      padding: 0 1.5rem;
+      border-left: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .about__meta li:first-child {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    /* ---- The reading ---------------------------------------------------- */
+    .about__read {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.75fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      width: 100%;
+      max-width: min(100%, 68rem);
+      margin: 0 auto;
+      padding: clamp(2.8rem, 8vh, 4.6rem) 0 clamp(2.4rem, 6vh, 3.6rem);
+    }
+
+    .about__prose {
+      font-size: 1.06rem;
+      line-height: 1.72;
       color: var(--a-mute);
       text-wrap: pretty;
     }
 
-    /* The rows: label left, copy right, hairline above each. */
-    .about__rows {
-      margin-top: clamp(2.2rem, 5vh, 3rem);
-    }
-
-    /* The teams block closes on its own rule, so the first row opens without
-       a second one right under it. */
-    .about__row:first-child {
-      border-top: 0;
-    }
-
-    .about__row {
-      display: grid;
-      grid-template-columns: 13rem minmax(0, 1fr);
-      gap: clamp(0.6rem, 2vw, 3rem);
-      padding: clamp(1.6rem, 3.4vh, 2.2rem) 0;
-      border-top: 1px solid var(--a-rule);
-    }
-
-    .about__label {
-      position: sticky;
-      top: 5.5rem;
-      align-self: start;
-      margin: 0;
-      font-size: 1rem;
+    .about__prose h2 {
+      margin: 2.4rem 0 0.85rem;
+      font-size: 1.02rem;
       font-weight: 700;
       line-height: 1.35;
       letter-spacing: -0.012em;
       color: var(--a-ink);
     }
 
-    /* The rule runs the width of the page; the sentence stops before it does. */
-    .about__statement span {
-      display: block;
-      max-width: 46rem;
-      text-wrap: balance;
+    .about__prose h2:first-child {
+      margin-top: 0;
     }
 
-    .about__body {
-      max-width: 40rem;
-      font-size: 1.02rem;
-      line-height: 1.68;
-      color: var(--a-mute);
-      text-wrap: pretty;
+    .about__prose p {
+      margin: 0 0 1.15em;
     }
 
-    .about__body p {
-      margin: 0 0 1.05em;
-    }
-
-    .about__body p:last-child {
+    .about__prose p:last-child {
       margin-bottom: 0;
     }
 
-    .about__body a {
+    .about__prose a {
       color: var(--a-ink);
       text-decoration: underline;
       text-decoration-color: var(--a-rule-hard);
@@ -278,123 +302,304 @@
       transition: color 0.16s ease, text-decoration-color 0.16s ease;
     }
 
-    .about__body a:hover {
+    .about__prose a:hover {
       color: var(--a-accent);
       text-decoration-color: var(--a-accent);
     }
 
-    .about__body strong {
-      font-weight: 600;
+    .about__aside {
+      position: sticky;
+      top: 6rem;
+      align-self: start;
+    }
+
+    .about__pull {
+      margin: 0;
+      padding-top: 1rem;
+      border-top: 2px solid var(--a-ink);
+      font-size: clamp(1.2rem, 1.7vw, 1.42rem);
+      font-weight: 700;
+      line-height: 1.32;
+      letter-spacing: -0.02em;
       color: var(--a-ink);
+      text-wrap: balance;
     }
 
-    .about__body ul {
-      margin: 0 0 1.05em;
-      padding: 0;
-      list-style: none;
-    }
-
-    .about__body li {
-      padding: 0.55rem 0 0.55rem 0;
+    .about__elsewhere {
+      display: grid;
+      margin-top: clamp(1.8rem, 4vh, 2.6rem);
       border-top: 1px solid var(--a-rule);
     }
 
-    .about__body li:first-child {
-      border-top: 0;
-      padding-top: 0;
-    }
-
-    .about__lede {
-      font-size: 1.02rem;
-      line-height: 1.68;
+    .about__elsewhere a {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid var(--a-rule);
+      font-size: 0.94rem;
+      font-weight: 500;
       color: var(--a-mute);
-    }
-
-    .about__call {
-      margin: clamp(2.6rem, 6vh, 4rem) 0 0;
-      padding-top: 1.1rem;
-      border-top: 1px solid var(--a-rule);
-      font-size: 0.96rem;
-      color: var(--a-mute);
-    }
-
-    .about__call a {
-      font-weight: 600;
-      white-space: nowrap;
-      color: var(--a-ink);
       text-decoration: none;
-      border-bottom: 1px solid var(--a-rule-hard);
       transition: color 0.18s ease, border-color 0.18s ease;
     }
 
-    .about__call a span {
+    .about__elsewhere a span {
       display: inline-block;
       transition: transform 0.18s ease;
     }
 
-    .about__call a:hover,
-    .about__call a:focus-visible {
+    .about__elsewhere a:hover,
+    .about__elsewhere a:focus-visible {
       color: var(--a-accent);
       border-bottom-color: var(--a-accent);
     }
 
-    .about__call a:hover span {
+    .about__elsewhere a:hover span {
       transform: translateX(0.25rem);
     }
 
+    /* ---- The two doors -------------------------------------------------- */
+    .about__teams {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2px;
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      height: clamp(380px, 58vh, 580px);
+      background: #05070a;
+    }
+
+    .about__door {
+      position: relative;
+      display: block;
+      overflow: hidden;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .about__doorimg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.02);
+      transition: transform 1.1s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    .about__doorveil {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(4, 7, 12, 0.35) 0%, rgba(4, 7, 12, 0) 40%),
+        linear-gradient(180deg, rgba(4, 7, 12, 0.45) 45%, rgba(4, 7, 12, 0.92) 100%);
+      transition: opacity 0.4s ease;
+    }
+
+    .about__doortext {
+      position: absolute;
+      left: clamp(1.2rem, 3vw, 2.4rem);
+      right: clamp(1.2rem, 3vw, 2.4rem);
+      bottom: clamp(1.2rem, 3vh, 2rem);
+      display: block;
+    }
+
+    .about__doorname {
+      display: block;
+      font-size: clamp(1.4rem, 2.4vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.028em;
+      line-height: 1.1;
+      color: #fff;
+    }
+
+    .about__doornote {
+      display: block;
+      max-width: 26rem;
+      margin-top: 0.55rem;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.82);
+      text-wrap: pretty;
+    }
+
+    .about__door .about__arrow {
+      display: inline-block;
+      transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    .about__door:hover .about__doorimg,
+    .about__door:focus-visible .about__doorimg {
+      transform: scale(1.07);
+    }
+
+    .about__door:hover .about__doorveil,
+    .about__door:focus-visible .about__doorveil {
+      opacity: 0.72;
+    }
+
+    .about__door:hover .about__arrow,
+    .about__door:focus-visible .about__arrow {
+      transform: translateX(0.4rem);
+    }
+
+    /* ---- The close ------------------------------------------------------ */
+    .about__end {
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      padding: clamp(3.4rem, 10vh, 6rem) 0 clamp(3.8rem, 11vh, 6.4rem);
+      background: linear-gradient(180deg, #080b11 0%, #05070a 100%);
+      color: #fff;
+      /* The footer brings its own top margin, which would show as a white band
+         under a black close; this page cancels it so the two blacks meet. */
+      margin-bottom: calc(-1 * clamp(3rem, 7vh, 5rem));
+    }
+
+    .about__endsay {
+      width: 100%;
+      max-width: 68rem;
+      margin: 0 auto 0.9rem;
+      padding: 0 clamp(1.5rem, 4vw, 2rem);
+      font-size: clamp(1rem, 1.3vw, 1.1rem);
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .about__write {
+      display: flex;
+      align-items: baseline;
+      gap: 0.9rem;
+      width: 100%;
+      max-width: 68rem;
+      margin: 0 auto;
+      padding: 0 clamp(1.5rem, 4vw, 2rem);
+      font-size: clamp(2rem, 4.4vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: -0.038em;
+      line-height: 1;
+      color: #fff;
+      text-decoration: none;
+      transition: color 0.24s ease;
+    }
+
+    .about__write span {
+      display: inline-block;
+      transition: transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    .about__write:hover,
+    .about__write:focus-visible {
+      color: var(--a-accent);
+    }
+
+    .about__write:hover span {
+      transform: translateX(0.5rem);
+    }
+
+    .about__endfoot {
+      width: 100%;
+      max-width: 68rem;
+      margin: 2.2rem auto 0;
+      padding: 0 clamp(1.5rem, 4vw, 2rem);
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .about__endfoot a {
+      color: rgba(255, 255, 255, 0.82);
+      text-decoration: underline;
+      text-decoration-color: rgba(255, 255, 255, 0.3);
+      text-underline-offset: 0.18em;
+      transition: color 0.16s ease;
+    }
+
+    .about__endfoot a:hover {
+      color: #fff;
+    }
+
     @media (max-width: 900px) {
-      .about__facts {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        row-gap: 1.4rem;
-      }
-      .about__row {
+      .about__stagein {
         grid-template-columns: minmax(0, 1fr);
-        gap: 0.7rem;
+        grid-template-areas:
+          "main"
+          "meta";
       }
-      .about__label {
+      .about__index {
+        display: none;
+      }
+      .about__read {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2.4rem;
+      }
+      .about__aside {
         position: static;
       }
-      .about__team {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 0.35rem;
-      }
     }
 
-    @media (max-width: 560px) {
-      .about__facts {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 0;
-        padding-top: 0;
+    @media (max-width: 720px) {
+      .about__stage {
+        min-height: clamp(440px, 70vh, 620px);
       }
-      .about__fact {
+      .about__meta {
         display: grid;
-        grid-template-columns: 7rem minmax(0, 1fr);
-        gap: 0.9rem;
-        align-items: baseline;
-        padding: 0.8rem 0;
-        border-bottom: 1px solid var(--a-rule);
+        gap: 0.4rem;
+        padding-top: 0.9rem;
+        font-size: 0.86rem;
       }
-      .about__fact dd {
-        margin-top: 0;
+      .about__meta li {
+        padding: 0;
+        border-left: 0;
       }
-      /* The heavy rule of the statement closes the rail; one line is enough. */
-      .about__fact:last-child {
-        border-bottom: 0;
+      .about__meta li {
+        padding: 0;
+        border-left: 0;
+      }
+      .about__teams {
+        grid-template-columns: minmax(0, 1fr);
+        height: auto;
+      }
+      .about__door {
+        height: clamp(280px, 42vh, 360px);
       }
     }
 
-    /* Rows arrive as they are reached, if motion is welcome. */
+    /* The stage rises on load; the doors arrive as they are reached. */
     @media (prefers-reduced-motion: no-preference) {
-      .about.reveal .about__row,
-      .about.reveal .about__teams,
-      .about.reveal .about__statement {
-        opacity: 0;
-        transform: translate3d(0, 12px, 0);
-        transition:
-          opacity 0.65s ease,
-          transform 0.65s cubic-bezier(0.22, 0.61, 0.36, 1);
+      .about__stagein > * {
+        animation: aboutRise 0.85s cubic-bezier(0.22, 0.61, 0.36, 1) both;
       }
-      .about.reveal .is-in {
+      .about__stagein > *:nth-child(2) {
+        animation-delay: 0.08s;
+      }
+      .about__stagein > *:nth-child(3) {
+        animation-delay: 0.16s;
+      }
+      @keyframes aboutRise {
+        from {
+          opacity: 0;
+          transform: translate3d(0, 18px, 0);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      .about.reveal .about__door {
+        opacity: 0;
+        transition: opacity 0.8s ease;
+      }
+      .about.reveal .about__door .about__doorname,
+      .about.reveal .about__door .about__doornote {
+        opacity: 0;
+        transform: translate3d(0, 10px, 0);
+        transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+      }
+      .about.reveal .about__door.is-in,
+      .about.reveal .about__door.is-in .about__doorname,
+      .about.reveal .about__door.is-in .about__doornote {
         opacity: 1;
         transform: none;
       }
@@ -403,7 +608,20 @@
 
   <script>
     (function () {
+      var bar = document.querySelector(".about__progress span");
       var page = document.querySelector(".about");
+
+      function paint() {
+        if (!bar) return;
+        var h = document.documentElement.scrollHeight - window.innerHeight;
+        var p = h > 0 ? Math.min(Math.max(window.scrollY / h, 0), 1) : 0;
+        bar.style.transform = "scaleX(" + p.toFixed(4) + ")";
+      }
+
+      addEventListener("scroll", paint, { passive: true });
+      addEventListener("resize", paint, { passive: true });
+      paint();
+
       if (!page || !("IntersectionObserver" in window)) return;
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       page.classList.add("reveal");
@@ -415,9 +633,9 @@
             io.unobserve(entry.target);
           });
         },
-        { rootMargin: "0px 0px -8% 0px", threshold: 0.03 }
+        { rootMargin: "0px 0px -10% 0px", threshold: 0.08 }
       );
-      page.querySelectorAll(".about__row, .about__teams, .about__statement").forEach(function (el) {
+      page.querySelectorAll(".about__door").forEach(function (el) {
         io.observe(el);
       });
     })();

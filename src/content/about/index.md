@@ -3,24 +3,34 @@ title: "About"
 description: "What SatWiki Research is, how its two teams work, what a note carries, and where the record lives."
 showDate: false
 about:
-  lead: "SatWiki Research is the research body under SatWiki: a small group of members who publish the work they chose to do, with the method that produced it."
-  facts:
-    - label: "Teams"
-      value: "Two, both active"
-    - label: "Membership"
-      value: "Volunteer, by invitation"
-    - label: "Review"
-      value: "Second reader on every note"
-    - label: "Record"
-      value: "Public, dated, corrected in place"
+  lead: "The research body under SatWiki. Members pick their own questions and publish the work with the method that produced it."
+  meta:
+    - "Two teams, both active"
+    - "Volunteer, by invitation"
+    - "Every note read before it goes up"
   statement: "The record says what is finished, what is still open, and who checked it."
-  teams:
+  index:
+    - title: "Who this is"
+      href: "#who-this-is"
+    - title: "What a note carries"
+      href: "#what-a-note-carries"
+    - title: "How a note is read"
+      href: "#how-a-note-is-read"
+    - title: "The site itself"
+      href: "#the-site-itself"
+    - title: "The two teams"
+      href: "#teams"
+  doors:
     - name: "Biological Sciences"
       url: "/biological-sciences/"
       note: "Preparations, counts, datasets and methods run in the open."
+      image: "/img/branch-bio.jpg"
+      alt: "Confocal flatmount of a mouse retina, blue nuclei around a yellow axon fan."
     - name: "Space Systems"
       url: "/space-systems/"
       note: "Small satellites from structure and power to orbit and downlink."
+      image: "/img/branch-space.jpg"
+      alt: "Three CubeSats drifting above the Earth after deployment."
 ---
 
 ## Who this is
