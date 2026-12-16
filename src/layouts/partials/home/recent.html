@@ -23,7 +23,9 @@
        edge to edge while the reading column stays put. */
     .home-latest {
       position: relative;
-      margin-top: clamp(2.5rem, 6vw, 4.5rem);
+      /* No gap above: the band starts where the dark banners end, so the page
+         reads as one stack rather than a grey panel floating in white. */
+      margin-top: 0;
       margin-bottom: clamp(1rem, 3vw, 2rem);
       padding-block: clamp(2.2rem, 4.6vw, 3.4rem) clamp(2.4rem, 5vw, 3.6rem);
       background: #f6f7f9;
@@ -131,9 +133,10 @@
       }
       /* On a phone the mast, the all-releases link and the first entry were
          three separate gaps stacked up, about 100px of air before any content.
-         Close the mast and pull the first row up. */
+         Close the mast and pull the first row up, and start the band flush
+         against the banner above it, as on the wide layout. */
       .home-latest {
-        margin-top: 2.2rem;
+        margin-top: 0;
         margin-bottom: 2.4rem;
       }
       .home-latest .news-mast {
