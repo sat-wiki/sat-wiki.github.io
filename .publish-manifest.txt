@@ -20,7 +20,7 @@ chunqiu/script.js
 chunqiu/styles.css
 chunqiu/text/LICENSE
 chunqiu/text/text.txt
-css/main.bundle.min.b5e29b86b203d3961fda26b18aba02b0a64cca88acc672482bc392cb3a4f5f659395b4b796ba90a3155e4ce1dc98d3df7bf99dc81d6d335723056d2662f37523.css
+css/main.bundle.min.896fdb06ec521fb70c170774d70d3826b3ef5cb4f2103d6c29a1770c79a34e88870d8da177a5786eab355a994059a0bd29be86a79f52647dae0417514470f201.css
 favicon-16x16.png
 favicon-32x32.png
 favicon-48x48.png
