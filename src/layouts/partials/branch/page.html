@@ -23,9 +23,11 @@
     </div>
     <div class="branch__veil" aria-hidden="true"></div>
     <div class="branch__stage">
-      <p class="branch__kicker">Branch {{ $b.index }}</p>
       <h1 class="branch__title">{{ $b.name }}</h1>
       <p class="branch__lead">{{ $b.lead }}</p>
+      {{- with $b.imageCredit }}
+      <p class="branch__credit">{{ . }}</p>
+      {{- end }}
     </div>
   </figure>
 
@@ -197,14 +199,6 @@
       color: #f4f7fa;
     }
 
-    .branch__kicker {
-      margin: 0 0 0.85rem;
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-      color: rgba(255, 255, 255, 0.7);
-    }
-
     .branch__title {
       margin: 0;
       font-size: clamp(2.28rem, 5.6vw, 4.6rem);
@@ -222,6 +216,17 @@
       line-height: 1.55;
       color: rgba(255, 255, 255, 0.8);
       text-wrap: pretty;
+    }
+
+    .branch__credit {
+      position: absolute;
+      right: clamp(1.5rem, 4vw, 2rem);
+      bottom: clamp(1.9rem, 4.4vh, 2.9rem);
+      margin: 0;
+      font-size: 0.76rem;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      color: rgba(255, 255, 255, 0.52);
     }
 
     /* ---- The body ------------------------------------------------------- */
@@ -587,6 +592,12 @@
     @media (max-width: 720px) {
       .branch__hero {
         height: clamp(320px, 58vh, 520px);
+      }
+      /* The credit drops under the lead on a phone, where the corner is tight. */
+      .branch__credit {
+        position: static;
+        margin-top: 0.7rem;
+        font-size: 0.72rem;
       }
       .branch__row {
         grid-template-columns: 2.2rem minmax(0, 1fr);

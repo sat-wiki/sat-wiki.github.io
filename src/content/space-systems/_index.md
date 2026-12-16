@@ -6,10 +6,11 @@ branch:
   name: "Space Systems"
   short: "Space"
   category: "Space Systems"
-  image: "img/home-mission.jpg"
-  imageAlt: "Airglow banding the horizon above the Earth's limb, seen from orbit against a field of stars"
-  imageW: 2600
-  imageH: 980
+  image: "/img/branch-space.jpg"
+  imageAlt: "Three CubeSats drifting above the Earth after deployment, the planet's blue limb and cloud deck filling the frame below them"
+  imageW: 2048
+  imageH: 984
+  imageCredit: "Photograph: NASA"
   lead: "Small satellites carried from schematic to test campaign, with the orbit work that puts them where they need to be."
   facts:
     - label: "Team"
