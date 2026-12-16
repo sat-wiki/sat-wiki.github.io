@@ -25,9 +25,6 @@
     <div class="branch__stage">
       <h1 class="branch__title">{{ $b.name }}</h1>
       <p class="branch__lead">{{ $b.lead }}</p>
-      {{- with $b.imageCredit }}
-      <p class="branch__credit">{{ . }}</p>
-      {{- end }}
     </div>
   </figure>
 
@@ -116,6 +113,12 @@
       Working on something in this branch?
       <a href="mailto:satellitency@outlook.com">Write to us <span aria-hidden="true">&#8594;</span></a>
     </p>
+
+    {{- /* The photograph's provenance sits in the page's fine print rather than
+           on the picture, so the hero stays a picture. */}}
+    {{- with $b.imageCredit }}
+    <p class="branch__colophon">{{ . }}</p>
+    {{- end }}
   </div>
 
   <style>
@@ -218,16 +221,6 @@
       text-wrap: pretty;
     }
 
-    .branch__credit {
-      position: absolute;
-      right: clamp(1.5rem, 4vw, 2rem);
-      bottom: clamp(1.9rem, 4.4vh, 2.9rem);
-      margin: 0;
-      font-size: 0.76rem;
-      font-weight: 400;
-      letter-spacing: 0.01em;
-      color: rgba(255, 255, 255, 0.52);
-    }
 
     /* ---- The body ------------------------------------------------------- */
     .branch__body {
@@ -562,6 +555,15 @@
       transform: translateX(0.25rem);
     }
 
+    /* The fine print: where the header picture came from. */
+    .branch__colophon {
+      max-width: 46rem;
+      margin: 1.5rem 0 0;
+      font-size: 0.75rem;
+      line-height: 1.5;
+      color: var(--b-faint);
+    }
+
     @media (max-width: 860px) {
       /* The facts become a label/value list rather than a grid of cells. */
       .branch__facts {
@@ -592,12 +594,6 @@
     @media (max-width: 720px) {
       .branch__hero {
         height: clamp(320px, 58vh, 520px);
-      }
-      /* The credit drops under the lead on a phone, where the corner is tight. */
-      .branch__credit {
-        position: static;
-        margin-top: 0.7rem;
-        font-size: 0.72rem;
       }
       .branch__row {
         grid-template-columns: 2.2rem minmax(0, 1fr);

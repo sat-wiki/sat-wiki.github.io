@@ -10,7 +10,6 @@ branch:
   imageAlt: "Three CubeSats drifting above the Earth after deployment, the planet's blue limb and cloud deck filling the frame below them"
   imageW: 2048
   imageH: 984
-  imageCredit: "Photograph: NASA"
   lead: "Small satellites carried from schematic to test campaign, with the orbit work that puts them where they need to be."
   facts:
     - label: "Team"

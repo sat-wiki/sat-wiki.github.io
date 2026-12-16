@@ -6,10 +6,11 @@ branch:
   name: "Biological Sciences"
   short: "Bio"
   category: "Biological Sciences"
-  image: "img/home-bio.jpg"
-  imageAlt: "Fluorescence micrograph of stretched cytoskeletal fibres in green, with nuclei in blue and focal contacts in magenta"
+  image: "/img/branch-bio.jpg"
+  imageAlt: "Confocal image of a whole mouse retina flatmount: yellow axons converge on the optic disc while blue nuclei fill the surrounding tissue"
   imageW: 2048
-  imageH: 1152
+  imageH: 984
+  imageCredit: "Header image: confocal flatmount of a mouse retina, Thomas Deerinck and Keunyoung Kim, NCMIR / NIGMS, CC BY-NC-SA 3.0."
   lead: "Living material, measured on purpose, and written down with the method that produced the number."
   facts:
     - label: "Team"
