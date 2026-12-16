@@ -113,12 +113,6 @@
       Working on something in this branch?
       <a href="mailto:satellitency@outlook.com">Write to us <span aria-hidden="true">&#8594;</span></a>
     </p>
-
-    {{- /* The photograph's provenance sits in the page's fine print rather than
-           on the picture, so the hero stays a picture. */}}
-    {{- with $b.imageCredit }}
-    <p class="branch__colophon">{{ . }}</p>
-    {{- end }}
   </div>
 
   <style>
@@ -553,15 +547,6 @@
 
     .branch__call a:hover span {
       transform: translateX(0.25rem);
-    }
-
-    /* The fine print: where the header picture came from. */
-    .branch__colophon {
-      max-width: 46rem;
-      margin: 1.5rem 0 0;
-      font-size: 0.75rem;
-      line-height: 1.5;
-      color: var(--b-faint);
     }
 
     @media (max-width: 860px) {

@@ -693,6 +693,15 @@ html.dark .news-index {
   margin-left: auto;
 }
 
+/* Image provenance, kept as far down the page and as quiet as the small print
+   allows: dimmer than the copyright line, smaller than the menu type. */
+.sitefoot__credit {
+  margin: 0.7rem 0 0;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: rgba(207, 216, 227, 0.34);
+}
+
 .sitefoot__base a {
   color: #cfd8e3;
   text-decoration: underline;

@@ -90,6 +90,13 @@
         <a href="https://blowfish.page/" rel="noopener">Blowfish</a>
       </p>
     </div>
+
+    {{- /* A photograph used as a page header can carry an attribution duty. The
+           line goes below the small print rather than on the picture, where it
+           would read as a stock caption. */}}
+    {{- with .Params.branch.imageCredit }}
+    <p class="sitefoot__credit">{{ . }}</p>
+    {{- end }}
   </div>
 
   <div class="sitefoot__giant" aria-hidden="true">SatWiki Research</div>
