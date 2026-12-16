@@ -111,9 +111,10 @@ article > footer.max-w-prose {
 }
 
 /* Previous/next: two halves that meet in the middle, so a long title cannot
-   push its neighbour aside and the trailing arrow stays on the last line.
-   Below 40rem the pair stacks; a right-aligned block under a left-aligned one
-   reads as a mistake, so both go flush left and the dates drop their inset. */
+   push its neighbour aside. The arrow is a flex item beside the title rather
+   than a character at the end of it, which keeps it on the last line. Below
+   40rem the pair stacks; a right-aligned block under a left-aligned one reads
+   as a mistake, so both go flush left and the dates drop their inset. */
 article > footer .flex.justify-between {
   gap: 1.5rem;
   align-items: flex-start;
@@ -124,11 +125,20 @@ article > footer .flex.justify-between > span {
   min-width: 0;
 }
 
-article > footer .flex.justify-between > span > a {
+article > footer .pag-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
   max-width: 100%;
 }
 
-article > footer .flex.justify-between a > .leading-6 {
+article > footer .pag-link--next {
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+
+article > footer .pag-link .pag-title {
+  min-width: 0;
   text-wrap: balance;
 }
 
@@ -142,8 +152,12 @@ article > footer .flex.justify-between a > .leading-6 {
     align-items: flex-start;
   }
 
-  article > footer .flex.justify-between a {
+  article > footer .pag-link {
     text-align: left;
+  }
+
+  article > footer .pag-link--next {
+    justify-content: flex-start;
   }
 
   article > footer .justify-between > span > span:last-child {
