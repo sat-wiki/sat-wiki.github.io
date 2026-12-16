@@ -1,0 +1,227 @@
+{{ define "main" }}
+  <article class="nf">
+    <div class="nf__num" aria-hidden="true">404</div>
+
+    <div class="nf__body">
+      <p class="nf__kicker">Error 404</p>
+
+      <h1 class="nf__title">This reference does not resolve.</h1>
+
+      <p class="nf__lead">
+        The address may have changed in the move to Hugo, or a note that once sat here
+        was withdrawn. Everything that is filed is still reachable from the two branches
+        and the release log.
+      </p>
+
+      <p class="nf__hint">
+        Press <kbd>Ctrl</kbd> <kbd>K</kbd> to search, or start from
+      </p>
+
+      <nav class="nf__links" aria-label="Where to go instead">
+        <a href="{{ `news/` | relLangURL }}">Release log <span aria-hidden="true">&#8594;</span></a>
+        <a href="{{ `biological-sciences/` | relLangURL }}">Biological Sciences <span aria-hidden="true">&#8594;</span></a>
+        <a href="{{ `space-systems/` | relLangURL }}">Space Systems <span aria-hidden="true">&#8594;</span></a>
+        <a href="{{ `about/` | relLangURL }}">About <span aria-hidden="true">&#8594;</span></a>
+      </nav>
+
+      <p class="nf__foot">
+        Arrived here from a link on this site? The
+        <a href="https://github.com/sat-wiki/sat-wiki.github.io/issues" rel="noopener">issue tracker</a>
+        is the quickest way to have it fixed.
+      </p>
+    </div>
+  </article>
+
+  <style>
+    .nf {
+      --n-ink: #101418;
+      --n-mute: #5a6472;
+      --n-rule: rgba(16, 20, 24, 0.14);
+      --n-accent: #0070bc;
+
+      position: relative;
+      width: 100vw;
+      margin: 0 0 0 calc(50% - 50vw);
+      padding: clamp(3.2rem, 9vh, 6rem) 0 clamp(3rem, 8vh, 5rem);
+      overflow: clip;
+      color: var(--n-ink);
+    }
+
+    html.dark .nf {
+      --n-ink: #eef2f6;
+      --n-mute: #9aa4b2;
+      --n-rule: rgba(255, 255, 255, 0.16);
+      --n-accent: #4aa8e8;
+    }
+
+    /* The numeral is drawn as an outline and left to run off the right edge, so
+       the page reads as one broken figure rather than a centred error card. */
+    .nf__num {
+      position: absolute;
+      top: 0.02em;
+      right: -1vw;
+      z-index: 0;
+      font-family: titillium, "arial narrow", "segoe ui", impact, sans-serif;
+      font-size: clamp(10rem, 26vw, 23rem);
+      font-weight: 900;
+      line-height: 0.78;
+      letter-spacing: -0.06em;
+      color: transparent;
+      -webkit-text-stroke: 1.5px color-mix(in oklab, var(--n-ink) 15%, transparent);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .nf__body {
+      position: relative;
+      z-index: 1;
+      width: min(38rem, 100% - 3rem);
+      margin-left: calc(50% - 34rem);
+    }
+
+    @media (max-width: 68rem) {
+      .nf__body {
+        margin-left: max(1.5rem, calc(50% - 34rem));
+      }
+    }
+
+    .nf__kicker {
+      margin: 0 0 clamp(1.4rem, 3.4vh, 2.2rem);
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--n-mute);
+    }
+
+    .nf__title {
+      margin: 0 0 clamp(1.2rem, 2.8vh, 1.7rem);
+      max-width: 22ch;
+      font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+      font-weight: 800;
+      line-height: 0.99;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
+    }
+
+    .nf__lead {
+      margin: 0 0 clamp(1.6rem, 3.6vh, 2.4rem);
+      max-width: 33rem;
+      font-size: 1.02rem;
+      line-height: 1.62;
+      color: var(--n-mute);
+      text-wrap: pretty;
+    }
+
+    .nf__hint {
+      margin: 0 0 0.9rem;
+      font-size: 0.94rem;
+      color: var(--n-mute);
+    }
+
+    .nf__hint kbd {
+      display: inline-block;
+      margin: 0 0.1em;
+      padding: 0.08em 0.4em;
+      border: 1px solid var(--n-rule);
+      border-radius: 0.28rem;
+      font-family: inherit;
+      font-size: 0.86em;
+      line-height: 1.5;
+      color: var(--n-ink);
+    }
+
+    .nf__links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(1.6rem, 4vw, 3rem);
+      margin-bottom: clamp(1.6rem, 4vh, 2.4rem);
+      border-top: 1px solid var(--n-rule);
+    }
+
+    .nf__links a {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.82rem 0;
+      border-bottom: 1px solid var(--n-rule);
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+
+    .nf__links a span {
+      display: inline-block;
+      color: var(--n-mute);
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+
+    .nf__links a:hover,
+    .nf__links a:focus-visible {
+      color: var(--n-accent);
+    }
+
+    .nf__links a:hover span,
+    .nf__links a:focus-visible span {
+      color: var(--n-accent);
+      transform: translateX(0.22rem);
+    }
+
+    .nf__foot {
+      max-width: 32rem;
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      color: var(--n-mute);
+    }
+
+    .nf__foot a {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.17em;
+      text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+      transition: text-decoration-color 0.18s ease;
+    }
+
+    .nf__foot a:hover,
+    .nf__foot a:focus-visible {
+      text-decoration-color: var(--n-accent);
+    }
+
+    @media (max-width: 900px) {
+      .nf__num {
+        top: -0.1em;
+        right: -8vw;
+        font-size: clamp(9rem, 40vw, 15rem);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nf {
+        padding-top: 1.4rem;
+      }
+
+      .nf__num {
+        top: 0.3rem;
+        right: -4vw;
+        font-size: 36vw;
+        -webkit-text-stroke-width: 1px;
+      }
+
+      .nf__kicker {
+        margin-top: 5rem;
+      }
+
+      .nf__links {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .nf__title {
+        max-width: none;
+      }
+    }
+  </style>
+{{ end }}
