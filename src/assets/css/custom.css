@@ -95,12 +95,18 @@ body:not(:has(.toc)) section > .max-w-fit {
   margin-inline: auto;
 }
 
-body:not(:has(.toc)) .article-content {
+body:not(:has(.toc)) .article-content,
+body:not(:has(.toc)) article > footer.max-w-prose {
   margin-inline: auto;
 }
 
+/* The theme sizes the article footer with max-w-prose, which resolves to 65ch
+   of the root font (~655px) and sits flush left, so the previous/next bar starts
+   128px left of the headline and ends 111px before the last line of prose. Put
+   the footer on the same 48rem column as the header and the body copy. */
 #single_header,
-.article-content {
+.article-content,
+article > footer.max-w-prose {
   max-width: min(100%, 48rem);
 }
 
