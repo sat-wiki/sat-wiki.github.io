@@ -1,0 +1,91 @@
+{{- /* Key takeaways module for news notes.
+       Populated from `takeaways: ["...", "..."]` in front matter.
+       Renders nothing when the field is missing. */ -}}
+{{- with .Params.takeaways -}}
+  <aside class="tk" aria-label="Key takeaways">
+    <p class="tk__label">Key takeaways</p>
+    <ul class="tk__list">
+      {{- range . }}
+      <li>{{ . }}</li>
+      {{- end }}
+    </ul>
+  </aside>
+
+  <style>
+    .tk {
+      --tk-ink: #101418;
+      --tk-mute: #46505e;
+      --tk-accent: #0070bc;
+      --tk-rule: rgba(16, 20, 24, 0.12);
+      --tk-bg: rgba(0, 112, 188, 0.045);
+
+      margin: 0 0 2.4rem;
+      padding: 1.1rem 1.35rem 1.2rem;
+      border: 1px solid var(--tk-rule);
+      border-left: 3px solid var(--tk-accent);
+      border-radius: 2px;
+      background: var(--tk-bg);
+      color: var(--tk-ink);
+    }
+
+    html.dark .tk {
+      --tk-ink: #eef2f6;
+      --tk-mute: #aab4c0;
+      --tk-accent: #4aa8e8;
+      --tk-rule: rgba(255, 255, 255, 0.14);
+      --tk-bg: rgba(74, 168, 232, 0.07);
+    }
+
+    .tk__label {
+      margin: 0 0 0.7rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--tk-accent);
+    }
+
+    .tk__list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .tk__list li {
+      position: relative;
+      padding-left: 1.15rem;
+      font-size: 0.96rem;
+      line-height: 1.62;
+      color: var(--tk-mute);
+      text-wrap: pretty;
+    }
+
+    .tk__list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.66em;
+      width: 0.55rem;
+      height: 1px;
+      background: var(--tk-accent);
+    }
+
+    @media (max-width: 640px) {
+      .tk {
+        padding: 1rem 1.05rem 1.05rem;
+      }
+
+      .tk__list li {
+        font-size: 0.93rem;
+      }
+    }
+
+    @media print {
+      .tk {
+        border: 1px solid #999;
+        background: none;
+      }
+    }
+  </style>
+{{- end -}}

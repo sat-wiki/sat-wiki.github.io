@@ -5,6 +5,10 @@ date: 2026-07-24
 summary: "The delegation takes overall championship at the 2026 International Space Communication Challenge with three first-place finishes across six official tracks."
 categories: ["Space Systems"]
 carouselImage: "/img/iscc-2026-cover.jpg"
+takeaways:
+  - "The Fengxin-Xingzhi joint delegation won the Overall Championship at the 2026 International Space Communication Challenge in Harbin, taking the top aggregated score across six official tracks."
+  - "It finished first in Amateur Satellite Concept, Weather Satellite Reception and Deep-Space Tracking, with the top-four track scores deciding the overall title."
+  - "SatWiki Space Systems contributed SatSDR hardware, launch-vehicle scale models and on-site tuning, and coordinated multi-site reception across Japan and the Hong Kong VR2HK station."
 ---
 
 <figure class="post-fig">

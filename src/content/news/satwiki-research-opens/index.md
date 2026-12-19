@@ -6,6 +6,10 @@ summary: "Five years of volunteer editing built the encyclopedia. SatWiki Resear
 categories: ["SatWiki Research"]
 carouselImage: "/img/satwiki-research-cover.jpg"
 featureimage: "img/satwiki-research-cover.jpg"
+takeaways:
+  - "SatWiki Research is the working record beside the community encyclopedia: two teams, Biological Sciences and Space Systems, file questions, methods and results as notes."
+  - "The volunteer arrangement behind the encyclopedia since 28 June 2020 carries over into the research body, with no commissioned writers and notes published whenever work is worth recording."
+  - "Reference facts stay on the community wiki; this site keeps the working material, including failed tests, the budget that would not close and the release log."
 ---
 
 <figure class="post-fig">

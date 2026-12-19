@@ -6,6 +6,10 @@ summary: "Community participants demonstrate SatSDR hardware, launch vehicle mod
 categories: ["Space Systems"]
 carouselImage: "/img/forum-2026-cover.jpg"
 featureimage: "img/forum-2026-cover.jpg"
+takeaways:
+  - "SatWiki Space Systems presented SatSDR ground-segment hardware, Long March 2E and Long March 5 scale models and technical talks at the 2026 Student Micro/Nano-Satellite Technology Forum in Wenchang."
+  - "The forum centred on ground infrastructure a student team can build and keep running, from cross-site cooperative reception to antenna fabrication and SDR-based demodulation."
+  - "The delegation brought the hardware and the written method together, so peers could repeat the work rather than only see it."
 ---
 
 <figure class="post-fig">
