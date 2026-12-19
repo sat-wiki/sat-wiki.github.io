@@ -36,13 +36,6 @@
       {{ end }}
     </header>
 
-    {{/* Key takeaways, from the note's `takeaways` front matter. The partial
-         renders nothing when the field is absent, so older notes and future
-         drafts without it keep the default layout. */}}
-    <div class="max-w-prose">
-      {{ partial "news/takeaways.html" . }}
-    </div>
-
     {{/* Body */}}
     <section class="flex flex-col max-w-full mt-0 prose dark:prose-invert lg:flex-row">
       {{ $enableToc := site.Params.article.showTableOfContents | default false }}
@@ -61,6 +54,7 @@
       <div class="min-w-0 min-h-0 max-w-fit">
         {{ partial "series/series.html" . }}
         <div class="article-content max-w-prose mb-20">
+          {{ partial "news/takeaways.html" . }}
           {{ .Content }}
           {{ $defaultReplyByEmail := site.Params.replyByEmail }}
           {{ $replyByEmail := default $defaultReplyByEmail .Params.replyByEmail }}
